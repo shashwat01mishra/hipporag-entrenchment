@@ -6,6 +6,10 @@ Configs (retrieval only; no reader / QA calls)
   ours_both_k5           fact filter + passage filter    same, and the 500 MuSiQue Qs (dataset=musique)
   ours_facts_k5          fact filter only                same
   ours_both_anyrule_k5   as ours_both_k5 with the 'any' passage rule (only with --passage-rules all any)
+  dedup_cos090_k5 ...    --claim-dedup: dense seed / claim-cluster size (experiments/claim_dedup); cosine >= 0.90,
+  dedup_cos095_k5        0.95, 0.98, or identical triple sets (dedup_triples_k5). Select with --configs and,
+  dedup_cos098_k5        for MuSiQue, --musique-configs. Their filter prompts equal vanilla_k5's (dedup acts
+  dedup_triples_k5       after the filter), so they replay the cache.
 
 Gate: every vanilla_k5 row must equal the sealed grid record (top-5 chunk IDs and scores, candidate facts, kept
 facts) or the run stops. Resume: a (config, dataset, question, condition) already in the CSV is skipped.
@@ -13,6 +17,7 @@ facts) or the run stops. Resume: a (config, dataset, question, condition) alread
     .venv/bin/python experiments/supersession/run_all.py --dry-run          # offline estimate
     .venv/bin/python experiments/supersession/run_all.py --offline-check    # vanilla vs saved, 10 Qs, network blocked
     .venv/bin/python experiments/supersession/run_all.py --confirm-paid --scope decisive --passage-rules all any
+    .venv/bin/python experiments/supersession/run_all.py --cache-check --configs ... --musique-configs ...
 """
 import argparse
 import contextlib
@@ -34,7 +39,7 @@ from experiments.extension.common import (DATA_DIR, DATASET_DIR, PRICE_USD_PER_M
 from experiments.extension.phase_b import boot_ci  # noqa: E402
 from experiments.extension.run_cells import FILTER_IN, FILTER_OUT, _block_network, ids_for, load_samples  # noqa: E402
 from experiments.supersession import label_relations, supersede  # noqa: E402
-from experiments.supersession.rag import SupersedingHippoRAG  # noqa: E402
+from experiments.claim_dedup.rag import ClaimDedupHippoRAG  # noqa: E402
 from src.hipporag.embedding_store import compute_mdhash_id  # noqa: E402
 
 CSV_PATH = REPO_ROOT / "results" / "extension_results.csv"
@@ -44,16 +49,23 @@ SAVED_MUSIQUE = REPO_ROOT / "results" / "musique_n500" / "hipporag_per_query_n50
 FIELDS = ["config", "dataset", "question_id", "condition", "k_facts", "supersede_facts", "supersede_passages",
           "passage_rule", "old_fact_candidate", "new_fact_candidate", "n_facts_kept", "correction_at5",
           "old_passages_at5", "recall_at5", "other_gold_recall_at5", "n_superseded_touched", "dense_fallback",
-          "top5", "matches_saved", "phrase_cut_tie", "filter_cache_hit", "flags_sha", "commit"]
+          "top5", "matches_saved", "phrase_cut_tie", "claim_dedup", "correction_in_stale_cluster",
+          "stale_cluster_size", "filter_cache_hit", "flags_sha", "commit"]
 CONDITIONS = {1: "1copy", 3: "3copy"}
-# name -> (linking_top_k, supersede_facts, supersede_passages, passage_rule)
+# name -> (linking_top_k, supersede_facts, supersede_passages, passage_rule, claim_dedup method or None)
 CONFIGS = {
-    "vanilla_k5": (5, False, False, "all"),
-    "vanilla_k10": (10, False, False, "all"),
-    "ours_both_k5": (5, True, True, "all"),
-    "ours_facts_k5": (5, True, False, "all"),
-    "ours_both_anyrule_k5": (5, True, True, "any"),
+    "vanilla_k5": (5, False, False, "all", None),
+    "vanilla_k10": (10, False, False, "all", None),
+    "ours_both_k5": (5, True, True, "all", None),
+    "ours_facts_k5": (5, True, False, "all", None),
+    "ours_both_anyrule_k5": (5, True, True, "any", None),
+    "dedup_cos090_k5": (5, False, False, "all", "cos0.9"),
+    "dedup_cos095_k5": (5, False, False, "all", "cos0.95"),
+    "dedup_cos098_k5": (5, False, False, "all", "cos0.98"),
+    "dedup_triples_k5": (5, False, False, "all", "triples"),
 }
+DEDUP_METHODS = sorted({spec[4] for spec in CONFIGS.values() if spec[4]})
+CLUSTER_REPORTS = {}                              # index name -> {method: clusters.describe(...)}, for the summary
 
 
 def configs_for(passage_rules):
@@ -127,8 +139,11 @@ def append_row(path, row):
 # ---------------------------------------------------------------- one index ------------------------
 def load_rag(name, run_root):
     """Load a cloned index. Returns (rag, state); state records LLM errors and cache hits of the filter."""
-    rag = SupersedingHippoRAG(global_config=capture_config(str(supersede.prefix_of(name, run_root))))
+    rag = ClaimDedupHippoRAG(global_config=capture_config(str(supersede.prefix_of(name, run_root))))
     rag.prepare_retrieval_objects()
+    CLUSTER_REPORTS[name] = rag.prepare_dedup(DEDUP_METHODS)        # offline; only used when a dedup config runs
+    print(f"[{name}] clusters of size > 1: " + ", ".join(f"{m} {r['clusters_size_gt1']}"
+                                                        for m, r in CLUSTER_REPORTS[name].items()), flush=True)
     state = {"error": None, "hit": None}
     infer = rag.rerank_filter.llm_infer_fn
 
@@ -148,9 +163,10 @@ def load_rag(name, run_root):
 
 
 def retrieve_one(rag, state, config, question, flags):
-    k, facts_on, passages_on, rule = CONFIGS[config]
+    k, facts_on, passages_on, rule, dedup = CONFIGS[config]
     rag.global_config.linking_top_k = k
     rag.supersede_facts, rag.supersede_passages = facts_on, passages_on
+    rag.claim_dedup = dedup
     rag.load_flags(flags, rule)
     state.update(error=None, hit=None)
     ids, scores, trace = rag.trace_query(question)
@@ -162,7 +178,8 @@ def retrieve_one(rag, state, config, question, flags):
            "passage_rule": rule if passages_on else "", "n_facts_kept": len(trace["stage_b"]["kept"]),
            "n_superseded_touched": rag.superseded_in_unfiltered_topk(), "dense_fallback": int(trace["fallback_dense"]),
            "top5": " ".join(top), "filter_cache_hit": "" if state["hit"] is None else int(state["hit"]),
-           "phrase_cut_tie": "" if trace["fallback_dense"] else int(phrase_cut_tie(rag, trace["stage_b"]["kept"], k))}
+           "phrase_cut_tie": "" if trace["fallback_dense"] else int(phrase_cut_tie(rag, trace["stage_b"]["kept"], k)),
+           "claim_dedup": dedup or "", "correction_in_stale_cluster": "", "stale_cluster_size": ""}
     return row, top, scores[:5], trace
 
 
@@ -234,6 +251,12 @@ class CorrectionIndex:
                    correction_at5=int(any(c in new for c in top)), old_passages_at5=sum(c in old for c in top),
                    recall_at5="", matches_saved="",
                    other_gold_recall_at5=(len(gold_other & set(top)) / len(gold_other)) if gold_other else "")
+        method = CONFIGS[config][4]
+        if method:
+            # did the correction land in a stale passage's cluster (then its seed is divided too)?
+            labels, size = self.rag.dedup_labels[method], self.rag.dedup_size[method]
+            row.update(correction_in_stale_cluster=int(any(labels[o] == labels[new[0]] for o in old)),
+                       stale_cluster_size=max(size[o] for o in old))
         if config == "vanilla_k5":
             diffs = compare_with_saved(self.saved[target["target_id"]], top, scores, trace)
             row["matches_saved"] = int(not diffs)
@@ -245,7 +268,9 @@ class CorrectionIndex:
 # ---------------------------------------------------------------- phases ---------------------------
 def run_corrections(args, flags, commit, done):
     jobs = correction_jobs()
-    names = configs_for(args.passage_rules)
+    names = args.configs or configs_for(args.passage_rules)
+    if "vanilla_k5" in names:                                  # the reproduction gate runs first
+        names = ["vanilla_k5"] + [c for c in names if c != "vanilla_k5"]
     for index_name, job in jobs.items():
         n, _, targets, _, _ = job
         if args.limit:                                       # subset test: first `limit` targets of group 0 only
@@ -283,17 +308,17 @@ def musique_query_vectors(rag, questions, path):
 
 def run_musique(args, flags, commit, done):
     saved = json.loads(SAVED_MUSIQUE.read_text(encoding="utf-8"))[:args.limit or None]
-    todo = [r for r in saved if ("ours_both_k5", "musique", str(r["index"]), "na") not in done]
-    print(f"[musique] rows to do: {len(todo)} of {len(saved)}", flush=True)
+    todo = [(c, r) for c in args.musique_configs for r in saved if (c, "musique", str(r["index"]), "na") not in done]
+    print(f"[musique] rows to do: {len(todo)} of {len(saved) * len(args.musique_configs)}", flush=True)
     if not todo:
         return
     name = supersede.MUSIQUE_INDEX
     rag, state = load_rag(name, args.run_root)
-    questions = [r["question"] for r in todo]
+    questions = [r["question"] for _, r in todo]
     table = musique_query_vectors(rag, questions, Path(args.run_root) / "musique_query_vectors.npz")
     rag.preload_query_vectors(table, questions)
-    for i, record in enumerate(todo, 1):
-        row, top, _, _ = retrieve_one(rag, state, "ours_both_k5", record["question"], flags[name])
+    for i, (config, record) in enumerate(todo, 1):
+        row, top, _, _ = retrieve_one(rag, state, config, record["question"], flags[name])
         docs = [rag.chunk_embedding_store.get_row(c)["content"] for c in top]
         gold = set(record["gold_docs"])
         row.update(dataset="musique", question_id=str(record["index"]), condition="na", old_fact_candidate="",
@@ -324,8 +349,8 @@ def per_question(rows, config, field):
 
 
 def summarize(rows, flags=None, out=SUMMARY_PATH):
-    lines = ["# Update-on-write: results", "",
-             "Source: `results/extension_results.csv`. Retrieval only. 95 % percentile bootstrap CIs, 10,000 resamples "
+    lines = ["# Retrieval extensions: results", "",
+             f"Source: `{Path(out).name.replace('summary', 'results').replace('.md', '.csv')}` (same folder). Retrieval only. 95 % percentile bootstrap CIs, 10,000 resamples "
              "of questions, seed 0. Pooled = each question's mean over its two conditions.",
              f"Commit(s): {', '.join(sorted({r['commit'] for r in rows}))}", "",
              "## Correction questions (correction@5 = a corrected passage is in the top 5; %)", "",
@@ -356,22 +381,32 @@ def summarize(rows, flags=None, out=SUMMARY_PATH):
             a, b = per_question(scoped, config, field), per_question(scoped, "vanilla_k5", field)
             cells.append(ci_text([a[q] - b[q] for q in sorted(set(a) & set(b))]))
         lines.append(f"| {config} | " + " | ".join(cells) + " |")
-    musique = [r for r in rows if r["dataset"] == "musique"]
-    if musique:
+    lines += copy_penalty_section(rows, present)
+    musique_all = [r for r in rows if r["dataset"] == "musique"]
+    for config in [c for c in CONFIGS if any(r["config"] == c for r in musique_all)]:
+        musique = [r for r in musique_all if r["config"] == config]
         saved = {str(r["index"]): r for r in json.loads(SAVED_MUSIQUE.read_text(encoding="utf-8"))}
         before = [len(set(saved[r["question_id"]]["gold_docs"]) & set(saved[r["question_id"]]["docs"][:5]))
                   / len(set(saved[r["question_id"]]["gold_docs"])) for r in musique]
         after = [float(r["recall_at5"]) for r in musique]
-        lines += ["", "## MuSiQue no-harm check (passage Recall@5, %)", "", "| config | N | Recall@5 |", "|---|---|---|",
+        lines += ["", f"## MuSiQue no-harm check: {config} (passage Recall@5, %)", "", "| config | N | Recall@5 |", "|---|---|---|",
                   f"| saved vanilla reproduction | {len(musique)} | {ci_text(before)} |",
-                  f"| ours_both_k5 | {len(musique)} | {ci_text(after)} |",
+                  f"| {config} | {len(musique)} | {ci_text(after)} |",
                   f"| paired difference | {len(musique)} | {ci_text([a - b for a, b in zip(after, before)])} |", "",
                   f"Top 5 identical to the saved run: {sum(r['matches_saved'] == '1' for r in musique)}/{len(musique)}. "
                   f"Questions whose unfiltered top-5 facts held a superseded fact: "
                   f"{sum(int(r['n_superseded_touched']) > 0 for r in musique)}.",
-                  "All base-corpus passages have the same age, so the tie rule supersedes nothing there. This checks that "
-                  "the filters are inert on an index with no dated updates; it does not measure how often the rule would "
-                  "be wrong on real dated data (see the collateral counts below)."]
+                  ("All base-corpus passages have the same age, so the tie rule supersedes nothing there. This checks that "
+                   "the filters are inert on an index with no dated updates; it does not measure how often the rule would "
+                   "be wrong on real dated data (see the collateral counts below)." if not CONFIGS[config][4] else
+                   "Claim dedup does act on MuSiQue: near-duplicate passages exist (cluster counts below). The saved "
+                   "vanilla run used different query vectors (re-embedded); compare against vanilla in this file if present.")]
+    if CLUSTER_REPORTS:
+        lines += ["", "## Claim clusters per index (size > 1)", "", "| index | method | clusters > 1 | passages in them | largest |",
+                  "|---|---|---|---|---|"]
+        for name, report in CLUSTER_REPORTS.items():
+            for method, d in report.items():
+                lines.append(f"| {name} | {method} | {d['clusters_size_gt1']} | {d['passages_in_size_gt1']} | {d['largest']} |")
     if flags:
         lines += ["", "## What the supersession pass flagged", ""]
         for name, f in flags.items():
@@ -379,6 +414,96 @@ def summarize(rows, flags=None, out=SUMMARY_PATH):
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"summary -> {out}", flush=True)
+
+
+def dense_reference():
+    """Dense correction@5 at k = 1 correction, from the sealed grid records (same 75 questions): {condition: {q: 0/1}}."""
+    final = {t["target_id"] for t in vectors.load_targets(DATA_DIR / "targets_final.jsonl")}
+    out = {}
+    for n, condition in CONDITIONS.items():
+        for g in (0, 1):
+            for line in (SAVED_GRID / f"cell_n{n}_k1_g{g}.jsonl").read_text(encoding="utf-8").splitlines():
+                rec = json.loads(line)
+                if not rec["fix"] and rec["target_id"] in final:
+                    out.setdefault(condition, {})[rec["target_id"]] = float(rec["dense"]["correction_at5"])
+    return out
+
+
+def copy_penalty_section(rows, present):
+    """Headline for claim dedup: correction@5 at 3 copies minus at 1 copy, paired per question. A penalty can shrink
+    because 3 copies improves OR because 1 copy gets worse, so both levels are shown next to it."""
+    lines = ["", "## Copy penalty: correction@5 at 3 copies minus 1 copy (points; paired by question)", "",
+             "| config | 1 copy | 3 copies | penalty | correction in a stale cluster (1 copy / 3 copies) |", "|---|---|---|---|---|"]
+    series = {c: {cond: {r["question_id"]: float(r["correction_at5"]) for r in rows
+                         if (r["config"], r["dataset"], r["condition"]) == (c, "correction", cond)}
+                  for cond in CONDITIONS.values()} for c in present}
+    series["dense (sealed grid)"] = dense_reference()
+    for config, by in series.items():
+        one, three = by.get("1copy", {}), by.get("3copy", {})
+        qs = sorted(set(one) & set(three))
+        if not qs:
+            continue
+        joined = ""
+        if config in CONFIGS and CONFIGS[config][4]:
+            joined = " / ".join(f"{sum(r['correction_in_stale_cluster'] == '1' for r in rows if (r['config'], r['condition']) == (config, cond))}"
+                                f"/{len(qs)}" for cond in CONDITIONS.values())
+        lines.append(f"| {config} | {ci_text([one[q] for q in qs])} | {ci_text([three[q] for q in qs])} | "
+                     f"{ci_text([three[q] - one[q] for q in qs])} | {joined or '-'} |")
+    return lines
+
+
+def cache_check(args):
+    """Offline, network blocked: for every (index, question, k) the selected configs need, run fact scoring and the
+    filter only, and count filter prompts that are NOT in the cache. That count is the exact number of new filter
+    calls the paid run would make. No passage ranking is computed, so no result of a new config is seen."""
+    _block_network()
+    supersede.prepare_clones(args.run_root)
+
+    class CacheMiss(Exception):
+        pass
+
+    def refuse(**kwargs):
+        raise CacheMiss()
+
+    ks = sorted({CONFIGS[c][0] for c in (args.configs or configs_for(args.passage_rules))})
+    misses, total = 0, 0
+    for name, job in correction_jobs().items():
+        with contextlib.redirect_stdout(sys.stderr):
+            index = CorrectionIndex(name, job, args.run_root, json.loads((supersede.working_dir(name, args.run_root)
+                                                                         / supersede.FLAGS_NAME).read_text()))
+        index.rag.extraction_llm.openai_client.chat.completions.create = refuse
+        for k in ks:
+            index.rag.global_config.linking_top_k = k
+            for t in job[2]:
+                index.state.update(error=None)
+                index.rag.rerank_facts(t["question"], index.rag.get_fact_scores(t["question"]))
+                total += 1
+                misses += isinstance(index.state["error"], CacheMiss)
+        index.rag.close()
+    print(f"correction prompts: {total} checked (k = {ks}), {misses} not cached")
+    if args.musique_configs:
+        name = supersede.MUSIQUE_INDEX
+        vec_path = Path(args.run_root) / "musique_query_vectors.npz"
+        saved = json.loads(SAVED_MUSIQUE.read_text(encoding="utf-8"))
+        with contextlib.redirect_stdout(sys.stderr):
+            rag, state = load_rag(name, args.run_root)
+        table = vectors.VectorTable.load(vec_path) if vec_path.exists() else vectors.VectorTable()
+        have = [r["question"] for r in saved if r["question"] in table]
+        rag.preload_query_vectors(table, have)
+        rag.extraction_llm.openai_client.chat.completions.create = refuse
+        m_k = sorted({CONFIGS[c][0] for c in args.musique_configs})
+        m_miss = 0
+        for k in m_k:
+            rag.global_config.linking_top_k = k
+            for q in have:
+                state.update(error=None)
+                rag.rerank_facts(q, rag.get_fact_scores(q))
+                m_miss += isinstance(state["error"], CacheMiss)
+        print(f"MuSiQue prompts: {len(have) * len(m_k)} checked, {m_miss} not cached; "
+              f"query vectors missing (would be embedded): {len(saved) - len(have)}")
+        misses += m_miss
+    per_call = (FILTER_IN * PRICE_USD_PER_M["gpt-4o-mini_in"] + FILTER_OUT * PRICE_USD_PER_M["gpt-4o-mini_out"]) / 1e6
+    print(f"new filter calls the paid run would make: {misses}  (est Rs {misses * inr(per_call):.2f}); reader calls 0")
 
 
 # ---------------------------------------------------------------- modes ----------------------------
@@ -467,6 +592,9 @@ def main():
     mode.add_argument("--dry-run", action="store_true")
     mode.add_argument("--offline-check", action="store_true")
     mode.add_argument("--confirm-paid", action="store_true")
+    mode.add_argument("--cache-check", action="store_true", help="offline: count filter prompts missing from the cache")
+    parser.add_argument("--configs", nargs="+", choices=list(CONFIGS), help="correction configs (default: supersession set)")
+    parser.add_argument("--musique-configs", nargs="*", choices=list(CONFIGS), default=["ours_both_k5"])
     parser.add_argument("--scope", choices=["all", "decisive"], default="all", help="which relations to label")
     parser.add_argument("--passage-rules", nargs="+", choices=supersede.PASSAGE_RULES, default=["all"])
     parser.add_argument("--workers", type=int, default=8, help="parallel labelling calls")
@@ -483,6 +611,8 @@ def main():
         dry_run(args)
     elif args.offline_check:
         offline_check(args)
+    elif args.cache_check:
+        cache_check(args)
     else:
         run(args)
 

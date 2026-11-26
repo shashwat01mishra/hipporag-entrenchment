@@ -1,6 +1,31 @@
 # Update-on-write (supersession) for HippoRAG 2
 
-**Status (2026-11-26): built and tested offline. The paid run has not started. There are no results for the new method yet.**
+**Status (2026-11-26): run complete (commit `415b220`, prediction `1ae885e` committed before launch). The prediction held:
+supersession changed nothing at k = 5; k = 10 did better.** Results: `results/summary.md`, `results/extension_results.csv`.
+
+## Results
+
+| config | 1 copy | 3 copies | copy penalty | pooled vs vanilla_k5 |
+|---|---|---|---|---|
+| vanilla_k5 | 52.0 | 36.0 | −16.0 [−25.3, −8.0] | — |
+| vanilla_k10 | 54.7 | 42.7 | −12.0 [−20.0, −5.3] | **+4.7 [+1.3, +9.3]** |
+| ours_facts_k5 | 52.0 | 36.0 | −16.0 | 0.0 [0.0, 0.0] (identical rows) |
+| ours_both_k5 (`all`) | 52.0 | 36.0 | −16.0 | 0.0 [0.0, 0.0] (identical rows) |
+| ours_both_anyrule_k5 (post hoc) | 50.7 | 37.3 | −13.3 | 0.0 [−3.3, +2.7]; other-gold −1.9 [−6.3, +1.2] |
+| dense (sealed grid, k = 1) | 40.0 | 37.3 | −2.7 [−6.7, 0.0] | — |
+
+correction@5 in %, 75 questions. Correction-fact candidate rate: 9/75 for every k = 5 config, 12/75 at k = 10.
+MuSiQue: Recall@5 62.0 both ways; 495/500 top 5 identical (the rest differ through re-embedded queries); 0 facts
+superseded. Labels: 46 of 113 decisive relations functional. Flagged in the large index: 52 facts (43 injected stale,
+9 collateral). Spend ≈ ₹3.6 (113 labels, 78 filter calls, 500 query embeddings; estimate at list price; key usage not
+checked).
+
+### Finding: upstream tie-break depends on PYTHONHASHSEED
+The first launch stopped at the reproduction gate. `graph_search_with_fact_entities` collects phrases in a `set`, and
+the top-k phrase cut breaks exact ties in set order. Two entities of one fact that each occur in one passage tie
+exactly. On the question that stopped the run, 4 of 6 hash seeds disagree with the sealed record. So the sealed grid
+(and the n = 500 reproduction) carry one random tie-break per process. 4 of 150 vanilla rows are tied; the launcher
+now pins `PYTHONHASHSEED=0`, and the gate accepts a mismatch only when a tie is detected (column `phrase_cut_tie`).
 
 Idea: HippoRAG 2 appends a correction next to the stale fact, and both compete from then on. This adds a pass after
 writing that marks the older fact as superseded, plus two retrieval-time filters. Top-k facts stays 5. No re-indexing, no
@@ -145,8 +170,9 @@ seed the graph. It leaves the stale fact in, and it admits more unrelated facts.
 entries known to be out of date. k helps a correction that is too low on **relevance**; supersession helps one that is
 blocked by its **stale version**.
 On this data the saved records show no question where the stale fact held a slot without the correction, so I do not
-expect supersession to raise the candidate rate, and k = 10 may well beat it there. The measured comparison is
-`vanilla_k10` against `ours_facts_k5` in `results/summary.md`. *(Fill in after the run.)*
+expect supersession to raise the candidate rate, and k = 10 may well beat it there. Measured: k = 10 raised pooled correction@5 by +4.7 points [+1.3, +9.3] (candidate rate 9 → 12 of 75) at a cost of
+−2.4 [−6.2, +0.7] in other-gold recall; supersession at k = 5 changed no row. So on this data it *is* worse than bigger
+k, and I predicted that before the run (`1ae885e`).
 
 ### 2. How do you decide which relations are functional?
 One gpt-4o-mini call per relation string at temperature 0: "Can a single subject have only one value of this relation at a

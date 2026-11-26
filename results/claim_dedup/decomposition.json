@@ -1,0 +1,3968 @@
+{
+ "2hop__107601_110222": {
+  "1copy": {
+   "target_id": "2hop__107601_110222",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00010326677252416818,
+    "passages": 6.727884702739363e-06,
+    "entities": 4.168672260164703e-06,
+    "total": 0.00011416346390921313
+   },
+   "best_stale": {
+    "own": 0.00010123938501617115,
+    "passages": 6.891620183120163e-06,
+    "entities": 4.032183383883631e-06,
+    "total": 0.00011216331812384086
+   },
+   "rank5": {
+    "own": 0.00012151885370814865,
+    "passages": 2.794578488747601e-06,
+    "entities": 5.908619769445639e-09,
+    "total": 0.00012431930669219517
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "2hop__107601_110222",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 9.881738478974102e-05,
+    "passages": 9.792656938891527e-06,
+    "entities": 2.238247206156923e-06,
+    "total": 0.00011084834684349183
+   },
+   "best_stale": {
+    "own": 9.821905786968597e-05,
+    "passages": 1.0174417564643454e-05,
+    "entities": 2.2105749255699406e-06,
+    "total": 0.0001106041072536079
+   },
+   "rank5": {
+    "own": 0.00011911732147239744,
+    "passages": 2.7484096562233534e-06,
+    "entities": 5.63725686099142e-09,
+    "total": 0.0001218713362447571
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "2hop__12039_11957": {
+  "1copy": {
+   "target_id": "2hop__12039_11957",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00012272240522520408,
+    "passages": 8.5646603194633e-06,
+    "entities": 8.095409181114944e-09,
+    "total": 0.00013129501786246224
+   },
+   "best_stale": {
+    "own": 0.00012770801725729366,
+    "passages": 8.34939190027994e-06,
+    "entities": 2.1365792131433555e-09,
+    "total": 0.00013605939715666406
+   },
+   "rank5": {
+    "own": 0.00013169971558237313,
+    "passages": 2.279268856439739e-06,
+    "entities": 7.564618387190846e-10,
+    "total": 0.00013397959452787046
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__12039_11957",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.0001174346379082622,
+    "passages": 1.1398212818792064e-05,
+    "entities": 7.3531818835436675e-09,
+    "total": 0.00012884006937823636
+   },
+   "best_stale": {
+    "own": 0.0001221956952681971,
+    "passages": 1.1471293448812815e-05,
+    "entities": 1.3763596669091767e-09,
+    "total": 0.00013366822521465222
+   },
+   "rank5": {
+    "own": 0.00012893284740667638,
+    "passages": 2.2312350217049777e-06,
+    "entities": 7.322030806927733e-10,
+    "total": 0.00013116467736031895
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  }
+ },
+ "2hop__123214_22402": {
+  "1copy": {
+   "target_id": "2hop__123214_22402",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00018677495599975918,
+    "passages": 1.108079372367314e-05,
+    "entities": 0.0013855356348467063,
+    "total": 0.0015834506307859523
+   },
+   "best_stale": {
+    "own": 0.00018020425433652444,
+    "passages": 1.2235930535030466e-05,
+    "entities": 0.0005420323009666104,
+    "total": 0.0007344955765414689
+   },
+   "rank5": {
+    "own": 0.0001206659129888569,
+    "passages": 5.8525519186886055e-06,
+    "entities": 3.972350593658166e-05,
+    "total": 0.0001662435781786677
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__123214_22402",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.0001803333100741435,
+    "passages": 1.657094593950496e-05,
+    "entities": 0.001033567608666401,
+    "total": 0.0012305154073978509
+   },
+   "best_stale": {
+    "own": 0.00018013836258929357,
+    "passages": 1.748828093587929e-05,
+    "entities": 0.00019623338820329796,
+    "total": 0.0003938682133346484
+   },
+   "rank5": {
+    "own": 0.00018427562950775866,
+    "passages": 4.538823033788775e-06,
+    "entities": 1.3554314261362395e-10,
+    "total": 0.0001888144874344538
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 3
+  }
+ },
+ "2hop__128342_375952": {
+  "1copy": {
+   "target_id": "2hop__128342_375952",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 8.901600296270769e-05,
+    "passages": 9.718195419100326e-06,
+    "entities": 7.0098071329814006e-06,
+    "total": 0.00010574422227868776
+   },
+   "best_stale": {
+    "own": 9.189855053085823e-05,
+    "passages": 9.629950752903949e-06,
+    "entities": 6.826711220665904e-06,
+    "total": 0.00010835542147307422
+   },
+   "rank5": {
+    "own": 0.00012077235655347662,
+    "passages": 4.567333336690077e-06,
+    "entities": 1.1176748724717845e-08,
+    "total": 0.0001253508172822126
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "2hop__128342_375952",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 8.592177172373234e-05,
+    "passages": 1.1002082635381625e-05,
+    "entities": 4.293104879615809e-06,
+    "total": 0.00010121707586687333
+   },
+   "best_stale": {
+    "own": 8.842562443214818e-05,
+    "passages": 1.1371220021588835e-05,
+    "entities": 4.248904935767187e-06,
+    "total": 0.00010404586334305217
+   },
+   "rank5": {
+    "own": 0.00011827841374634161,
+    "passages": 4.501955177751066e-06,
+    "entities": 1.0752950737137102e-08,
+    "total": 0.00012279107551054044
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "2hop__130404_59180": {
+  "1copy": {
+   "target_id": "2hop__130404_59180",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00014115064652892143,
+    "passages": 1.0916737771711184e-05,
+    "entities": 0.00015720947112135922,
+    "total": 0.0003092821375926794
+   },
+   "best_stale": {
+    "own": 0.00013734049357150017,
+    "passages": 1.1133033450068456e-05,
+    "entities": 0.00026055591853813123,
+    "total": 0.0004090382552315514
+   },
+   "rank5": {
+    "own": 0.00012596299292274185,
+    "passages": 3.390772052922522e-06,
+    "entities": 1.007824611406545e-09,
+    "total": 0.0001293547040047073
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__130404_59180",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00013585780388551512,
+    "passages": 1.4134632345041412e-05,
+    "entities": 0.00010442436340732434,
+    "total": 0.0002544202516392262
+   },
+   "best_stale": {
+    "own": 0.00013578352325607367,
+    "passages": 1.4546266338166629e-05,
+    "entities": 7.003800045206916e-05,
+    "total": 0.00022037008691872673
+   },
+   "rank5": {
+    "own": 0.0001321197837779155,
+    "passages": 1.464986267845462e-05,
+    "entities": 7.003800045207098e-05,
+    "total": 0.00021680994509842567
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 3
+  }
+ },
+ "2hop__132929_120537": {
+  "1copy": {
+   "target_id": "2hop__132929_120537",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 9.173660936723136e-05,
+    "passages": 5.8525993923262026e-06,
+    "entities": 2.7211407588880738e-05,
+    "total": 0.00012480157690538066
+   },
+   "best_stale": {
+    "own": 9.181776333310048e-05,
+    "passages": 5.836643783522615e-06,
+    "entities": 2.6636215510749465e-05,
+    "total": 0.0001242915615083729
+   },
+   "rank5": {
+    "own": 0.00013200695747712726,
+    "passages": 2.52342036117194e-06,
+    "entities": 5.191419340753656e-10,
+    "total": 0.00013453081027798284
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "2hop__132929_120537",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 8.939623396475098e-05,
+    "passages": 6.762940473015736e-06,
+    "entities": 1.3624107203128841e-05,
+    "total": 0.00010978372608933394
+   },
+   "best_stale": {
+    "own": 9.537623931728531e-05,
+    "passages": 7.054295991540811e-06,
+    "entities": 1.3810052345782875e-05,
+    "total": 0.00011624103515102151
+   },
+   "rank5": {
+    "own": 0.00012723020654317624,
+    "passages": 1.0029859431079466e-06,
+    "entities": 6.763628914000937e-11,
+    "total": 0.0001282331820837586
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "2hop__142699_67465": {
+  "1copy": {
+   "target_id": "2hop__142699_67465",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00015504101046739255,
+    "passages": 8.292753662537863e-06,
+    "entities": 0.00048528936564813034,
+    "total": 0.0006486436831408518
+   },
+   "best_stale": {
+    "own": 0.0001560296291576004,
+    "passages": 8.271132447089879e-06,
+    "entities": 0.0004915132732024943,
+    "total": 0.0006558348527143642
+   },
+   "rank5": {
+    "own": 0.00013263614651620539,
+    "passages": 2.8064494873421763e-06,
+    "entities": 3.655075870559472e-06,
+    "total": 0.00013909771428028154
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__142699_67465",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00015040807101005996,
+    "passages": 1.2059846468867033e-05,
+    "entities": 0.00019850836645042907,
+    "total": 0.0003609845637996349
+   },
+   "best_stale": {
+    "own": 0.00015269685855109032,
+    "passages": 1.2554320858591041e-05,
+    "entities": 0.00014571759990706924,
+    "total": 0.00031097483417127204
+   },
+   "rank5": {
+    "own": 0.00015575661311046382,
+    "passages": 5.714301018434144e-06,
+    "entities": 3.978077535412319e-05,
+    "total": 0.00020125328403338132
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 3
+  }
+ },
+ "2hop__147260_623159": {
+  "1copy": {
+   "target_id": "2hop__147260_623159",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 5.865821446648073e-05,
+    "passages": 3.2348323315103988e-06,
+    "entities": 4.8046282851700156e-11,
+    "total": 6.18930721731766e-05
+   },
+   "best_stale": {
+    "own": 6.28675818799965e-05,
+    "passages": 3.4477841762881094e-06,
+    "entities": 5.035130314667123e-11,
+    "total": 6.631539211656749e-05
+   },
+   "rank5": {
+    "own": 9.703179229363409e-05,
+    "passages": 5.971824754523358e-06,
+    "entities": 2.243805638573978e-09,
+    "total": 0.00010300582322123431
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "2hop__147260_623159",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 5.6790958990526526e-05,
+    "passages": 4.135749641341983e-06,
+    "entities": 4.453366978089914e-11,
+    "total": 6.092673177664603e-05
+   },
+   "best_stale": {
+    "own": 6.115511524200235e-05,
+    "passages": 4.769501550179963e-06,
+    "entities": 4.561787648771742e-11,
+    "total": 6.592463926649116e-05
+   },
+   "rank5": {
+    "own": 9.499993938472912e-05,
+    "passages": 5.852833364932859e-06,
+    "entities": 2.9758202211276014e-09,
+    "total": 0.00010085571329210151
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "2hop__158275_35739": {
+  "1copy": {
+   "target_id": "2hop__158275_35739",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00019540696817212948,
+    "passages": 1.3833393352023467e-05,
+    "entities": 0.00030824698640774203,
+    "total": 0.0005175001226940192
+   },
+   "best_stale": {
+    "own": 0.00019283587883293606,
+    "passages": 1.3967756661290899e-05,
+    "entities": 0.0003082411354373229,
+    "total": 0.0005150575469823476
+   },
+   "rank5": {
+    "own": 0.0001800402637624566,
+    "passages": 4.903954764389271e-06,
+    "entities": 5.1528980394435264e-05,
+    "total": 0.00023647524006314735
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__158275_35739",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00018724689452798049,
+    "passages": 1.9148518641328615e-05,
+    "entities": 0.0001003231266794156,
+    "total": 0.0003067225629572968
+   },
+   "best_stale": {
+    "own": 0.0001877382156959463,
+    "passages": 1.9363716467009877e-05,
+    "entities": 0.00010049238813927765,
+    "total": 0.00030759835002171963
+   },
+   "rank5": {
+    "own": 0.00018478616346363964,
+    "passages": 1.9453054625176322e-05,
+    "entities": 0.00010049238813932344,
+    "total": 0.00030473563735962936
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 3
+  }
+ },
+ "2hop__159737_27110": {
+  "1copy": {
+   "target_id": "2hop__159737_27110",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00014675363296593968,
+    "passages": 1.0422460505011514e-05,
+    "entities": 3.4350375641020916e-06,
+    "total": 0.00016061115373204303
+   },
+   "best_stale": {
+    "own": 0.00014145826425644088,
+    "passages": 1.0632764267006265e-05,
+    "entities": 3.43240168912229e-06,
+    "total": 0.0001555234534890912
+   },
+   "rank5": {
+    "own": 0.00015851432356137182,
+    "passages": 6.8683318400015656e-06,
+    "entities": 4.7426046442434665e-06,
+    "total": 0.00017012529758976197
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "2hop__159737_27110",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.0001413351822284361,
+    "passages": 1.3567070444486155e-05,
+    "entities": 3.352238097681581e-06,
+    "total": 0.00015825451267147857
+   },
+   "best_stale": {
+    "own": 0.00013953217851595868,
+    "passages": 1.4043296919194893e-05,
+    "entities": 3.3601061786836877e-06,
+    "total": 0.00015693560376085723
+   },
+   "rank5": {
+    "own": 0.00015520484537814519,
+    "passages": 6.769645443461918e-06,
+    "entities": 4.546093452128058e-06,
+    "total": 0.00016652061951503524
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "2hop__161151_42429": {
+  "1copy": {
+   "target_id": "2hop__161151_42429",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.0001633558121390467,
+    "passages": 1.7131887432909475e-05,
+    "entities": 1.3470402923106678e-05,
+    "total": 0.00019395843725678632
+   },
+   "best_stale": {
+    "own": 0.00016232500784249334,
+    "passages": 1.71276908189448e-05,
+    "entities": 1.4206393384445349e-05,
+    "total": 0.00019365944967628075
+   },
+   "rank5": {
+    "own": 0.00016232500784249334,
+    "passages": 1.71276908189448e-05,
+    "entities": 1.4206393384445349e-05,
+    "total": 0.00019365944967628075
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__161151_42429",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00015897726874116748,
+    "passages": 1.8368471699812996e-05,
+    "entities": 8.560646764048735e-06,
+    "total": 0.0001859065734270921
+   },
+   "best_stale": {
+    "own": 0.00015986839254346805,
+    "passages": 1.8762990133280698e-05,
+    "entities": 9.43161396785895e-06,
+    "total": 0.0001880632083736811
+   },
+   "rank5": {
+    "own": 0.00014936652637198214,
+    "passages": 1.0925990980929865e-05,
+    "entities": 2.6595199043352115e-05,
+    "total": 0.00018688844787387106
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 2
+  }
+ },
+ "2hop__23459_35123": {
+  "1copy": {
+   "target_id": "2hop__23459_35123",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.0001830112990087526,
+    "passages": 1.3363242884572928e-05,
+    "entities": 7.277072375039151e-05,
+    "total": 0.0002691490260681926
+   },
+   "best_stale": {
+    "own": 0.00018294167703739104,
+    "passages": 1.3366111890695989e-05,
+    "entities": 7.277072375042886e-05,
+    "total": 0.0002690822731334739
+   },
+   "rank5": {
+    "own": 0.0002007518807939771,
+    "passages": 3.876541357495441e-06,
+    "entities": 4.277930065670661e-06,
+    "total": 0.0002089064851078204
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__23459_35123",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00017630936567324904,
+    "passages": 1.7085088732090106e-05,
+    "entities": 4.5097861788252365e-05,
+    "total": 0.0002384945758996616
+   },
+   "best_stale": {
+    "own": 0.0001780252421462669,
+    "passages": 1.8215695937099887e-05,
+    "entities": 4.50978617882775e-05,
+    "total": 0.0002413410583871181
+   },
+   "rank5": {
+    "own": 0.0001750474601821001,
+    "passages": 1.829692201901401e-05,
+    "entities": 4.5097861788285826e-05,
+    "total": 0.00023844450371641367
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 3
+  }
+ },
+ "2hop__238499_431914": {
+  "1copy": {
+   "target_id": "2hop__238499_431914",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00015710730817726246,
+    "passages": 7.643969072234697e-06,
+    "entities": 5.1914136451681454e-05,
+    "total": 0.00021666773831404567
+   },
+   "best_stale": {
+    "own": 0.00015705544152132584,
+    "passages": 7.645525919631736e-06,
+    "entities": 5.191413645168355e-05,
+    "total": 0.00021661742852201453
+   },
+   "rank5": {
+    "own": 0.00012942850285849224,
+    "passages": 8.517127641171599e-07,
+    "entities": 1.6423164316940165e-09,
+    "total": 0.00013028181527014056
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__238499_431914",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00015198184033692725,
+    "passages": 1.0367578089105019e-05,
+    "entities": 2.3713405284048812e-05,
+    "total": 0.00018606384005132718
+   },
+   "best_stale": {
+    "own": 0.0001505504099619425,
+    "passages": 1.1723433537405543e-05,
+    "entities": 2.371340528405091e-05,
+    "total": 0.000185988265146831
+   },
+   "rank5": {
+    "own": 0.00014580277899581837,
+    "passages": 1.1831915171312175e-05,
+    "entities": 2.3713405284049398e-05,
+    "total": 0.00018134911717649082
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 3
+  }
+ },
+ "2hop__249867_557232": {
+  "1copy": {
+   "target_id": "2hop__249867_557232",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 8.116430535690708e-05,
+    "passages": 5.514623865442571e-06,
+    "entities": 7.288941019615164e-05,
+    "total": 0.00015957142837765454
+   },
+   "best_stale": {
+    "own": 8.003293494688233e-05,
+    "passages": 5.308399413556317e-06,
+    "entities": 7.639277251959363e-05,
+    "total": 0.00016173734652856828
+   },
+   "rank5": {
+    "own": 0.00013080460102123995,
+    "passages": 2.367730636624742e-06,
+    "entities": 4.771862295936952e-08,
+    "total": 0.00013321999857522006
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__249867_557232",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 7.92741036541704e-05,
+    "passages": 6.048038308229534e-06,
+    "entities": 2.9636535677756746e-05,
+    "total": 0.00011495989475087457
+   },
+   "best_stale": {
+    "own": 8.269216093002259e-05,
+    "passages": 6.299737714297841e-06,
+    "entities": 3.260029707201832e-05,
+    "total": 0.00012159353624663259
+   },
+   "rank5": {
+    "own": 6.849129860622371e-05,
+    "passages": 5.69526838921963e-05,
+    "entities": 4.834904636507775e-08,
+    "total": 0.00012549228961939904
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "2hop__263728_705527": {
+  "1copy": {
+   "target_id": "2hop__263728_705527",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00010265036703053478,
+    "passages": 5.812546224041453e-06,
+    "entities": 0.00011230137328168344,
+    "total": 0.00022077133072332373
+   },
+   "best_stale": {
+    "own": 0.00010995716370182334,
+    "passages": 5.637045329224532e-06,
+    "entities": 0.00011230137328168926,
+    "total": 0.00022790261815519398
+   },
+   "rank5": {
+    "own": 0.00017438230824603273,
+    "passages": 2.688169835645993e-06,
+    "entities": 3.276958177004329e-05,
+    "total": 0.00020984194518534752
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__263728_705527",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 9.989667527875367e-05,
+    "passages": 7.282178211909032e-06,
+    "entities": 5.145827321875587e-05,
+    "total": 0.00015864024108112716
+   },
+   "best_stale": {
+    "own": 0.00010864560263292124,
+    "passages": 7.875228837177155e-06,
+    "entities": 5.14582732187487e-05,
+    "total": 0.0001679822091581108
+   },
+   "rank5": {
+    "own": 0.00010864560263292124,
+    "passages": 7.875228837177155e-06,
+    "entities": 5.14582732187487e-05,
+    "total": 0.0001679822091581108
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  }
+ },
+ "2hop__29893_29898": {
+  "1copy": {
+   "target_id": "2hop__29893_29898",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.0001843553247194856,
+    "passages": 1.568843359351949e-05,
+    "entities": 0.000595042280577133,
+    "total": 0.0007951037518102817
+   },
+   "best_stale": {
+    "own": 0.0001840231303283271,
+    "passages": 1.5753475163100052e-05,
+    "entities": 0.000597288008869472,
+    "total": 0.0007970823946438778
+   },
+   "rank5": {
+    "own": 0.00017399175001855935,
+    "passages": 4.637365483715059e-06,
+    "entities": 2.240019750818473e-05,
+    "total": 0.00020102989391649576
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__29893_29898",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.0001784123252624968,
+    "passages": 2.0011806382020682e-05,
+    "entities": 0.0001648244764646057,
+    "total": 0.0003632534172821977
+   },
+   "best_stale": {
+    "own": 0.00017878118931465096,
+    "passages": 2.009923538040092e-05,
+    "entities": 0.0001659638391533552,
+    "total": 0.0003648491065301781
+   },
+   "rank5": {
+    "own": 9.419655186345866e-05,
+    "passages": 7.1818162657360585e-06,
+    "entities": 0.00018133525965863983,
+    "total": 0.00028271895254118547
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 3
+  }
+ },
+ "2hop__35445_22458": {
+  "1copy": {
+   "target_id": "2hop__35445_22458",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00014972514303850858,
+    "passages": 1.025794272856815e-05,
+    "entities": 0.00023087302807275046,
+    "total": 0.00039086670234341386
+   },
+   "best_stale": {
+    "own": 0.00014905564555936423,
+    "passages": 1.065230896132364e-05,
+    "entities": 0.00021587573030567428,
+    "total": 0.0003755935827660789
+   },
+   "rank5": {
+    "own": 0.00012093921286054855,
+    "passages": 9.70766359354488e-07,
+    "entities": 2.5765156668155732e-11,
+    "total": 0.00012190997191546554
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__35445_22458",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00014375744465155928,
+    "passages": 1.452622228433455e-05,
+    "entities": 8.07366093668414e-05,
+    "total": 0.00023902390503550004
+   },
+   "best_stale": {
+    "own": 0.0001437877345198122,
+    "passages": 1.4974640851149554e-05,
+    "entities": 6.577499094413691e-05,
+    "total": 0.00022454031759297526
+   },
+   "rank5": {
+    "own": 0.0001082060004801926,
+    "passages": 8.380611102021916e-06,
+    "entities": 1.9540992885124828e-05,
+    "total": 0.0001361284696142452
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 3
+  }
+ },
+ "2hop__354635_174222": {
+  "1copy": {
+   "target_id": "2hop__354635_174222",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00010338366298868965,
+    "passages": 6.838447924618882e-06,
+    "entities": 1.3694721575482165e-09,
+    "total": 0.00011022336656398464
+   },
+   "best_stale": {
+    "own": 0.00010619083983585029,
+    "passages": 6.751450148523346e-06,
+    "entities": 1.3661140629449355e-09,
+    "total": 0.00011294353946619049
+   },
+   "rank5": {
+    "own": 0.0001454542175741326,
+    "passages": 2.0303746039547683e-06,
+    "entities": 2.8399589163851847e-09,
+    "total": 0.0001474872798838474
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "2hop__354635_174222",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 9.88102957757072e-05,
+    "passages": 9.645705519254868e-06,
+    "entities": 1.2875858379207061e-09,
+    "total": 0.00010845718118683842
+   },
+   "best_stale": {
+    "own": 0.00010120886304208909,
+    "passages": 1.0024416170930858e-05,
+    "entities": 1.2864067777180259e-09,
+    "total": 0.00011123445516648961
+   },
+   "rank5": {
+    "own": 0.00014265650377908698,
+    "passages": 1.999741388816501e-06,
+    "entities": 2.7658058846287532e-09,
+    "total": 0.0001446588673825576
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "2hop__358582_189042": {
+  "1copy": {
+   "target_id": "2hop__358582_189042",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 9.182137197647871e-05,
+    "passages": 7.594643075075025e-06,
+    "entities": 5.9123292033223724e-05,
+    "total": 0.00015854127973415964
+   },
+   "best_stale": {
+    "own": 9.013649329963072e-05,
+    "passages": 6.925574920449185e-06,
+    "entities": 5.98143774334786e-05,
+    "total": 0.00015687844193135804
+   },
+   "rank5": {
+    "own": 0.00013076153144350944,
+    "passages": 3.0944719955109886e-06,
+    "entities": 8.981950843194928e-09,
+    "total": 0.00013386496397873966
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__358582_189042",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 8.871981182203396e-05,
+    "passages": 9.156966716576857e-06,
+    "entities": 2.2154360864998973e-05,
+    "total": 0.00012003185834941424
+   },
+   "best_stale": {
+    "own": 8.82992802780164e-05,
+    "passages": 8.907352910944217e-06,
+    "entities": 2.235971591030297e-05,
+    "total": 0.0001195670749214209
+   },
+   "rank5": {
+    "own": 0.00012867032721498227,
+    "passages": 8.926440849549441e-07,
+    "entities": 5.069768249107999e-10,
+    "total": 0.0001295634608606244
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "2hop__415518_616002": {
+  "1copy": {
+   "target_id": "2hop__415518_616002",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 7.974456316915423e-05,
+    "passages": 1.0041972541540757e-05,
+    "entities": 0.00010875716029732392,
+    "total": 0.0001985479287858546
+   },
+   "best_stale": {
+    "own": 8.015980965170448e-05,
+    "passages": 9.955960755527553e-06,
+    "entities": 0.00010938871522257099,
+    "total": 0.000199508743060966
+   },
+   "rank5": {
+    "own": 0.00010910399380043875,
+    "passages": 1.5075158133185014e-06,
+    "entities": 7.961826380714856e-10,
+    "total": 0.0001106122635160957
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__415518_616002",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 7.667617722810189e-05,
+    "passages": 1.1070902284991325e-05,
+    "entities": 4.831959508325808e-05,
+    "total": 0.00013606850512855483
+   },
+   "best_stale": {
+    "own": 7.685473146126087e-05,
+    "passages": 1.1212578326188019e-05,
+    "entities": 4.8599448011191554e-05,
+    "total": 0.00013666859899689424
+   },
+   "rank5": {
+    "own": 7.667617722810189e-05,
+    "passages": 1.1070902284991325e-05,
+    "entities": 4.831959508325808e-05,
+    "total": 0.00013606850512855483
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 2
+  }
+ },
+ "2hop__446324_620302": {
+  "1copy": {
+   "target_id": "2hop__446324_620302",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 9.445861454002933e-05,
+    "passages": 7.235497868732428e-06,
+    "entities": 6.712871444167676e-10,
+    "total": 0.0001016947536599098
+   },
+   "best_stale": {
+    "own": 9.577331335371493e-05,
+    "passages": 7.9238087470487e-06,
+    "entities": 6.778870810372656e-10,
+    "total": 0.0001036977693598972
+   },
+   "rank5": {
+    "own": 0.00012302583952912376,
+    "passages": 6.282362628494214e-06,
+    "entities": 6.884266810066853e-10,
+    "total": 0.00012930885238359021
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "2hop__446324_620302",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 9.107597054461297e-05,
+    "passages": 8.688980103857484e-06,
+    "entities": 5.86248653401196e-10,
+    "total": 9.976550862507403e-05
+   },
+   "best_stale": {
+    "own": 9.239328516302269e-05,
+    "passages": 9.383636139693373e-06,
+    "entities": 5.923590485049852e-10,
+    "total": 0.00010177748481925385
+   },
+   "rank5": {
+    "own": 0.00012050748220081913,
+    "passages": 6.16140683085424e-06,
+    "entities": 6.632368411511339e-10,
+    "total": 0.0001266695163680555
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "2hop__455158_247871": {
+  "1copy": {
+   "target_id": "2hop__455158_247871",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00012078093873335805,
+    "passages": 9.066365434959024e-06,
+    "entities": 0.00015979730213328631,
+    "total": 0.0002896503295562266
+   },
+   "best_stale": {
+    "own": 0.00011804627017648612,
+    "passages": 9.066149533629793e-06,
+    "entities": 0.00016270094712140905,
+    "total": 0.00028981919631939534
+   },
+   "rank5": {
+    "own": 0.0001248081859047653,
+    "passages": 6.510449956341572e-06,
+    "entities": 6.533395464179115e-09,
+    "total": 0.00013132511182540284
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__455158_247871",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00011773988763653965,
+    "passages": 9.835246953201557e-06,
+    "entities": 7.588208300739583e-05,
+    "total": 0.0002034598652100506
+   },
+   "best_stale": {
+    "own": 0.00011428927476798593,
+    "passages": 1.0608423802197089e-05,
+    "entities": 7.693627326139884e-05,
+    "total": 0.0002018366578193142
+   },
+   "rank5": {
+    "own": 0.00011287255237534522,
+    "passages": 1.0629387386949243e-05,
+    "entities": 7.693627326139952e-05,
+    "total": 0.0002004408995110746
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 3
+  }
+ },
+ "2hop__463884_807572": {
+  "1copy": {
+   "target_id": "2hop__463884_807572",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 6.466412475869502e-05,
+    "passages": 6.528426903793324e-06,
+    "entities": 8.402387291254249e-05,
+    "total": 0.00015521880658064054
+   },
+   "best_stale": {
+    "own": 6.409534627603522e-05,
+    "passages": 6.484062845716289e-06,
+    "entities": 8.421691462002988e-05,
+    "total": 0.0001547987115486025
+   },
+   "rank5": {
+    "own": 0.0001140897576363885,
+    "passages": 3.625809398162392e-06,
+    "entities": 1.520380370312712e-07,
+    "total": 0.00011786755962952103
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__463884_807572",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 6.148826905104261e-05,
+    "passages": 8.276660296498142e-06,
+    "entities": 4.551424106876767e-05,
+    "total": 0.00011528042227294684
+   },
+   "best_stale": {
+    "own": 6.384032346582784e-05,
+    "passages": 8.154368220858024e-06,
+    "entities": 4.5650158686221395e-05,
+    "total": 0.00011764610514713634
+   },
+   "rank5": {
+    "own": 0.00011178193105884027,
+    "passages": 3.5982107152119367e-06,
+    "entities": 1.4632050241807582e-07,
+    "total": 0.00011552641954229826
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 2
+  }
+ },
+ "2hop__481809_184805": {
+  "1copy": {
+   "target_id": "2hop__481809_184805",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00011633599253896244,
+    "passages": 9.132889306865446e-06,
+    "entities": 0.00045871416930875217,
+    "total": 0.0005842118619014272
+   },
+   "best_stale": {
+    "own": 0.00011607472649639793,
+    "passages": 9.037949216471038e-06,
+    "entities": 0.0007967786795221983,
+    "total": 0.0009219414994245686
+   },
+   "rank5": {
+    "own": 0.00012438591077825134,
+    "passages": 3.612953021329664e-06,
+    "entities": 2.2567282233584425e-11,
+    "total": 0.0001279987479039586
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__481809_184805",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00011117461279036145,
+    "passages": 1.2307137218066299e-05,
+    "entities": 0.00024352191267871438,
+    "total": 0.0003670186977340502
+   },
+   "best_stale": {
+    "own": 0.0001103654858947569,
+    "passages": 1.2740503369217988e-05,
+    "entities": 0.00015903345135119987,
+    "total": 0.0002821492268520577
+   },
+   "rank5": {
+    "own": 0.00010758660535715618,
+    "passages": 1.284210225199147e-05,
+    "entities": 0.00015903345135000484,
+    "total": 0.00027947194724446656
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 3
+  }
+ },
+ "2hop__494659_5385": {
+  "1copy": {
+   "target_id": "2hop__494659_5385",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 5.792579564376698e-05,
+    "passages": 4.841058023816488e-06,
+    "entities": 3.3452946472712085e-05,
+    "total": 9.622041427211459e-05
+   },
+   "best_stale": {
+    "own": 5.667043391452568e-05,
+    "passages": 4.873237488606348e-06,
+    "entities": 3.3433420026963165e-05,
+    "total": 9.497770591586065e-05
+   },
+   "rank5": {
+    "own": 0.00011974991279775261,
+    "passages": 4.010518321544143e-06,
+    "entities": 5.287717489276453e-10,
+    "total": 0.0001237608855942697
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "2hop__494659_5385",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 5.567752612876678e-05,
+    "passages": 6.059616120942802e-06,
+    "entities": 2.4975285806920533e-05,
+    "total": 8.671286945242671e-05
+   },
+   "best_stale": {
+    "own": 5.729559298737493e-05,
+    "passages": 6.400992399434419e-06,
+    "entities": 2.5761043069532678e-05,
+    "total": 8.94580837292031e-05
+   },
+   "rank5": {
+    "own": 0.0001173759794923286,
+    "passages": 3.932442721911556e-06,
+    "entities": 4.88024699258565e-10,
+    "total": 0.00012130884031526412
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "2hop__51760_122023": {
+  "1copy": {
+   "target_id": "2hop__51760_122023",
+   "condition": "1copy",
+   "fallback": true
+  },
+  "3copy": {
+   "target_id": "2hop__51760_122023",
+   "condition": "3copy",
+   "fallback": true
+  }
+ },
+ "2hop__547045_131879": {
+  "1copy": {
+   "target_id": "2hop__547045_131879",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 5.330508691066902e-05,
+    "passages": 4.7398018595928544e-06,
+    "entities": 3.3375239956440085e-05,
+    "total": 9.142052456969427e-05
+   },
+   "best_stale": {
+    "own": 4.706043094850692e-05,
+    "passages": 4.453356837436647e-06,
+    "entities": 3.921912994950368e-05,
+    "total": 9.073338417283727e-05
+   },
+   "rank5": {
+    "own": 0.00012132682434313548,
+    "passages": 2.0203239560772664e-06,
+    "entities": 5.316684318342236e-11,
+    "total": 0.00012334719198250777
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "2hop__547045_131879",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 5.1216863795078744e-05,
+    "passages": 5.70349741364098e-06,
+    "entities": 1.9850444921544612e-05,
+    "total": 7.677103545833791e-05
+   },
+   "best_stale": {
+    "own": 4.7390699512975456e-05,
+    "passages": 5.537623693944863e-06,
+    "entities": 2.328448634751327e-05,
+    "total": 7.621307952816858e-05
+   },
+   "rank5": {
+    "own": 0.0001189018764952075,
+    "passages": 1.9790466476839956e-06,
+    "entities": 4.241159608801726e-11,
+    "total": 0.00012088095705696799
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "2hop__559076_55984": {
+  "1copy": {
+   "target_id": "2hop__559076_55984",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00014753407966131924,
+    "passages": 7.888611382295867e-06,
+    "entities": 0.00012215763621647034,
+    "total": 0.0002775852413864636
+   },
+   "best_stale": {
+    "own": 0.00015143255082578186,
+    "passages": 7.356373608488848e-06,
+    "entities": 0.00012393440085469993,
+    "total": 0.0002827283100403707
+   },
+   "rank5": {
+    "own": 0.0001299163806317171,
+    "passages": 4.138920710333732e-06,
+    "entities": 5.574162907360553e-09,
+    "total": 0.0001340607726482146
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__559076_55984",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00014396869009842677,
+    "passages": 9.98188928240585e-06,
+    "entities": 4.885064972514059e-05,
+    "total": 0.00020280309765024077
+   },
+   "best_stale": {
+    "own": 0.00014730552164859894,
+    "passages": 1.1054139654913454e-05,
+    "entities": 4.960721575499456e-05,
+    "total": 0.00020796877311228423
+   },
+   "rank5": {
+    "own": 0.0001444321126714604,
+    "passages": 1.1107089387635803e-05,
+    "entities": 4.960721575499456e-05,
+    "total": 0.00020514831585875023
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 3
+  }
+ },
+ "2hop__56851_343058": {
+  "1copy": {
+   "target_id": "2hop__56851_343058",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 7.001683692018374e-05,
+    "passages": 4.207506058256805e-06,
+    "entities": 1.5876275359966273e-07,
+    "total": 7.438310368856321e-05
+   },
+   "best_stale": {
+    "own": 6.988557272578668e-05,
+    "passages": 3.871397030664832e-06,
+    "entities": 1.6211062810005157e-07,
+    "total": 7.391907873212987e-05
+   },
+   "rank5": {
+    "own": 0.00012411936509635276,
+    "passages": 1.014385068562638e-05,
+    "entities": 1.6466542954879175e-05,
+    "total": 0.0001507311624577479
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "2hop__56851_343058",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 6.790727854664446e-05,
+    "passages": 5.546029981817719e-06,
+    "entities": 1.0569039115815437e-07,
+    "total": 7.355899283287455e-05
+   },
+   "best_stale": {
+    "own": 6.76964767545005e-05,
+    "passages": 6.189379140942035e-06,
+    "entities": 1.0792490139429928e-07,
+    "total": 7.39937748118703e-05
+   },
+   "rank5": {
+    "own": 0.00012180479420237112,
+    "passages": 9.973974414735946e-06,
+    "entities": 1.6156685631171462e-05,
+    "total": 0.00014793680639010398
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "2hop__574496_123283": {
+  "1copy": {
+   "target_id": "2hop__574496_123283",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 9.081531174247175e-05,
+    "passages": 9.089648430611797e-06,
+    "entities": 1.1951671807035732e-08,
+    "total": 9.991687424490792e-05
+   },
+   "best_stale": {
+    "own": 8.753688144410157e-05,
+    "passages": 8.68885048048104e-06,
+    "entities": 1.1961512029912047e-08,
+    "total": 9.623765723898655e-05
+   },
+   "rank5": {
+    "own": 0.0001122861652154104,
+    "passages": 2.6275767705655396e-06,
+    "entities": 1.9099978512732436e-10,
+    "total": 0.00011491388920534787
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "2hop__574496_123283",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 8.805441935205306e-05,
+    "passages": 1.0070379214337886e-05,
+    "entities": 1.2368322456174316e-08,
+    "total": 9.81371315069553e-05
+   },
+   "best_stale": {
+    "own": 8.795733154336766e-05,
+    "passages": 9.712041533048896e-06,
+    "entities": 1.2424442423622086e-08,
+    "total": 9.768176230552726e-05
+   },
+   "rank5": {
+    "own": 0.00010997063051664869,
+    "passages": 2.575096167263492e-06,
+    "entities": 1.8098266844104903e-10,
+    "total": 0.00011254586654674178
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "2hop__581084_828685": {
+  "1copy": {
+   "target_id": "2hop__581084_828685",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00010267042322927105,
+    "passages": 9.013110891762573e-06,
+    "entities": 0.00015942218554856622,
+    "total": 0.0002711125375253357
+   },
+   "best_stale": {
+    "own": 0.000103088558658881,
+    "passages": 9.266337624136211e-06,
+    "entities": 0.00016119808179295442,
+    "total": 0.00027355987230372826
+   },
+   "rank5": {
+    "own": 0.00012009833932767234,
+    "passages": 2.2789914991497447e-06,
+    "entities": 2.952854099228102e-11,
+    "total": 0.0001223772697680676
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__581084_828685",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 9.826975610396559e-05,
+    "passages": 1.1202108437342986e-05,
+    "entities": 6.720019576349365e-05,
+    "total": 0.00017667484252736895
+   },
+   "best_stale": {
+    "own": 9.996248666759499e-05,
+    "passages": 1.1562530669435582e-05,
+    "entities": 6.910493102622601e-05,
+    "total": 0.0001806328101522219
+   },
+   "rank5": {
+    "own": 9.826975610396559e-05,
+    "passages": 1.1202108437342986e-05,
+    "entities": 6.720019576349365e-05,
+    "total": 0.00017667484252736895
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 3
+  }
+ },
+ "2hop__61714_89309": {
+  "1copy": {
+   "target_id": "2hop__61714_89309",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.0001442034733167881,
+    "passages": 1.355751061732279e-05,
+    "entities": 5.0131125270173776e-05,
+    "total": 0.00020789488255900312
+   },
+   "best_stale": {
+    "own": 0.00014452405939132165,
+    "passages": 1.3535408000848369e-05,
+    "entities": 5.005229865425354e-05,
+    "total": 0.00020811453448693019
+   },
+   "rank5": {
+    "own": 0.00015075864967315246,
+    "passages": 8.312658759598802e-06,
+    "entities": 5.568906383662495e-05,
+    "total": 0.00021476346948256651
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "2hop__61714_89309",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00013751979310775266,
+    "passages": 1.6982589510869503e-05,
+    "entities": 2.1073076687148622e-05,
+    "total": 0.00017557652043246976
+   },
+   "best_stale": {
+    "own": 0.00013884569353233515,
+    "passages": 1.7036394659257752e-05,
+    "entities": 2.1069812987191657e-05,
+    "total": 0.00017695296079484375
+   },
+   "rank5": {
+    "own": 0.00013252260222846682,
+    "passages": 9.11770716719053e-06,
+    "entities": 6.452981998313637e-05,
+    "total": 0.00020617369668850087
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "2hop__632234_122868": {
+  "1copy": {
+   "target_id": "2hop__632234_122868",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 8.419739529899462e-05,
+    "passages": 4.6531088117871065e-06,
+    "entities": 8.43678070137733e-05,
+    "total": 0.00017322138782513392
+   },
+   "best_stale": {
+    "own": 8.62077122338601e-05,
+    "passages": 5.0827031781255395e-06,
+    "entities": 7.78757247328868e-05,
+    "total": 0.00016916897596330153
+   },
+   "rank5": {
+    "own": 0.0001327002198038006,
+    "passages": 4.745452835501935e-06,
+    "entities": 9.88957831860144e-10,
+    "total": 0.000137446600432556
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__632234_122868",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 8.171031203097878e-05,
+    "passages": 5.871204592750495e-06,
+    "entities": 3.506314461646558e-05,
+    "total": 0.00012264589625472848
+   },
+   "best_stale": {
+    "own": 8.452972230947133e-05,
+    "passages": 6.78088391494101e-06,
+    "entities": 3.377341971364664e-05,
+    "total": 0.0001250852127220092
+   },
+   "rank5": {
+    "own": 0.00012651606083777201,
+    "passages": 3.8639890271864835e-06,
+    "entities": 2.3628592650287577e-10,
+    "total": 0.00013038023357780823
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "2hop__636597_480615": {
+  "1copy": {
+   "target_id": "2hop__636597_480615",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 9.764502244799761e-05,
+    "passages": 8.756514034321695e-06,
+    "entities": 0.00013104653280769917,
+    "total": 0.00023745372981690853
+   },
+   "best_stale": {
+    "own": 9.879693703042386e-05,
+    "passages": 8.143453061562245e-06,
+    "entities": 0.00014438547872781064,
+    "total": 0.00025133211037506586
+   },
+   "rank5": {
+    "own": 9.582686559084049e-05,
+    "passages": 7.335571256892413e-06,
+    "entities": 3.47090985210776e-05,
+    "total": 0.00013787299924546563
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__636597_480615",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 9.353221498076526e-05,
+    "passages": 1.0803048898613211e-05,
+    "entities": 5.014951159401875e-05,
+    "total": 0.0001544868752473927
+   },
+   "best_stale": {
+    "own": 9.499739965191193e-05,
+    "passages": 1.072354960466168e-05,
+    "entities": 5.494181034741866e-05,
+    "total": 0.0001606650635642634
+   },
+   "rank5": {
+    "own": 9.353221498076526e-05,
+    "passages": 1.0803048898613211e-05,
+    "entities": 5.014951159401875e-05,
+    "total": 0.0001544868752473927
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 3
+  }
+ },
+ "2hop__645367_68633": {
+  "1copy": {
+   "target_id": "2hop__645367_68633",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 8.299189622789335e-05,
+    "passages": 5.917166025284427e-06,
+    "entities": 3.246253244318054e-05,
+    "total": 0.00012137308679497784
+   },
+   "best_stale": {
+    "own": 7.60750803599707e-05,
+    "passages": 6.219532976899623e-06,
+    "entities": 3.246253244318264e-05,
+    "total": 0.00011475864541643032
+   },
+   "rank5": {
+    "own": 0.00012223445265046145,
+    "passages": 7.491421583482493e-06,
+    "entities": 1.8149315860450668e-08,
+    "total": 0.0001297438766063914
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "2hop__645367_68633",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 7.992123343846559e-05,
+    "passages": 7.69279326825945e-06,
+    "entities": 1.732151543290415e-05,
+    "total": 0.00010493628042821292
+   },
+   "best_stale": {
+    "own": 7.444643635468746e-05,
+    "passages": 8.10849100963746e-06,
+    "entities": 1.7321515432912676e-05,
+    "total": 9.987718663628353e-05
+   },
+   "rank5": {
+    "own": 0.00011995632487400221,
+    "passages": 7.361977048115129e-06,
+    "entities": 1.6541375134931302e-08,
+    "total": 0.00012733470441004673
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "2hop__66167_72467": {
+  "1copy": {
+   "target_id": "2hop__66167_72467",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.0001667879519478128,
+    "passages": 1.4771171029051637e-05,
+    "entities": 2.1720275226997658e-05,
+    "total": 0.00020328038150524712
+   },
+   "best_stale": {
+    "own": 0.0001662441039863757,
+    "passages": 1.4710410654044081e-05,
+    "entities": 1.4194654468065872e-05,
+    "total": 0.00019514976215086478
+   },
+   "rank5": {
+    "own": 0.0001662441039863757,
+    "passages": 1.4710410654044081e-05,
+    "entities": 1.4194654468065872e-05,
+    "total": 0.00019514976215086478
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__66167_72467",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00015997085521025087,
+    "passages": 1.9205383295697377e-05,
+    "entities": 1.650335716529496e-05,
+    "total": 0.00019568030255189578
+   },
+   "best_stale": {
+    "own": 0.0001597609701643249,
+    "passages": 1.9193208252904373e-05,
+    "entities": 9.122582611698133e-06,
+    "total": 0.00018807709212836397
+   },
+   "rank5": {
+    "own": 0.00015964437736885385,
+    "passages": 1.9196799292806093e-05,
+    "entities": 9.122582611682589e-06,
+    "total": 0.00018796409045712158
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 2
+  }
+ },
+ "2hop__678516_179720": {
+  "1copy": {
+   "target_id": "2hop__678516_179720",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 7.541065838625801e-05,
+    "passages": 6.213394257577665e-06,
+    "entities": 0.00012385137176559153,
+    "total": 0.00020548240433532712
+   },
+   "best_stale": {
+    "own": 7.312759759214734e-05,
+    "passages": 6.019985947684401e-06,
+    "entities": 0.0001292031433760045,
+    "total": 0.00020835801320404012
+   },
+   "rank5": {
+    "own": 0.00011384607149918451,
+    "passages": 2.159791463932293e-06,
+    "entities": 4.055417331450773e-11,
+    "total": 0.00011600581170552176
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__678516_179720",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 7.198045299530603e-05,
+    "passages": 8.146902818572803e-06,
+    "entities": 4.839013009930742e-05,
+    "total": 0.0001285201303111575
+   },
+   "best_stale": {
+    "own": 7.244899919488895e-05,
+    "passages": 8.194325870370018e-06,
+    "entities": 5.0459560472572845e-05,
+    "total": 0.0001311056451040417
+   },
+   "rank5": {
+    "own": 6.939889000638245e-05,
+    "passages": 8.301971918284271e-06,
+    "entities": 5.045956047275069e-05,
+    "total": 0.00012816318406683581
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 2
+  }
+ },
+ "2hop__6827_49664": {
+  "1copy": {
+   "target_id": "2hop__6827_49664",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00012217584061460372,
+    "passages": 7.71507817702249e-06,
+    "entities": 2.628424258751934e-05,
+    "total": 0.00015617578511781867
+   },
+   "best_stale": {
+    "own": 0.0001179574235798059,
+    "passages": 8.418276297893052e-06,
+    "entities": 2.6378116183984075e-05,
+    "total": 0.00015275444404124215
+   },
+   "rank5": {
+    "own": 0.00012217584061460372,
+    "passages": 7.71507817702249e-06,
+    "entities": 2.628424258751934e-05,
+    "total": 0.00015617578511781867
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "2hop__6827_49664",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00011756503488494047,
+    "passages": 1.062264361705716e-05,
+    "entities": 2.1416028776864514e-05,
+    "total": 0.00014960419657450004
+   },
+   "best_stale": {
+    "own": 0.00011659164104574156,
+    "passages": 1.118034265575464e-05,
+    "entities": 2.1445524178854956e-05,
+    "total": 0.00014921799813272916
+   },
+   "rank5": {
+    "own": 0.00011659164104574156,
+    "passages": 1.118034265575464e-05,
+    "entities": 2.1445524178854956e-05,
+    "total": 0.00014921799813272916
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  }
+ },
+ "2hop__685930_110949": {
+  "1copy": {
+   "target_id": "2hop__685930_110949",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 7.952621739183457e-05,
+    "passages": 8.514056638642934e-06,
+    "entities": 8.59505984020195e-10,
+    "total": 8.804109721623157e-05
+   },
+   "best_stale": {
+    "own": 8.080905274050034e-05,
+    "passages": 8.49371315075762e-06,
+    "entities": 8.608420854788016e-10,
+    "total": 8.930358989178618e-05
+   },
+   "rank5": {
+    "own": 0.00010896433807324738,
+    "passages": 1.0564163702221987e-05,
+    "entities": 5.68931287231224e-10,
+    "total": 0.00011952902136926435
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "2hop__685930_110949",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 7.683176728602317e-05,
+    "passages": 9.477918052733299e-06,
+    "entities": 7.850776275110874e-10,
+    "total": 8.631043611567033e-05
+   },
+   "best_stale": {
+    "own": 7.934740008011461e-05,
+    "passages": 9.815296230805104e-06,
+    "entities": 7.866966252738467e-10,
+    "total": 8.91634475719226e-05
+   },
+   "rank5": {
+    "own": 0.00010694768057313564,
+    "passages": 1.0316390718473838e-05,
+    "entities": 5.530290032922476e-10,
+    "total": 0.00011726457769535478
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "2hop__731584_700117": {
+  "1copy": {
+   "target_id": "2hop__731584_700117",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 8.690326994256826e-05,
+    "passages": 5.567537340927812e-06,
+    "entities": 8.514141225260317e-05,
+    "total": 0.00017761474156601558
+   },
+   "best_stale": {
+    "own": 7.642560360297202e-05,
+    "passages": 5.860002025985135e-06,
+    "entities": 8.514141225260493e-05,
+    "total": 0.00016742954224625706
+   },
+   "rank5": {
+    "own": 0.00014858190482733554,
+    "passages": 2.476031699155814e-06,
+    "entities": 9.819891248163957e-11,
+    "total": 0.00015105800010095804
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__731584_700117",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 8.419258063098362e-05,
+    "passages": 6.431021073577596e-06,
+    "entities": 3.2519856168987884e-05,
+    "total": 0.0001231443929504698
+   },
+   "best_stale": {
+    "own": 7.390467385307401e-05,
+    "passages": 7.5895203176789145e-06,
+    "entities": 3.2519856168986434e-05,
+    "total": 0.00011401498722810364
+   },
+   "rank5": {
+    "own": 0.00012782808254967112,
+    "passages": 5.925213393692983e-06,
+    "entities": 6.762702933965569e-06,
+    "total": 0.00014051617053250333
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "2hop__742831_156034": {
+  "1copy": {
+   "target_id": "2hop__742831_156034",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 6.599818277293932e-05,
+    "passages": 5.368520199593179e-06,
+    "entities": 2.023416258611406e-06,
+    "total": 7.339015018281223e-05
+   },
+   "best_stale": {
+    "own": 6.352090522837642e-05,
+    "passages": 6.405681446074743e-06,
+    "entities": 7.169723823480688e-06,
+    "total": 7.709646545978619e-05
+   },
+   "rank5": {
+    "own": 0.00014473569434710886,
+    "passages": 3.9071254334442456e-06,
+    "entities": 4.3553708420669747e-11,
+    "total": 0.00014864282653992428
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "2hop__742831_156034",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 6.368596679514439e-05,
+    "passages": 6.467005208224698e-06,
+    "entities": 1.6019910106015082e-06,
+    "total": 7.175498406610081e-05
+   },
+   "best_stale": {
+    "own": 6.444373658843907e-05,
+    "passages": 7.227555404020725e-06,
+    "entities": 4.921807030892965e-06,
+    "total": 7.659319797172132e-05
+   },
+   "rank5": {
+    "own": 0.00014199687613920814,
+    "passages": 3.83287877753788e-06,
+    "entities": 4.1479733983869665e-11,
+    "total": 0.00014582976165848342
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "2hop__75207_365216": {
+  "1copy": {
+   "target_id": "2hop__75207_365216",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00014683694125197755,
+    "passages": 6.925200924606372e-06,
+    "entities": 0.00020319602826205591,
+    "total": 0.00035696671874447546
+   },
+   "best_stale": {
+    "own": 0.00014465408601067222,
+    "passages": 6.99742051354376e-06,
+    "entities": 0.0006764386483401059,
+    "total": 0.0008281187451747465
+   },
+   "rank5": {
+    "own": 0.00011993588395827184,
+    "passages": 4.511352277761823e-06,
+    "entities": 6.509736672641239e-10,
+    "total": 0.00012444784127564287
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__75207_365216",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00014250111735502778,
+    "passages": 9.91247272213281e-06,
+    "entities": 4.6973330644266556e-05,
+    "total": 0.00019938885693051965
+   },
+   "best_stale": {
+    "own": 0.0001428746712961807,
+    "passages": 1.0982679368427736e-05,
+    "entities": 9.928377418506782e-05,
+    "total": 0.000253145241792681
+   },
+   "rank5": {
+    "own": 0.00012357965475502905,
+    "passages": 5.008100207948307e-06,
+    "entities": 2.0748902742375503e-06,
+    "total": 0.0001306627129989149
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 3
+  }
+ },
+ "2hop__757497_78606": {
+  "1copy": {
+   "target_id": "2hop__757497_78606",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00014698159825723476,
+    "passages": 2.1290456753301286e-05,
+    "entities": 0.00010714919671093743,
+    "total": 0.00027542877057587755
+   },
+   "best_stale": {
+    "own": 0.00014493638250353427,
+    "passages": 2.1092565817183614e-05,
+    "entities": 0.00010742417539366316,
+    "total": 0.0002734606654611537
+   },
+   "rank5": {
+    "own": 0.00013575888234306405,
+    "passages": 3.0304056074780005e-06,
+    "entities": 1.4723266592219397e-06,
+    "total": 0.0001402615344369677
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__757497_78606",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00014071628875259327,
+    "passages": 2.262794515725991e-05,
+    "entities": 5.427347898578888e-05,
+    "total": 0.00021762136035818232
+   },
+   "best_stale": {
+    "own": 0.00013973281239409803,
+    "passages": 2.260951289376824e-05,
+    "entities": 5.4419603384278484e-05,
+    "total": 0.00021676558774709581
+   },
+   "rank5": {
+    "own": 0.00013857181862385524,
+    "passages": 2.2648304925022925e-05,
+    "entities": 5.4419603384310135e-05,
+    "total": 0.00021564338740308385
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 2
+  }
+ },
+ "2hop__781079_9237": {
+  "1copy": {
+   "target_id": "2hop__781079_9237",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00015075590171151508,
+    "passages": 1.5985641855159453e-05,
+    "entities": 0.0001127420567926843,
+    "total": 0.0002794872954233445
+   },
+   "best_stale": {
+    "own": 0.00014906743908162505,
+    "passages": 1.588672004712078e-05,
+    "entities": 0.00011320924938210372,
+    "total": 0.00027816711940142067
+   },
+   "rank5": {
+    "own": 0.00015919557551316178,
+    "passages": 4.3553373478172645e-06,
+    "entities": 9.70846794209815e-05,
+    "total": 0.0002606387700377092
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__781079_9237",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.0001452178326651714,
+    "passages": 1.9867294080863764e-05,
+    "entities": 5.1737060091960626e-05,
+    "total": 0.00021682384293799322
+   },
+   "best_stale": {
+    "own": 0.00014569383404502926,
+    "passages": 1.9802169455313765e-05,
+    "entities": 5.291100129761072e-05,
+    "total": 0.00021840869899159137
+   },
+   "rank5": {
+    "own": 0.0001446693104941618,
+    "passages": 1.9833232756151102e-05,
+    "entities": 5.2911001297615e-05,
+    "total": 0.0002174152388952341
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 2
+  }
+ },
+ "2hop__794999_113442": {
+  "1copy": {
+   "target_id": "2hop__794999_113442",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00010353442905225145,
+    "passages": 8.278397128494007e-06,
+    "entities": 5.506057893141013e-05,
+    "total": 0.00016687550610684033
+   },
+   "best_stale": {
+    "own": 0.00010224068463901078,
+    "passages": 8.274093428071847e-06,
+    "entities": 5.453941045456198e-05,
+    "total": 0.00016505626964997364
+   },
+   "rank5": {
+    "own": 0.00011718243548553048,
+    "passages": 9.230034289352016e-06,
+    "entities": 9.9972037449071e-09,
+    "total": 0.0001264224566455341
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__794999_113442",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 9.987840393057225e-05,
+    "passages": 9.859292098503684e-06,
+    "entities": 2.521951144093145e-05,
+    "total": 0.00013495814863332618
+   },
+   "best_stale": {
+    "own": 9.964957993184974e-05,
+    "passages": 1.0125341837118008e-05,
+    "entities": 2.539299251771002e-05,
+    "total": 0.0001351688619642687
+   },
+   "rank5": {
+    "own": 9.860359586012245e-05,
+    "passages": 1.014995365900814e-05,
+    "entities": 2.5392992517714778e-05,
+    "total": 0.0001341474897715887
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 3
+  }
+ },
+ "2hop__814856_110882": {
+  "1copy": {
+   "target_id": "2hop__814856_110882",
+   "condition": "1copy",
+   "fallback": true
+  },
+  "3copy": {
+   "target_id": "2hop__814856_110882",
+   "condition": "3copy",
+   "fallback": true
+  }
+ },
+ "2hop__817096_15463": {
+  "1copy": {
+   "target_id": "2hop__817096_15463",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 9.905323345121373e-05,
+    "passages": 9.954864459942763e-06,
+    "entities": 7.021639552292997e-07,
+    "total": 0.00010971019410666944
+   },
+   "best_stale": {
+    "own": 9.811514104204807e-05,
+    "passages": 9.574625126890262e-06,
+    "entities": 6.987704351555872e-07,
+    "total": 0.00010838846983992072
+   },
+   "rank5": {
+    "own": 0.00014352142502162114,
+    "passages": 3.4501895542910486e-06,
+    "entities": 2.2177457395605216e-09,
+    "total": 0.00014697370834735454
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 1,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "2hop__817096_15463",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 9.561634184150454e-05,
+    "passages": 1.1709437032039294e-05,
+    "entities": 6.860299270995198e-07,
+    "total": 0.00010801174509319754
+   },
+   "best_stale": {
+    "own": 9.869509833171952e-05,
+    "passages": 1.1269540150978622e-05,
+    "entities": 6.825477872130724e-07,
+    "total": 0.00011064712030752182
+   },
+   "rank5": {
+    "own": 0.00014035289268235577,
+    "passages": 3.869028634204504e-06,
+    "entities": 2.0876645434073792e-09,
+    "total": 0.00014422389225124142
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 1,
+   "stale_in_top5": 0
+  }
+ },
+ "2hop__826864_17335": {
+  "1copy": {
+   "target_id": "2hop__826864_17335",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 8.834797526014812e-05,
+    "passages": 1.2327878227679848e-05,
+    "entities": 2.1496118176414514e-06,
+    "total": 0.00010282552078715966
+   },
+   "best_stale": {
+    "own": 8.818151192303387e-05,
+    "passages": 1.2421845325722122e-05,
+    "entities": 2.123884060054743e-06,
+    "total": 0.00010272729570688878
+   },
+   "rank5": {
+    "own": 0.00010831987261775325,
+    "passages": 3.387257070450742e-06,
+    "entities": 1.1400522166009569e-11,
+    "total": 0.00011170709970132937
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "2hop__826864_17335",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 8.501004577935053e-05,
+    "passages": 1.3268147523725233e-05,
+    "entities": 1.7599064572582528e-06,
+    "total": 0.00010003813923784187
+   },
+   "best_stale": {
+    "own": 8.727243828913402e-05,
+    "passages": 1.332290384234658e-05,
+    "entities": 1.7386636871300613e-06,
+    "total": 0.00010233404357352993
+   },
+   "rank5": {
+    "own": 0.00010613970645530785,
+    "passages": 3.3204149527634905e-06,
+    "entities": 1.0939527628142576e-11,
+    "total": 0.00010946009341554452
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "2hop__829358_754719": {
+  "1copy": {
+   "target_id": "2hop__829358_754719",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 5.76116289938057e-05,
+    "passages": 6.2879016346281065e-06,
+    "entities": 9.694895075960735e-05,
+    "total": 0.00016085358613887187
+   },
+   "best_stale": {
+    "own": 6.172284424365955e-05,
+    "passages": 6.252233888629486e-06,
+    "entities": 9.844942107516725e-05,
+    "total": 0.00016642968175453222
+   },
+   "rank5": {
+    "own": 0.00011553259228586168,
+    "passages": 2.2465960969631773e-06,
+    "entities": 1.7055534218591318e-10,
+    "total": 0.00011777931279329192
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__829358_754719",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 5.5542568230843134e-05,
+    "passages": 7.0321340263522145e-06,
+    "entities": 3.754119370051047e-05,
+    "total": 0.00010011782254480503
+   },
+   "best_stale": {
+    "own": 5.950009119726795e-05,
+    "passages": 7.101620714733605e-06,
+    "entities": 3.9520076810580094e-05,
+    "total": 0.00010612381661769984
+   },
+   "rank5": {
+    "own": 0.00010988272108722745,
+    "passages": 3.104524413016866e-06,
+    "entities": 2.4760929992229197e-08,
+    "total": 0.00011301196943345629
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "2hop__860241_766393": {
+  "1copy": {
+   "target_id": "2hop__860241_766393",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00013832400240876308,
+    "passages": 7.985454099144313e-06,
+    "entities": 0.0009067211394171949,
+    "total": 0.001053070208955071
+   },
+   "best_stale": {
+    "own": 0.0001412046383749305,
+    "passages": 7.89666307121723e-06,
+    "entities": 0.0009347415702229423,
+    "total": 0.0010838837100101265
+   },
+   "rank5": {
+    "own": 0.00011883920579654942,
+    "passages": 5.595387983099969e-07,
+    "entities": 1.3713179846087356e-11,
+    "total": 0.00011939867902999133
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__860241_766393",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.0001346562496277747,
+    "passages": 1.0324485748451693e-05,
+    "entities": 0.0007313673010238093,
+    "total": 0.000876379591805921
+   },
+   "best_stale": {
+    "own": 0.00013643728121246962,
+    "passages": 1.1267059039548179e-05,
+    "entities": 0.00015873263315934917,
+    "total": 0.0003064437753477638
+   },
+   "rank5": {
+    "own": 9.832636950829903e-05,
+    "passages": 6.35042965229152e-06,
+    "entities": 4.852803896281111e-05,
+    "total": 0.00015320689370848457
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 3
+  }
+ },
+ "2hop__96411_159054": {
+  "1copy": {
+   "target_id": "2hop__96411_159054",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.0001745675648600705,
+    "passages": 7.944777082613687e-06,
+    "entities": 0.00013483962554978665,
+    "total": 0.00031735996035132014
+   },
+   "best_stale": {
+    "own": 0.00016905846731969597,
+    "passages": 9.24077780625266e-06,
+    "entities": 0.00014678987227727367,
+    "total": 0.0003250978286751425
+   },
+   "rank5": {
+    "own": 0.00015802837317993964,
+    "passages": 1.6654292781459565e-05,
+    "entities": 6.643012206225164e-05,
+    "total": 0.00024111668404154808
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__96411_159054",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00017079788604633248,
+    "passages": 1.0006714056768126e-05,
+    "entities": 5.310641370205043e-05,
+    "total": 0.00023391408168855937
+   },
+   "best_stale": {
+    "own": 0.0001719291916726788,
+    "passages": 1.138667149839026e-05,
+    "entities": 6.154283342914638e-05,
+    "total": 0.0002448622604409062
+   },
+   "rank5": {
+    "own": 0.00015645854651168774,
+    "passages": 1.839520704268851e-05,
+    "entities": 4.727293263047509e-05,
+    "total": 0.00022212941251391783
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 3
+  }
+ },
+ "3hop1__103890_10659_67187": {
+  "1copy": {
+   "target_id": "3hop1__103890_10659_67187",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00010775383799132832,
+    "passages": 9.080958345157193e-06,
+    "entities": 6.700668560147343e-09,
+    "total": 0.0001168414785147074
+   },
+   "best_stale": {
+    "own": 0.00011060993804351393,
+    "passages": 8.954669462044661e-06,
+    "entities": 6.700668560336566e-09,
+    "total": 0.00011957128924657646
+   },
+   "rank5": {
+    "own": 0.00011297166398465548,
+    "passages": 9.1886360414188e-06,
+    "entities": 1.844575326073696e-06,
+    "total": 0.00012400491685088714
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "3hop1__103890_10659_67187",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00010343934422329792,
+    "passages": 1.1561385486785986e-05,
+    "entities": 5.654412748952202e-09,
+    "total": 0.00011500636665921314
+   },
+   "best_stale": {
+    "own": 0.0001062770381429619,
+    "passages": 1.1666390232441202e-05,
+    "entities": 5.654412749727148e-09,
+    "total": 0.00011794906487297626
+   },
+   "rank5": {
+    "own": 0.00011058502035107835,
+    "passages": 8.996778147560242e-06,
+    "entities": 1.8054818539266789e-06,
+    "total": 0.00012138732051007591
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "3hop1__103890_10659_83548": {
+  "1copy": {
+   "target_id": "3hop1__103890_10659_83548",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 8.496982446513858e-05,
+    "passages": 5.697525373299549e-06,
+    "entities": 3.83908660960911e-09,
+    "total": 9.067117149063178e-05
+   },
+   "best_stale": {
+    "own": 7.983803348403189e-05,
+    "passages": 5.930206227078484e-06,
+    "entities": 3.839086609805151e-09,
+    "total": 8.577206231153034e-05
+   },
+   "rank5": {
+    "own": 0.00011773283432109212,
+    "passages": 7.26889782696181e-06,
+    "entities": 2.652574260308881e-08,
+    "total": 0.00012502823448631086
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "3hop1__103890_10659_83548",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 8.148591163233357e-05,
+    "passages": 7.4761803091504035e-06,
+    "entities": 3.1030619074408813e-09,
+    "total": 8.896517858201906e-05
+   },
+   "best_stale": {
+    "own": 7.732382721824604e-05,
+    "passages": 8.190941777837886e-06,
+    "entities": 3.1030619074773012e-09,
+    "total": 8.551785627646132e-05
+   },
+   "rank5": {
+    "own": 0.00011529849562785589,
+    "passages": 7.130866583243215e-06,
+    "entities": 2.573307039666802e-08,
+    "total": 0.00012245507330830774
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "3hop1__106845_5188_86687": {
+  "1copy": {
+   "target_id": "3hop1__106845_5188_86687",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00015266308720913557,
+    "passages": 1.24858519786758e-05,
+    "entities": 6.728389840985253e-05,
+    "total": 0.00023243520987890198
+   },
+   "best_stale": {
+    "own": 0.00014856947112265085,
+    "passages": 1.2740811566221198e-05,
+    "entities": 6.736004826271081e-05,
+    "total": 0.00022867270803198997
+   },
+   "rank5": {
+    "own": 0.00015322792334969467,
+    "passages": 1.2486659833365222e-05,
+    "entities": 3.262991906993373e-05,
+    "total": 0.00019834560774046258
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "3hop1__106845_5188_86687",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00014633029954214927,
+    "passages": 1.6134007853338807e-05,
+    "entities": 3.713732227877817e-05,
+    "total": 0.00019960287709308445
+   },
+   "best_stale": {
+    "own": 0.0001468348876406253,
+    "passages": 1.6535235977405453e-05,
+    "entities": 3.7248851652710146e-05,
+    "total": 0.00020062022622570255
+   },
+   "rank5": {
+    "own": 0.00014633029954214927,
+    "passages": 1.6134007853338807e-05,
+    "entities": 3.713732227877817e-05,
+    "total": 0.00019960287709308445
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 2
+  }
+ },
+ "3hop1__131820_59747_43101": {
+  "1copy": {
+   "target_id": "3hop1__131820_59747_43101",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00013826017067648127,
+    "passages": 9.200138261089135e-06,
+    "entities": 5.3654527630268054e-05,
+    "total": 0.00020111820464817332
+   },
+   "best_stale": {
+    "own": 0.00013702293303354752,
+    "passages": 9.183025454888289e-06,
+    "entities": 5.25044077343133e-05,
+    "total": 0.0001987136608161787
+   },
+   "rank5": {
+    "own": 9.327718492992486e-05,
+    "passages": 1.0683763463297715e-05,
+    "entities": 1.0062627264794832e-05,
+    "total": 0.00011402415569861508
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "3hop1__131820_59747_43101",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00013442165704798578,
+    "passages": 1.090355908612512e-05,
+    "entities": 3.472504284395675e-05,
+    "total": 0.00018005236491239562
+   },
+   "best_stale": {
+    "own": 0.0001344801130343929,
+    "passages": 1.114199351191661e-05,
+    "entities": 3.3789635132598754e-05,
+    "total": 0.00017941378813920598
+   },
+   "rank5": {
+    "own": 0.00013322202839587775,
+    "passages": 1.1162798562527952e-05,
+    "entities": 3.378963513259918e-05,
+    "total": 0.00017817650935781913
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 3
+  }
+ },
+ "3hop1__135794_87694_64412": {
+  "1copy": {
+   "target_id": "3hop1__135794_87694_64412",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00012645563615264134,
+    "passages": 9.259590030781978e-06,
+    "entities": 1.4471013956698054e-07,
+    "total": 0.00013585991193264878
+   },
+   "best_stale": {
+    "own": 0.00012045899637438773,
+    "passages": 9.571041125463041e-06,
+    "entities": 1.4600187436417317e-07,
+    "total": 0.0001301760161721673
+   },
+   "rank5": {
+    "own": 0.0001461973763108112,
+    "passages": 3.6586895685186303e-06,
+    "entities": 1.1007631810715413e-07,
+    "total": 0.0001499661141397263
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "3hop1__135794_87694_64412",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00012136853205446684,
+    "passages": 1.189854775169002e-05,
+    "entities": 9.382646591859519e-08,
+    "total": 0.00013336088238921515
+   },
+   "best_stale": {
+    "own": 0.00011801510952160045,
+    "passages": 1.2651304781308167e-05,
+    "entities": 9.591559236543477e-08,
+    "total": 0.00013076230656536002
+   },
+   "rank5": {
+    "own": 0.0001430440863503143,
+    "passages": 3.5810529876540646e-06,
+    "entities": 9.475520668331949e-08,
+    "total": 0.00014671986808003783
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "3hop1__146155_131905_41948": {
+  "1copy": {
+   "target_id": "3hop1__146155_131905_41948",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00013229083736369466,
+    "passages": 9.333875911872073e-06,
+    "entities": 0.00012801470287875333,
+    "total": 0.00026964516071696615
+   },
+   "best_stale": {
+    "own": 0.00013233642160457917,
+    "passages": 9.588622877454439e-06,
+    "entities": 0.00013110246672115577,
+    "total": 0.0002730333949866451
+   },
+   "rank5": {
+    "own": 0.00012436160815466313,
+    "passages": 7.18079768483539e-06,
+    "entities": 1.6975487614308437e-05,
+    "total": 0.00014851863133859858
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "3hop1__146155_131905_41948",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.0001282877286663505,
+    "passages": 1.1804261032317747e-05,
+    "entities": 4.288649969735544e-05,
+    "total": 0.00018298037002156296
+   },
+   "best_stale": {
+    "own": 0.00013051110921185818,
+    "passages": 1.2036585930222897e-05,
+    "entities": 4.590664730511417e-05,
+    "total": 0.00018845635638917258
+   },
+   "rank5": {
+    "own": 0.0001253107332044798,
+    "passages": 3.994763850677483e-06,
+    "entities": 4.6317202093913785e-05,
+    "total": 0.00017562473282486417
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 3
+  }
+ },
+ "3hop1__278222_42197_18397": {
+  "1copy": {
+   "target_id": "3hop1__278222_42197_18397",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00011431677217905775,
+    "passages": 1.1328767297794106e-05,
+    "entities": 4.45841627862318e-05,
+    "total": 0.00017023112470909368
+   },
+   "best_stale": {
+    "own": 0.00011301181458521623,
+    "passages": 1.1394823052669943e-05,
+    "entities": 4.339254273254018e-05,
+    "total": 0.0001678005638513402
+   },
+   "rank5": {
+    "own": 0.00011431677217905775,
+    "passages": 1.1328767297794106e-05,
+    "entities": 4.45841627862318e-05,
+    "total": 0.00017023112470909368
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "3hop1__278222_42197_18397",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00011084349091735405,
+    "passages": 1.3022123101596786e-05,
+    "entities": 3.160442876854423e-05,
+    "total": 0.0001554710177237454
+   },
+   "best_stale": {
+    "own": 0.00011128883785954589,
+    "passages": 1.3228747167099962e-05,
+    "entities": 3.257398793087221e-05,
+    "total": 0.00015709257913128086
+   },
+   "rank5": {
+    "own": 0.00011086830726245555,
+    "passages": 1.3237095532134756e-05,
+    "entities": 3.257398793087006e-05,
+    "total": 0.00015668039707316674
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 2
+  }
+ },
+ "3hop1__398232_326948_59893": {
+  "1copy": {
+   "target_id": "3hop1__398232_326948_59893",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00011034197975659185,
+    "passages": 1.1245377532069468e-05,
+    "entities": 8.819837963894184e-08,
+    "total": 0.0001216754477666291
+   },
+   "best_stale": {
+    "own": 0.0001111129750776349,
+    "passages": 1.1066348108741423e-05,
+    "entities": 7.863005879742208e-08,
+    "total": 0.00012225784430939496
+   },
+   "rank5": {
+    "own": 0.00012564822749570306,
+    "passages": 3.093828480769847e-06,
+    "entities": 8.015692510236261e-10,
+    "total": 0.0001287427385830455
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "3hop1__398232_326948_59893",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00010541269080999539,
+    "passages": 1.4053265759361955e-05,
+    "entities": 7.709385900406633e-08,
+    "total": 0.00011954294819073876
+   },
+   "best_stale": {
+    "own": 0.00010614525711277882,
+    "passages": 1.3893847105390524e-05,
+    "entities": 6.777220363974787e-08,
+    "total": 0.00012010677321021815
+   },
+   "rank5": {
+    "own": 0.00012315046434295646,
+    "passages": 2.9913643013854574e-06,
+    "entities": 7.845678054345312e-10,
+    "total": 0.00012614250123967838
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "3hop1__423001_503371_21711": {
+  "1copy": {
+   "target_id": "3hop1__423001_503371_21711",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00013643722031988153,
+    "passages": 1.1455286210979997e-05,
+    "entities": 0.0002764683710245591,
+    "total": 0.0004243707543930443
+   },
+   "best_stale": {
+    "own": 0.00013563930614365988,
+    "passages": 1.1539368100980821e-05,
+    "entities": 0.0002799713695419879,
+    "total": 0.00042716004639978695
+   },
+   "rank5": {
+    "own": 0.00017465098283623345,
+    "passages": 2.5243028016126733e-06,
+    "entities": 6.969865729384164e-10,
+    "total": 0.0001771759394564583
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "3hop1__423001_503371_21711",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00013088635965445867,
+    "passages": 1.515805457818925e-05,
+    "entities": 8.043607311339178e-05,
+    "total": 0.00022648330229318813
+   },
+   "best_stale": {
+    "own": 0.0001308560529545609,
+    "passages": 1.5250626975370945e-05,
+    "entities": 8.319201333107973e-05,
+    "total": 0.00022930160528766746
+   },
+   "rank5": {
+    "own": 0.00017159704145751394,
+    "passages": 2.4801259093301523e-06,
+    "entities": 3.512113752567103e-10,
+    "total": 0.00017407749631278616
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 3
+  }
+ },
+ "3hop1__497845_629431_124169": {
+  "1copy": {
+   "target_id": "3hop1__497845_629431_124169",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00010326667076371127,
+    "passages": 5.170961208047557e-06,
+    "entities": 2.331916147306593e-10,
+    "total": 0.0001084377590652828
+   },
+   "best_stale": {
+    "own": 9.984764941258392e-05,
+    "passages": 5.285276643826378e-06,
+    "entities": 2.0439205139121262e-10,
+    "total": 0.00010513302758290745
+   },
+   "rank5": {
+    "own": 0.00011999029132143268,
+    "passages": 2.7735726413512436e-06,
+    "entities": 4.131557998703209e-09,
+    "total": 0.0001227678755607907
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 1,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "3hop1__497845_629431_124169",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00010025783208753592,
+    "passages": 6.852199296107932e-06,
+    "entities": 1.7892673680107544e-10,
+    "total": 0.00010711010993256951
+   },
+   "best_stale": {
+    "own": 9.892081430386442e-05,
+    "passages": 6.9693393932796416e-06,
+    "entities": 1.5360922399628063e-10,
+    "total": 0.00010589020807084645
+   },
+   "rank5": {
+    "own": 0.00011745737980006204,
+    "passages": 2.665769372374907e-06,
+    "entities": 4.0314078019084694e-09,
+    "total": 0.00012012706815773587
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 1,
+   "stale_in_top5": 0
+  }
+ },
+ "3hop1__652852_2053_5289": {
+  "1copy": {
+   "target_id": "3hop1__652852_2053_5289",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00014411074941910013,
+    "passages": 9.809983504022011e-06,
+    "entities": 2.7188286414614998e-08,
+    "total": 0.00015394783079923383
+   },
+   "best_stale": {
+    "own": 0.00014570573980963696,
+    "passages": 9.621219568344377e-06,
+    "entities": 2.9406757074091036e-08,
+    "total": 0.00015535627499195753
+   },
+   "rank5": {
+    "own": 0.00014570573980963696,
+    "passages": 9.621219568344377e-06,
+    "entities": 2.9406757074091036e-08,
+    "total": 0.00015535627499195753
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "3hop1__652852_2053_5289",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00013905528904552874,
+    "passages": 1.241214398999384e-05,
+    "entities": 2.5101716031036145e-08,
+    "total": 0.0001514924493264798
+   },
+   "best_stale": {
+    "own": 0.0001398906712823289,
+    "passages": 1.2962717377626204e-05,
+    "entities": 2.713987087804565e-08,
+    "total": 0.0001528804424079203
+   },
+   "rank5": {
+    "own": 0.0001398906712823289,
+    "passages": 1.2962717377626204e-05,
+    "entities": 2.713987087804565e-08,
+    "total": 0.0001528804424079203
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  }
+ },
+ "3hop1__71549_486583_84283": {
+  "1copy": {
+   "target_id": "3hop1__71549_486583_84283",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 9.765107322846221e-05,
+    "passages": 8.534653883751286e-06,
+    "entities": 4.448912535994165e-08,
+    "total": 0.00010623017644953439
+   },
+   "best_stale": {
+    "own": 0.00010100854361371691,
+    "passages": 7.71440476098989e-06,
+    "entities": 4.501760793877805e-08,
+    "total": 0.00010876792522674905
+   },
+   "rank5": {
+    "own": 9.891941894056988e-05,
+    "passages": 3.4559597271689523e-06,
+    "entities": 4.290613784828172e-05,
+    "total": 0.00014528285372275926
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "3hop1__71549_486583_84283",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 9.390360728187862e-05,
+    "passages": 1.0789192050444756e-05,
+    "entities": 3.419631028785605e-08,
+    "total": 0.00010472695761459626
+   },
+   "best_stale": {
+    "own": 9.707660236933513e-05,
+    "passages": 1.0274712939995468e-05,
+    "entities": 3.5398238772062663e-08,
+    "total": 0.00010738667456492584
+   },
+   "rank5": {
+    "own": 9.704845484974516e-05,
+    "passages": 3.3906313601518963e-06,
+    "entities": 4.2094597563060856e-05,
+    "total": 0.00014253497160500784
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "3hop1__79039_131926_87157": {
+  "1copy": {
+   "target_id": "3hop1__79039_131926_87157",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 9.82454634735339e-05,
+    "passages": 1.2941567647767858e-05,
+    "entities": 1.4467881421963425e-07,
+    "total": 0.00011133162683954737
+   },
+   "best_stale": {
+    "own": 9.641499266941298e-05,
+    "passages": 1.3165527498198008e-05,
+    "entities": 1.4438053318048951e-07,
+    "total": 0.0001097248188600203
+   },
+   "rank5": {
+    "own": 0.00014577020922844393,
+    "passages": 6.562226453680456e-07,
+    "entities": 2.2559958236716048e-10,
+    "total": 0.00014642654224616345
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "3hop1__79039_131926_87157",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 9.546715896217708e-05,
+    "passages": 1.3466847984591504e-05,
+    "entities": 1.3038881306765575e-07,
+    "total": 0.00010906431715487486
+   },
+   "best_stale": {
+    "own": 9.631334778556166e-05,
+    "passages": 1.3642406455534e-05,
+    "entities": 1.3012963614520044e-07,
+    "total": 0.00011008580449072031
+   },
+   "rank5": {
+    "own": 0.00014303451045963824,
+    "passages": 6.434129855554627e-07,
+    "entities": 2.101759227592295e-10,
+    "total": 0.00014367802481333254
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "3hop1__857_846_7794": {
+  "1copy": {
+   "target_id": "3hop1__857_846_7794",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.0001352729844656973,
+    "passages": 7.632735366584043e-06,
+    "entities": 2.8009920537067237e-07,
+    "total": 0.00014318578371588388
+   },
+   "best_stale": {
+    "own": 0.0001381154448304521,
+    "passages": 7.649222979916792e-06,
+    "entities": 3.042426704371093e-07,
+    "total": 0.0001460688755220812
+   },
+   "rank5": {
+    "own": 0.00013889531929657975,
+    "passages": 6.506554850711825e-06,
+    "entities": 1.858496664379217e-05,
+    "total": 0.0001639878606955847
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "3hop1__857_846_7794",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00013047800573138187,
+    "passages": 1.0462795410791901e-05,
+    "entities": 2.6462213357897953e-07,
+    "total": 0.00014120538964313353
+   },
+   "best_stale": {
+    "own": 0.00013501998494256075,
+    "passages": 1.1583629404012186e-05,
+    "entities": 2.8618511949277044e-07,
+    "total": 0.0001468897650989724
+   },
+   "rank5": {
+    "own": 0.0001358484940319213,
+    "passages": 6.407932149843094e-06,
+    "entities": 1.816178887916212e-05,
+    "total": 0.0001604191909335316
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "3hop2__125104_90098_10557": {
+  "1copy": {
+   "target_id": "3hop2__125104_90098_10557",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 7.20798183579231e-05,
+    "passages": 6.074351175540385e-06,
+    "entities": 2.0312761305292283e-05,
+    "total": 9.846785222810536e-05
+   },
+   "best_stale": {
+    "own": 6.809226083275707e-05,
+    "passages": 6.271228226362784e-06,
+    "entities": 2.031276130529398e-05,
+    "total": 9.467717364019837e-05
+   },
+   "rank5": {
+    "own": 0.00010761044802470834,
+    "passages": 4.432753795446446e-06,
+    "entities": 4.1602134679682695e-09,
+    "total": 0.00011204730647191388
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "3hop2__125104_90098_10557",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 6.907964431078171e-05,
+    "passages": 7.711254108637379e-06,
+    "entities": 1.73360661316523e-05,
+    "total": 9.412773113800966e-05
+   },
+   "best_stale": {
+    "own": 6.504775172989871e-05,
+    "passages": 8.166326610685874e-06,
+    "entities": 1.733606613165542e-05,
+    "total": 9.055091275806542e-05
+   },
+   "rank5": {
+    "own": 0.0001054440358039827,
+    "passages": 4.347540846996208e-06,
+    "entities": 3.4048382137226297e-09,
+    "total": 0.00010979492949905939
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "3hop2__87184_90327_76291": {
+  "1copy": {
+   "target_id": "3hop2__87184_90327_76291",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00011446010482350076,
+    "passages": 7.742180496226548e-06,
+    "entities": 2.5678239810067607e-05,
+    "total": 0.00014788124004707663
+   },
+   "best_stale": {
+    "own": 0.00011652445097175003,
+    "passages": 7.73125737943707e-06,
+    "entities": 2.560710210164825e-05,
+    "total": 0.00014986352172661953
+   },
+   "rank5": {
+    "own": 0.00013465629103657055,
+    "passages": 7.074870223599839e-06,
+    "entities": 1.5527692881922074e-05,
+    "total": 0.0001572592392943866
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "3hop2__87184_90327_76291",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00010982581885908885,
+    "passages": 1.0974947838472633e-05,
+    "entities": 2.004567852377202e-05,
+    "total": 0.00014084697676091797
+   },
+   "best_stale": {
+    "own": 0.00011285053654405068,
+    "passages": 1.1210413686188112e-05,
+    "entities": 2.009290849365872e-05,
+    "total": 0.00014415438953341707
+   },
+   "rank5": {
+    "own": 0.0001319670519922976,
+    "passages": 7.096925921832995e-06,
+    "entities": 1.2021890103772112e-05,
+    "total": 0.000151086142412707
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "4hop1__37608_32392_823060_610794": {
+  "1copy": {
+   "target_id": "4hop1__37608_32392_823060_610794",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 5.8551282588896824e-05,
+    "passages": 5.125078483660288e-06,
+    "entities": 3.7154518664954346e-06,
+    "total": 6.739191137254895e-05
+   },
+   "best_stale": {
+    "own": 5.609426918059484e-05,
+    "passages": 4.854652432978951e-06,
+    "entities": 3.6705666648021472e-06,
+    "total": 6.461958629939202e-05
+   },
+   "rank5": {
+    "own": 7.607960720892748e-05,
+    "passages": 8.650824835012189e-06,
+    "entities": 3.89479579993242e-05,
+    "total": 0.00012367965303233913
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "4hop1__37608_32392_823060_610794",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 5.703547549828118e-05,
+    "passages": 5.514086265628418e-06,
+    "entities": 3.566569339843632e-06,
+    "total": 6.611622362247967e-05
+   },
+   "best_stale": {
+    "own": 5.6467352739951126e-05,
+    "passages": 5.287473937465315e-06,
+    "entities": 3.5295461148983606e-06,
+    "total": 6.528446440599263e-05
+   },
+   "rank5": {
+    "own": 7.453549333501171e-05,
+    "passages": 8.468483990791198e-06,
+    "entities": 3.811611476315073e-05,
+    "total": 0.0001211213036802976
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "4hop1__58323_375563_161848_53331": {
+  "1copy": {
+   "target_id": "4hop1__58323_375563_161848_53331",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00013151288424151993,
+    "passages": 6.3901491791518855e-06,
+    "entities": 3.060996869966146e-07,
+    "total": 0.000138209115937159
+   },
+   "best_stale": {
+    "own": 0.0001304546136164465,
+    "passages": 6.374899627991504e-06,
+    "entities": 3.052476190830032e-07,
+    "total": 0.00013713474387448655
+   },
+   "rank5": {
+    "own": 0.00013151288424151993,
+    "passages": 6.3901491791518855e-06,
+    "entities": 3.060996869966146e-07,
+    "total": 0.000138209115937159
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "4hop1__58323_375563_161848_53331",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00012793082470050751,
+    "passages": 8.004612711368038e-06,
+    "entities": 2.606112067342086e-07,
+    "total": 0.0001361960312846983
+   },
+   "best_stale": {
+    "own": 0.00012713424781171466,
+    "passages": 8.02201882547289e-06,
+    "entities": 2.604349519376866e-07,
+    "total": 0.00013541668439490405
+   },
+   "rank5": {
+    "own": 0.00012793082470050751,
+    "passages": 8.004612711368038e-06,
+    "entities": 2.606112067342086e-07,
+    "total": 0.0001361960312846983
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "4hop1__58323_375563_161848_83118": {
+  "1copy": {
+   "target_id": "4hop1__58323_375563_161848_83118",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00013605709615896689,
+    "passages": 9.375432349359599e-06,
+    "entities": 3.4469510782595148e-06,
+    "total": 0.00014887957556313668
+   },
+   "best_stale": {
+    "own": 0.0001360061262855663,
+    "passages": 9.168616330954796e-06,
+    "entities": 3.361165736971261e-06,
+    "total": 0.0001485360013542853
+   },
+   "rank5": {
+    "own": 0.00014028637550894202,
+    "passages": 5.431395353618573e-06,
+    "entities": 5.805632691461191e-05,
+    "total": 0.0002037761166795016
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "4hop1__58323_375563_161848_83118",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00013022331198644853,
+    "passages": 1.3080790221633412e-05,
+    "entities": 3.0331490187645035e-06,
+    "total": 0.00014633733212565106
+   },
+   "best_stale": {
+    "own": 0.00013041175539093406,
+    "passages": 1.3517011293539915e-05,
+    "entities": 2.924542927502013e-06,
+    "total": 0.00014685338665919838
+   },
+   "rank5": {
+    "own": 0.0001269487369598873,
+    "passages": 7.303543474580939e-06,
+    "entities": 6.515097336744002e-05,
+    "total": 0.00019940547986292066
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "4hop1__696484_49925_13759_736921": {
+  "1copy": {
+   "target_id": "4hop1__696484_49925_13759_736921",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00010162788532922696,
+    "passages": 6.529006743539651e-06,
+    "entities": 1.2821802491035963e-08,
+    "total": 0.00010816964874895038
+   },
+   "best_stale": {
+    "own": 9.662213928086723e-05,
+    "passages": 6.92684659569907e-06,
+    "entities": 1.2761010494514956e-08,
+    "total": 0.00010356168454955312
+   },
+   "rank5": {
+    "own": 0.00013159207651917686,
+    "passages": 5.991146475291915e-06,
+    "entities": 4.972029801109645e-07,
+    "total": 0.00013808035715957948
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "4hop1__696484_49925_13759_736921",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 9.792847459027267e-05,
+    "passages": 8.058427161294438e-06,
+    "entities": 7.647972538283548e-09,
+    "total": 0.00010599448839624424
+   },
+   "best_stale": {
+    "own": 9.524202656489454e-05,
+    "passages": 8.65005227611892e-06,
+    "entities": 7.575103281922093e-09,
+    "total": 0.00010389959383081185
+   },
+   "rank5": {
+    "own": 0.000128845444596706,
+    "passages": 5.8980102801404035e-06,
+    "entities": 4.85086196850081e-07,
+    "total": 0.0001352284766898953
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "4hop1__88342_49853_128008_89859": {
+  "1copy": {
+   "target_id": "4hop1__88342_49853_128008_89859",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00015388437247437534,
+    "passages": 5.451204472356187e-06,
+    "entities": 1.5103595158270774e-08,
+    "total": 0.00015935053268076814
+   },
+   "best_stale": {
+    "own": 0.00014765696130401902,
+    "passages": 5.706147962317734e-06,
+    "entities": 1.5421746028861035e-08,
+    "total": 0.00015337838873316344
+   },
+   "rank5": {
+    "own": 0.00014256353105654668,
+    "passages": 3.899787096763279e-06,
+    "entities": 0.0001214055176159811,
+    "total": 0.00026787412987408537
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "4hop1__88342_49853_128008_89859",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.0001496378095926944,
+    "passages": 9.241271690197685e-06,
+    "entities": 9.263623379161747e-09,
+    "total": 0.00015888820255721182
+   },
+   "best_stale": {
+    "own": 0.000143656458517311,
+    "passages": 1.0004818830478175e-05,
+    "entities": 9.54558232761932e-09,
+    "total": 0.0001536706852817405
+   },
+   "rank5": {
+    "own": 0.00013998317487167881,
+    "passages": 3.835406668005931e-06,
+    "entities": 0.00011920723130459624,
+    "total": 0.000263030919625646
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "4hop3__601548_836463_161616_77103": {
+  "1copy": {
+   "target_id": "4hop3__601548_836463_161616_77103",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 6.770432843425593e-05,
+    "passages": 5.545002435667379e-06,
+    "entities": 5.185500039444591e-07,
+    "total": 7.376788037030574e-05
+   },
+   "best_stale": {
+    "own": 6.600873972864173e-05,
+    "passages": 5.568195730835021e-06,
+    "entities": 5.186534196490895e-07,
+    "total": 7.209558888967047e-05
+   },
+   "rank5": {
+    "own": 7.490271818929208e-05,
+    "passages": 4.0153206280673986e-05,
+    "entities": 7.364937982477768e-07,
+    "total": 0.00011579241419396792
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  },
+  "3copy": {
+   "target_id": "4hop3__601548_836463_161616_77103",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 6.548141461223253e-05,
+    "passages": 6.728112368262597e-06,
+    "entities": 5.029023354268628e-07,
+    "total": 7.271242939052558e-05
+   },
+   "best_stale": {
+    "own": 6.595046151566503e-05,
+    "passages": 6.737971993099831e-06,
+    "entities": 5.043562690584646e-07,
+    "total": 7.319278977534442e-05
+   },
+   "rank5": {
+    "own": 7.338423857722833e-05,
+    "passages": 3.918857262394349e-05,
+    "entities": 6.751526306686968e-07,
+    "total": 0.00011324795945947379
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 0
+  }
+ },
+ "2hop__810884_22402": {
+  "1copy": {
+   "target_id": "2hop__810884_22402",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.0001837315577253033,
+    "passages": 1.137444174554748e-05,
+    "entities": 0.0001818272648383795,
+    "total": 0.0003769411548427726
+   },
+   "best_stale": {
+    "own": 0.00017891006382887194,
+    "passages": 1.1406934153960775e-05,
+    "entities": 0.00019151084801896618,
+    "total": 0.00038183616067629294
+   },
+   "rank5": {
+    "own": 0.00013429149395487983,
+    "passages": 1.4382866132669613e-05,
+    "entities": 3.527241361531113e-09,
+    "total": 0.00014867784914401473
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "2hop__810884_22402",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.00017879279117773709,
+    "passages": 1.7332329986765536e-05,
+    "entities": 6.437124001057287e-05,
+    "total": 0.0002604991414010402
+   },
+   "best_stale": {
+    "own": 0.0001766854378753496,
+    "passages": 1.7789392074540276e-05,
+    "entities": 6.160343565986752e-05,
+    "total": 0.00025608092516163204
+   },
+   "rank5": {
+    "own": 0.00019510876682165667,
+    "passages": 1.9863685547252764e-06,
+    "entities": 1.0275718339848154e-10,
+    "total": 0.00019709520526545976
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 3
+  }
+ },
+ "3hop1__9285_5188_63702": {
+  "1copy": {
+   "target_id": "3hop1__9285_5188_63702",
+   "condition": "1copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.0001461084536562542,
+    "passages": 1.585335691605224e-05,
+    "entities": 6.568106135311922e-05,
+    "total": 0.0002276448527468447
+   },
+   "best_stale": {
+    "own": 0.00014428149263953397,
+    "passages": 1.5656008026771183e-05,
+    "entities": 6.580180413771237e-05,
+    "total": 0.0002257412899741612
+   },
+   "rank5": {
+    "own": 0.00016621407017879803,
+    "passages": 1.2799196983323259e-05,
+    "entities": 1.3296801587387185e-05,
+    "total": 0.00019231042521386011
+   },
+   "correction_at5": 1,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  },
+  "3copy": {
+   "target_id": "3hop1__9285_5188_63702",
+   "condition": "3copy",
+   "fallback": false,
+   "correction": {
+    "own": 0.0001457745746322077,
+    "passages": 1.664304620095972e-05,
+    "entities": 2.5105431798404735e-05,
+    "total": 0.00018752378714509245
+   },
+   "best_stale": {
+    "own": 0.0001469008202819782,
+    "passages": 1.6619308752221623e-05,
+    "entities": 2.5171352537851857e-05,
+    "total": 0.00018869221784160992
+   },
+   "rank5": {
+    "own": 0.0001469008202819782,
+    "passages": 1.6619308752221623e-05,
+    "entities": 2.5171352537851857e-05,
+    "total": 0.00018869221784160992
+   },
+   "correction_at5": 0,
+   "phrase_cut_tie": 0,
+   "stale_in_top5": 1
+  }
+ }
+}
