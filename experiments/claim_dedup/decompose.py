@@ -33,9 +33,14 @@ TERMS = ("own", "passages", "entities")
 MAX_REL_ERROR = [0.0]
 
 
+def effective_graph(rag):
+    """The graph PPR actually runs on: the edge-reweighted copy under --entity-claim-dedup, else the index graph."""
+    return rag.ppr_graph() if hasattr(rag, "ppr_graph") else rag.graph
+
+
 def unit_ppr(rag, part):
     """Vertex scores of PPR with seed `part` normalized, exactly upstream's igraph call (HippoRAG.run_ppr)."""
-    return np.asarray(rag.graph.personalized_pagerank(
+    return np.asarray(effective_graph(rag).personalized_pagerank(
         vertices=range(len(rag.node_name_to_vertex_idx)), damping=rag.global_config.damping, directed=False,
         weights="weight", reset=part / part.sum(), implementation="prpack"))
 
@@ -65,7 +70,7 @@ def decompose(rag, reset, chunks):
     return out
 
 
-def collect():
+def collect(config="vanilla_k5"):
     jobs = run_all.correction_jobs()
     records = {}
     for name, job in jobs.items():
@@ -75,7 +80,7 @@ def collect():
             index = run_all.CorrectionIndex(name, job, supersede.RUN_ROOT, flags)
         rag = index.rag
         for t in index.targets:
-            row, top, _, trace = run_all.retrieve_one(rag, index.state, "vanilla_k5", t["question"], flags)
+            row, top, _, trace = run_all.retrieve_one(rag, index.state, config, t["question"], flags)
             rec = {"target_id": t["target_id"], "condition": run_all.CONDITIONS[n], "fallback": trace["fallback_dense"]}
             if not trace["fallback_dense"]:
                 old, new, _ = ids_for(t, index.samples[t["sample_index"]], index.variants)
@@ -89,10 +94,10 @@ def collect():
     return records
 
 
-def summarize(records):
+def summarize(records, config="vanilla_k5"):
     both = [r for r in records.values() if not r["1copy"]["fallback"] and not r["3copy"]["fallback"]]
     lost = [r for r in both if r["1copy"]["correction_at5"] and not r["3copy"]["correction_at5"]]
-    lines = ["# Copy penalty, decomposed (vanilla HippoRAG 2, k = 1 correction)", "",
+    lines = [f"# Copy penalty, decomposed ({config}, k = 1 correction)", "",
              f"Questions with graph retrieval in both conditions: {len(both)} of {len(records)}. "
              f"Correction in the top 5 at 1 copy but not at 3: {len(lost)}.",
              "Terms in units of 1e-5 PPR probability. Change = 3 copies minus 1 copy, mean over questions, "
@@ -116,20 +121,24 @@ def summarize(records):
         table(f"Margin: correction minus rank-5 passage, {label}", subset,
               lambda c, t: c["correction"][t] - c["rank5"][t])
     lines += ["Reading: the copy penalty is carried by the term whose change in the margin table is most negative. "
-              "A drop in the correction's entity term with copies is the entity-seed rescaling (an entity's seed is "
-              "divided by the number of passages containing it, and three stale copies add passages).", ""]
+              "Why the entity term moves is checked per entity in mechanism_<config>.md.", ""]
     return "\n".join(lines)
 
 
 def main():
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--config", default="vanilla_k5")
+    config = parser.parse_args().config
     if os.environ.get("PYTHONHASHSEED") != "0":
         sys.exit("set PYTHONHASHSEED=0 (same tie-break as the paid run)")
     _block_network()
-    records = collect()
+    records = collect(config)
+    stem = "decomposition" if config == "vanilla_k5" else f"decomposition_{config}"
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "decomposition.json").write_text(json.dumps(records, indent=1), encoding="utf-8")
-    (OUT / "decomposition.md").write_text(summarize(records), encoding="utf-8")
-    print(f"-> {OUT / 'decomposition.md'}")
+    (OUT / f"{stem}.json").write_text(json.dumps(records, indent=1), encoding="utf-8")
+    (OUT / f"{stem}.md").write_text(summarize(records, config), encoding="utf-8")
+    print(f"-> {OUT / f'{stem}.md'}")
 
 
 if __name__ == "__main__":
