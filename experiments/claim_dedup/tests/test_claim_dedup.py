@@ -108,3 +108,56 @@ def test_triple_clusters_ignore_empty_sets_and_normalize():
             {"idx": "p5", "extracted_triples": [["a", "r", "c"]]}]
     labels = clusters.triple_labels(["p1", "p2", "p3", "p4", "p5"], docs)
     assert labels[0] == labels[1] and len(set(labels[2:].tolist())) == 3
+
+
+# ---------------------------------------------------------------- --entity-claim-dedup ----------------
+def zedland_shares(rag, graph, new):
+    """Correction's share of entity 'zedland': over its passage edges, and over all its edges."""
+    e = rag.node_name_to_vertex_idx[compute_mdhash_id("zedland", "entity-")]
+    c = rag.node_name_to_vertex_idx[new]
+    passages = set(rag.passage_node_idxs)
+    w = {(min(x.source, x.target), max(x.source, x.target)): x["weight"] for x in graph.es[graph.incident(e)]}
+    w_c = w[(min(e, c), max(e, c))]
+    passage_total = sum(v for (a, b), v in w.items() if (a if b == e else b) in passages)
+    return w_c / passage_total, w_c / sum(w.values())
+
+
+def test_entity_edge_dedup_restores_the_correction_share(tmp_path):
+    rag3, stale, new3 = build(tmp_path / "three", copies=3)
+    rag1, _, new1 = build(tmp_path / "one", copies=1)
+    for rag in (rag1, rag3):
+        rag.prepare_dedup(["triples"])
+    rag3.set_dedup("entity-triples"); rag1.set_dedup("entity-triples")
+    one = zedland_shares(rag1, rag1.ppr_graph(), new1)
+    vanilla3 = zedland_shares(rag3, rag3.graph, new3)
+    dedup3 = zedland_shares(rag3, rag3.ppr_graph(), new3)
+    # passage-edge share: 1-copy share exactly restored
+    assert one[0] == pytest.approx(1 / 6) and vanilla3[0] == pytest.approx(1 / 8) and dedup3[0] == pytest.approx(1 / 6)
+    # whole-neighbourhood share: NOT fully restored, because the stale fact edge (zedland, oldtown) keeps weight 3
+    assert one[1] == pytest.approx(1 / 12) and vanilla3[1] == pytest.approx(1 / 16) and dedup3[1] == pytest.approx(1 / 14)
+    # each stale copy's edges are x1/3, the correction's untouched, entity-entity edges untouched
+    g, h = rag3.graph, rag3.ppr_graph()
+    v = rag3.node_name_to_vertex_idx
+    for x, y in zip(g.es, h.es):
+        ends = {x.source, x.target}
+        expected = x["weight"] / 3 if ends & {v[c] for c in stale} else x["weight"]
+        assert y["weight"] == pytest.approx(expected)
+    # at 1 copy there are no clusters, so the graph is unchanged
+    assert rag1.ppr_graph().es["weight"] == rag1.graph.es["weight"]
+
+
+def test_entity_edge_dedup_moves_correction_up_and_leaves_index_graph_alone(tmp_path):
+    rag, stale, new = build(tmp_path)
+    rag.prepare_dedup(["triples"])
+    before = list(rag.graph.es["weight"])
+    rag.set_dedup(None)
+    ids0, sc0, tr0 = rag.trace_query(QUESTION)
+    rag.set_dedup("entity-triples")
+    ids1, sc1, tr1 = rag.trace_query(QUESTION)
+    score = lambda ids, sc: {rag.passage_node_keys[i]: s for i, s in zip(ids, sc)}
+    s0, s1 = score(ids0, sc0), score(ids1, sc1)
+    assert np.array_equal(tr0["reset"], tr1["reset"])                 # seeds unchanged
+    assert s1[new] > s0[new] and all(s1[c] < s0[c] for c in stale)
+    assert rag.graph.es["weight"] == before                           # the index graph is never modified
+    rag.set_dedup(None)
+    assert rag.ppr_graph() is rag.graph

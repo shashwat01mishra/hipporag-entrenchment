@@ -10,6 +10,7 @@ Configs (retrieval only; no reader / QA calls)
   dedup_cos095_k5        0.95, 0.98, or identical triple sets (dedup_triples_k5). Select with --configs and,
   dedup_cos098_k5        for MuSiQue, --musique-configs. Their filter prompts equal vanilla_k5's (dedup acts
   dedup_triples_k5       after the filter), so they replay the cache.
+  dedup_entity_k5        --entity-claim-dedup: passage-entity edge weights x 1/size of the passage's triple cluster.
 
 Gate: every vanilla_k5 row must equal the sealed grid record (top-5 chunk IDs and scores, candidate facts, kept
 facts) or the run stops. Resume: a (config, dataset, question, condition) already in the CSV is skipped.
@@ -63,8 +64,9 @@ CONFIGS = {
     "dedup_cos095_k5": (5, False, False, "all", "cos0.95"),
     "dedup_cos098_k5": (5, False, False, "all", "cos0.98"),
     "dedup_triples_k5": (5, False, False, "all", "triples"),
+    "dedup_entity_k5": (5, False, False, "all", "entity-triples"),     # passage-entity edges x 1/size
 }
-DEDUP_METHODS = sorted({spec[4] for spec in CONFIGS.values() if spec[4]})
+DEDUP_METHODS = sorted({spec[4].replace("entity-", "") for spec in CONFIGS.values() if spec[4]})
 CLUSTER_REPORTS = {}                              # index name -> {method: clusters.describe(...)}, for the summary
 
 
@@ -166,7 +168,10 @@ def retrieve_one(rag, state, config, question, flags):
     k, facts_on, passages_on, rule, dedup = CONFIGS[config]
     rag.global_config.linking_top_k = k
     rag.supersede_facts, rag.supersede_passages = facts_on, passages_on
-    rag.claim_dedup = dedup
+    if hasattr(rag, "set_dedup"):
+        rag.set_dedup(dedup)
+    elif dedup:
+        raise TypeError(f"{config} needs a ClaimDedupHippoRAG")
     rag.load_flags(flags, rule)
     state.update(error=None, hit=None)
     ids, scores, trace = rag.trace_query(question)
@@ -254,6 +259,7 @@ class CorrectionIndex:
         method = CONFIGS[config][4]
         if method:
             # did the correction land in a stale passage's cluster (then its seed is divided too)?
+            method = method.replace("entity-", "")
             labels, size = self.rag.dedup_labels[method], self.rag.dedup_size[method]
             row.update(correction_in_stale_cluster=int(any(labels[o] == labels[new[0]] for o in old)),
                        stale_cluster_size=max(size[o] for o in old))
@@ -593,6 +599,8 @@ def main():
     mode.add_argument("--offline-check", action="store_true")
     mode.add_argument("--confirm-paid", action="store_true")
     mode.add_argument("--cache-check", action="store_true", help="offline: count filter prompts missing from the cache")
+    parser.add_argument("--offline", action="store_true",
+                        help="block the network for the whole run: everything must come from the caches (Rs 0 guaranteed)")
     parser.add_argument("--configs", nargs="+", choices=list(CONFIGS), help="correction configs (default: supersession set)")
     parser.add_argument("--musique-configs", nargs="*", choices=list(CONFIGS), default=["ours_both_k5"])
     parser.add_argument("--scope", choices=["all", "decisive"], default="all", help="which relations to label")
@@ -607,6 +615,8 @@ def main():
     suffix = Path(args.run_root) if args.limit else None
     args.out = args.out or str(suffix / "subset_results.csv" if suffix else CSV_PATH)
     args.summary = args.summary or str(suffix / "subset_summary.md" if suffix else SUMMARY_PATH)
+    if args.offline:
+        _block_network()
     if args.dry_run:
         dry_run(args)
     elif args.offline_check:
