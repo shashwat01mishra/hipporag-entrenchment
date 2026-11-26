@@ -13,6 +13,7 @@ All numbers: 75 correction questions, one correction, stale fact in 1 or 3 exact
 | 3. Bigger k | k = 10 facts | partial: pooled +4.7 [+1.3, +9.3]; penalty −12.0 |
 | 4. Mechanism | Exact split of the PPR score | the correction loses half its **entity** term (−5.10 [−7.10, −3.36] ×1e-5); own dense seed −0.40. Per entity: share of the entity's edges ×0.58, entity mass ×0.59 (seed ÷ passage count, ×0.586) |
 | 5. Entity-edge claim dedup | Passage-entity edges × 1/n for a cluster of n passages with identical triple sets | 3 copies 36.0 → **48.0**; penalty **−4.0 [−10.7, +2.7]**; 12.0 [5.3, 20.0] smaller than vanilla's and 8.0 [2.7, 14.7] smaller than k = 10's. Predicted (`81283d6`) |
+| 6. Follow-up: full claim counting | Also fact edges and entity seeds count clusters | 3 copies 62.7; penalty +10.7 [+4.0, +18.7]: overshoot, via the stale copies' undivided dense seeds. Not the headline. Predicted (`c514506`) |
 
 Controls in the same run: cosine dedup at τ = 0.95 penalty −25.3, with 1 copy falling 52 → 40, because the correction
 shares a stale cluster in 61/75. Triples seed-only −10.7.
@@ -24,7 +25,44 @@ method restores the passage-edge share exactly (factor 1.000). It does not touch
 - **Fact-edge weights.** Every triple the stale copies share with the correction is an edge weighted by its number of
   source passages; entity-entity strength grows ×1.70.
 - **Seed division.** An entity's seed is divided by its passage count, ×0.586.
-Counting claims instead of passages in both places is the next step; it is not built.
+Counting claims instead of passages in both places was tried next as a follow-up variant (below). Entity-edge dedup
+stays the main method.
+
+### Follow-up variant: full claim counting (2026-11-27)
+`--full-claim-dedup` (config `dedup_full_k5`, code `a798ebb`, prediction `c514506` committed before any code). On top
+of entity-edge dedup, with the same identical-triple-set clusters: a fact edge's weight counts clusters, not source
+passages (each source chunk's count × 1/cluster size); an entity's seed is divided by its number of distinct clusters,
+not passages. Dense seeds and budgets unchanged. Offline, ₹0. Source: `results/claim_dedup_full_summary.md`,
+`results/claim_dedup/dilution_factors.md`.
+
+| config | 1 copy | 3 copies | penalty | vs entity-edge (paired) |
+|---|---|---|---|---|
+| dedup_entity_k5 | 52.0 | 48.0 | −4.0 [−10.7, +2.7] | — |
+| dedup_full_k5 | 52.0 | **62.7** [52.0, 73.3] | **+10.7 [+4.0, +18.7]** | penalty +14.7 [+6.7, +22.7]; pooled +7.3 [+3.3, +11.3] |
+
+- 1 copy: top 5 identical to vanilla in 75/75 (no triple cluster of size > 1 exists at 1 copy). Candidate rate 9/75.
+  Other-gold recall@5 at 3 copies vs entity-edge: −1.3 [−3.3, 0.0]. 8 questions gained at 3 copies, 0 lost.
+- MuSiQue Recall@5 62.0, 500/500 top 5 identical to vanilla: **vacuous again** (0 triple clusters).
+- Dilution factors for seeded shared entities, 3 copies / 1 copy: passage-edge share 0.559 / 1.000 / 1.000, fact-edge
+  strength ×1.702 / ×1.702 / ×1.000, seed 0.586 / 0.586 / 1.000 (vanilla / entity-edge / full). The correction's
+  entity term change goes −5.10 → −4.52 → **−0.17**.
+
+**Reading, plainly.** Full counting removes all three graph dilutions, and the entity-term drop with them. But 3 copies
+now score *above* 1 copy, and that part is not a fix. It comes through the correction's **passages** term (+0.87
+[+0.77, +0.97] ×1e-5): the two extra stale copies keep their own dense seeds, and that mass walks through the entities
+they share with the correction. Repeating the stale claim gives the correction a free boost because the correction is
+a near-copy of it. That is an artefact of this protocol; it would not carry over to a correction that shares few
+entities with the stale passage. So: full counting does what it was built to do (factors 1.000), and it overshoots.
+The honest headline stays entity-edge dedup (penalty −4.0, CI containing 0). Full counting plus seed-only dedup of the
+dense seeds would make the cluster exactly equivalent to one passage; that combination is not run.
+
+**Scorecard (prediction `c514506`).**
+- Shashwat: 3 copies ≥ 48.0 → **held** (62.7). Penalty moves from −4.0 toward 0 → **overshot**: it moved past 0 to
+  +10.7, CI excluding 0. 1 copy stays 52.0 → **held** (75/75 identical; it does not act at 1 copy).
+- Claude's note: 3 copies within a few points of 52, penalty CI containing 0 → **wrong**. I named the stale copies'
+  extra dense seeds as a remaining difference but treated them as minor, and credited any gain to stale copies
+  freeing slots. In 6 of the 8 gained questions no stale passage was in the 1-copy top 5; the gain went through the
+  dense seeds.
 
 ### Prediction scorecard
 - Shashwat (`81283d6`): cosine penalty ≈ −16 or 1 copy worse → **held** (−25.3, and 1 copy 52 → 40). Entity-edge: 3 copies
@@ -35,6 +73,9 @@ Counting claims instead of passages in both places is the next step; it is not b
 ### Limits to state in the viva
 - Copies are exact by construction, so identical triple sets find them perfectly. Paraphrased copies are untested.
 - MuSiQue no-harm is **vacuous** for this method: 0 triple clusters of size > 1, so all 500 top-5 lists equal vanilla's.
+  Same for the full variant.
+- 1/n splits a repeated claim's graph mass across its copies, so each copy ranks lower than a lone passage would. That
+  is the point for stale copies, but it applies to repeated *true* evidence too. Untested here.
 - One correction (k = 1) and up to 3 stale copies only. N = 75; the CIs are wide.
 - Upstream breaks phrase-cut ties by hash order (below). Runs pin `PYTHONHASHSEED=0`; 4 of 150 vanilla rows are tied.
 

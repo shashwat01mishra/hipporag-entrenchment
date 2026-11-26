@@ -456,3 +456,13 @@ Brief: `notes/prediction.md` is not committed yet, so this session stays blind: 
 - Decomposition under entity-edge dedup: the correction's entity term still −4.5; the best stale copy's entity term at 3 copies 3.50 → 1.42; the lead over rank 5 1.89 → 3.75. Remaining dilution: fact-edge weights (×1.70) and seed division (×0.586), not addressed.
 - Predictions: user's both held; Claude's separate note (penalty −16 to −8) was wrong.
 - After the run, the summary generator was changed (MuSiQue note from the cluster count; paired penalty-difference columns) and the summary regenerated from the unchanged CSV. Results `c19346a`.
+
+## 2026-11-27: Session 11: full claim counting (follow-up variant, offline, ₹0)
+
+- Prediction committed before any code: `c514506` (`PREDICTION_full_claim.md`: user's text verbatim plus a separate Claude note).
+- `--full-claim-dedup` (`a798ebb`, config `dedup_full_k5`): on top of entity-edge dedup, fact-edge weight = Σ source count × 1/cluster size; entity seed ÷ number of distinct clusters (upstream's `ent_node_to_chunk_ids` swapped for cluster-labelled sets during the call). Toy: fact-edge factor 1.000, seed factor 1.000 vs the 1-copy index; inert without clusters. Tests: experiments 70/70, upstream 93/93; `src/` 0-line diff.
+- `--cache-check`: 0 uncached prompts. First launch omitted `--scope decisive`; the labelling step tried to label 30,021 more relations and `--offline` blocked the first call (₹0). It had rewritten `last_scope` in `functional_relations.json`; restored with `git checkout`. The aborted log was deleted. Relaunched with `--scope decisive`.
+- Run `a798ebb`, 2,550 rows → `results/claim_dedup_full_results.csv`. All 1,750 rows shared with `claim_dedup_results.csv` identical except the commit column. **dedup_full_k5: 1 copy 52.0 (75/75 identical to vanilla), 3 copies 62.7, penalty +10.7 [+4.0, +18.7]**; vs entity-edge: penalty +14.7 [+6.7, +22.7], pooled +7.3 [+3.3, +11.3]. Candidate rate 9/75. MuSiQue 62.0, 500/500 identical (vacuous, 0 clusters).
+- Dilution factors (seeded shared entities; vanilla / entity / full): passage-edge share 0.559 / 1.000 / 1.000; fact-edge strength ×1.702 / ×1.702 / ×1.000; seed 0.586 / 0.586 / 1.000. Correction's entity term change −5.10 / −4.52 / −0.17. Overshoot above 1 copy comes through the passages term (+0.87): the extra stale copies' undivided dense seeds reach the correction via shared entities.
+- Predictions: user's 3-copy ≥ 48 held; "toward 0" overshot to +10.7; 1-copy 52.0 held. Claude's note (penalty CI containing 0) wrong.
+- Entity-edge dedup stays the main method. Results `2cb5d88`. `SLIDES_OUTLINE.md` written.
