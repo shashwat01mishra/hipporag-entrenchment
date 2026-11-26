@@ -1,4 +1,70 @@
-# Update-on-write (supersession) for HippoRAG 2
+# Extension notes: why HippoRAG 2 resists correction, and what fixes it
+
+## Final story (2026-11-26)
+
+All numbers: 75 correction questions, one correction, stale fact in 1 or 3 exact-copy passages; correction@5 in %;
+95 % bootstrap CIs over questions. Sources: `results/claim_dedup_summary.md`, `results/summary.md`,
+`results/claim_dedup/*.md`.
+
+| step | what | result |
+|---|---|---|
+| 1. Diagnosis | Stale copies hurt the graph, not dense | penalty (3 copies − 1) −16.0 [−25.3, −8.0] vs dense −2.7 [−6.7, 0.0] |
+| 2. Supersession (update-on-write) | Mark the older fact superseded; filter before the top-k cut | **null**: every row identical to vanilla. The stale fact never held a slot without the correction (0/75). Predicted (`1ae885e`) |
+| 3. Bigger k | k = 10 facts | partial: pooled +4.7 [+1.3, +9.3]; penalty −12.0 |
+| 4. Mechanism | Exact split of the PPR score | the correction loses half its **entity** term (−5.10 [−7.10, −3.36] ×1e-5); own dense seed −0.40. Per entity: share of the entity's edges ×0.58, entity mass ×0.59 (seed ÷ passage count, ×0.586) |
+| 5. Entity-edge claim dedup | Passage-entity edges × 1/n for a cluster of n passages with identical triple sets | 3 copies 36.0 → **48.0**; penalty **−4.0 [−10.7, +2.7]**; 12.0 [5.3, 20.0] smaller than vanilla's and 8.0 [2.7, 14.7] smaller than k = 10's. Predicted (`81283d6`) |
+
+Controls in the same run: cosine dedup at τ = 0.95 penalty −25.3, with 1 copy falling 52 → 40, because the correction
+shares a stale cluster in 61/75. Triples seed-only −10.7.
+
+### How it works: mostly by removing the stale vote
+Under entity-edge dedup the correction's own entity term still falls with copies (−4.5 vs −5.1). At 3 copies, the best
+stale copy's entity term drops from 3.50 to 1.42, and the correction's lead over rank 5 doubles (1.89 → 3.75). The
+method restores the passage-edge share exactly (factor 1.000). It does not touch two other dilutions:
+- **Fact-edge weights.** Every triple the stale copies share with the correction is an edge weighted by its number of
+  source passages; entity-entity strength grows ×1.70.
+- **Seed division.** An entity's seed is divided by its passage count, ×0.586.
+Counting claims instead of passages in both places is the next step; it is not built.
+
+### Prediction scorecard
+- Shashwat (`81283d6`): cosine penalty ≈ −16 or 1 copy worse → **held** (−25.3, and 1 copy 52 → 40). Entity-edge: 3 copies
+  recovers toward 52, penalty well below −12 → **held** (48.0; −4.0).
+- Claude's separate note (same commit): partial recovery, penalty −16 to −8 → **wrong**; it was −4.0. The note reasoned
+  from the correction's own mass and missed that removing the stale copies' mass does most of the work.
+
+### Limits to state in the viva
+- Copies are exact by construction, so identical triple sets find them perfectly. Paraphrased copies are untested.
+- MuSiQue no-harm is **vacuous** for this method: 0 triple clusters of size > 1, so all 500 top-5 lists equal vanilla's.
+- One correction (k = 1) and up to 3 stale copies only. N = 75; the CIs are wide.
+- Upstream breaks phrase-cut ties by hash order (below). Runs pin `PYTHONHASHSEED=0`; 4 of 150 vanilla rows are tied.
+
+## Viva: claim dedup
+
+**Why 1/n?** It gives a cluster of n identical-claim passages the same total edge weight into each entity as one
+passage. Copies with identical neighbourhoods are symmetric, so with weights 1/n the walk treats them like one merged
+node. The entity sends the same share to the cluster as it would to a single passage, and each copy's outgoing walk has
+the same distribution as before. It is node merging for walks, without deleting anything, so it is reversible. It is not
+merging for seeds: the dense seeds of the n copies are untouched. The seed-only variant (`dedup_triples_k5`, −10.7) acts
+on those. Other exponents (1/√n) would be a free parameter with no such equivalence.
+
+**Isn't this tautological with exact copies?** Partly, and I would say so. Exact copies are the cleanest test of the
+mechanism: they isolate repetition from content. Identical triple sets are guaranteed there, and the correction is
+guaranteed to differ by one triple. What it does **not** show is detection on paraphrases. OpenIE helps less than one
+might hope: entity strings are normalised (lowercase, punctuation), but a paraphrase often gets a different relation
+string ("was born on" vs "born in") or a different set of triples, so identical-set matching would miss it. A paraphrase
+test, with a softer criterion (triple-set overlap, or relation canonicalisation), is future work. The cosine control shows why
+embeddings cannot replace it: the correction is ≥ 0.95 cosine to its stale copy in 61/75 questions.
+
+**Relation to duplicate-page handling in web PageRank?** Same problem, same family of fixes. Search engines detect
+near-duplicate pages (shingling: Broder et al., "Syntactic clustering of the Web", 1997) so copies do not count as
+independent endorsements, and link analysis down-weights many links from one source: Bharat and Henzinger (SIGIR 1998)
+give each of k links from one host to one page weight 1/k, the same 1/n idea. Difference here: the duplicates are
+evidence *nodes* competing to be retrieved, not voters, and the harm is dilution of a shared entity's walk rather than
+inflation of a target. Verify both citations before they go in the paper.
+
+---
+
+# Part 2: Update-on-write (supersession) details
 
 **Status (2026-11-26): run complete (commit `415b220`, prediction `1ae885e` committed before launch). The prediction held:
 supersession changed nothing at k = 5; k = 10 did better.** Results: `results/summary.md`, `results/extension_results.csv`.
