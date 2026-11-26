@@ -11,6 +11,8 @@ Configs (retrieval only; no reader / QA calls)
   dedup_cos098_k5        for MuSiQue, --musique-configs. Their filter prompts equal vanilla_k5's (dedup acts
   dedup_triples_k5       after the filter), so they replay the cache.
   dedup_entity_k5        --entity-claim-dedup: passage-entity edge weights x 1/size of the passage's triple cluster.
+  dedup_full_k5          --full-claim-dedup (FOLLOW-UP VARIANT): as dedup_entity_k5, plus fact-edge weights and the
+                         entity seed divisor count triple clusters instead of passages.
 
 Gate: every vanilla_k5 row must equal the sealed grid record (top-5 chunk IDs and scores, candidate facts, kept
 facts) or the run stops. Resume: a (config, dataset, question, condition) already in the CSV is skipped.
@@ -65,8 +67,16 @@ CONFIGS = {
     "dedup_cos098_k5": (5, False, False, "all", "cos0.98"),
     "dedup_triples_k5": (5, False, False, "all", "triples"),
     "dedup_entity_k5": (5, False, False, "all", "entity-triples"),     # passage-entity edges x 1/size
+    "dedup_full_k5": (5, False, False, "all", "full-triples"),         # + fact edges and seed divisor by cluster
 }
-DEDUP_METHODS = sorted({spec[4].replace("entity-", "") for spec in CONFIGS.values() if spec[4]})
+
+
+def dedup_method(spec):
+    """Cluster method of a dedup spec: 'entity-triples' / 'full-triples' -> 'triples'; 'cos0.95' -> itself."""
+    return spec.split("-", 1)[1] if spec.startswith(("entity-", "full-")) else spec
+
+
+DEDUP_METHODS = sorted({dedup_method(spec[4]) for spec in CONFIGS.values() if spec[4]})
 CLUSTER_REPORTS = {}                              # index name -> {method: clusters.describe(...)}, for the summary
 
 
@@ -259,7 +269,7 @@ class CorrectionIndex:
         method = CONFIGS[config][4]
         if method:
             # did the correction land in a stale passage's cluster (then its seed is divided too)?
-            method = method.replace("entity-", "")
+            method = dedup_method(method)
             labels, size = self.rag.dedup_labels[method], self.rag.dedup_size[method]
             row.update(correction_in_stale_cluster=int(any(labels[o] == labels[new[0]] for o in old)),
                        stale_cluster_size=max(size[o] for o in old))
@@ -423,7 +433,7 @@ def summarize(rows, flags=None, out=SUMMARY_PATH):
 
 def musique_dedup_note(config):
     """The no-harm sentence for a dedup config, from the actual cluster count of its method on MuSiQue."""
-    method = CONFIGS[config][4].replace("entity-", "")
+    method = dedup_method(CONFIGS[config][4])
     n = CLUSTER_REPORTS.get(supersede.MUSIQUE_INDEX, {}).get(method, {}).get("clusters_size_gt1")
     if n is None:
         return "Cluster count for this method on MuSiQue not loaded in this process."

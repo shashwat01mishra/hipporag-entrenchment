@@ -161,3 +161,68 @@ def test_entity_edge_dedup_moves_correction_up_and_leaves_index_graph_alone(tmp_
     assert rag.graph.es["weight"] == before                           # the index graph is never modified
     rag.set_dedup(None)
     assert rag.ppr_graph() is rag.graph
+
+
+# ---------------------------------------------------------------- --full-claim-dedup (follow-up) -------
+def key(name):
+    return compute_mdhash_id(name, "entity-")
+
+
+def stale_fact_weight(rag, graph):
+    v = rag.node_name_to_vertex_idx
+    return graph.es[graph.get_eid(v[key("zedland")], v[key("oldtown")])]["weight"]
+
+
+def test_full_claim_dedup_restores_fact_edge_and_seed_factors(tmp_path):
+    rag3, stale, new3 = build(tmp_path / "three", copies=3)
+    rag1, _, new1 = build(tmp_path / "one", copies=1)
+    for rag in (rag1, rag3):
+        rag.prepare_dedup(["triples"])
+        rag.set_dedup("full-triples")
+    # fact edge (zedland, oldtown): 1 at 1 copy, 3 in the 3-copy index graph, back to 1 under full counting
+    assert stale_fact_weight(rag1, rag1.graph) == 1.0 and stale_fact_weight(rag3, rag3.graph) == 3.0
+    fact_factor = stale_fact_weight(rag3, rag3.ppr_graph()) / stale_fact_weight(rag1, rag1.ppr_graph())
+    assert fact_factor == pytest.approx(1.0)
+    # whole-neighbourhood share of zedland, which entity-edge dedup left at 1/14, is now the 1-copy 1/12
+    assert zedland_shares(rag3, rag3.ppr_graph(), new3) == pytest.approx(zedland_shares(rag1, rag1.ppr_graph(), new1))
+    assert zedland_shares(rag3, rag3.ppr_graph(), new3)[1] == pytest.approx(1 / 12)
+    # entity seeds: the divisor counts clusters, so every entity seed equals its 1-copy value. linking_top_k 10 so the
+    # phrase cut keeps every entity (at 5 the toy drops zedland, whose seed is divided by 6 passages)
+    rag1.global_config.linking_top_k = rag3.global_config.linking_top_k = 10
+    _, _, t1 = rag1.trace_query(QUESTION)
+    _, _, t3 = rag3.trace_query(QUESTION)
+    rag3.set_dedup("entity-triples")
+    _, _, t3_entity = rag3.trace_query(QUESTION)
+    v1, v3 = rag1.node_name_to_vertex_idx, rag3.node_name_to_vertex_idx
+    seeded = [e for e in ("zedland", "oldtown", "newtown") if t1["reset"][v1[key(e)]] > 0]
+    assert "zedland" in seeded and "oldtown" in seeded
+    assert len(rag3.ent_node_to_chunk_ids[key("zedland")]) == 8 and len(rag1.ent_node_to_chunk_ids[key("zedland")]) == 6
+    for e in seeded:
+        seed_factor = t3["reset"][v3[key(e)]] / t1["reset"][v1[key(e)]]
+        assert seed_factor == pytest.approx(1.0), e
+    # ...whereas entity-edge dedup keeps upstream's per-passage divisor (zedland: 6 passages -> 8; oldtown: 1 -> 3)
+    assert t3_entity["reset"][v3[key("oldtown")]] == pytest.approx(t1["reset"][v1[key("oldtown")]] / 3)
+    assert rag3.ent_node_to_chunk_ids[key("oldtown")] == set(stale)          # the swap is undone after each query
+
+
+def test_full_claim_dedup_changes_only_clustered_fact_edges(tmp_path):
+    rag, stale, new = build(tmp_path)
+    rag.prepare_dedup(["triples"])
+    rag.set_dedup("entity-triples"); entity = rag.ppr_graph()
+    rag.set_dedup("full-triples"); full = rag.ppr_graph()
+    v = rag.node_name_to_vertex_idx
+    changed = [(x.source, x.target) for x, y in zip(entity.es, full.es) if x["weight"] != y["weight"]]
+    # entity -> full differs on exactly one edge: the stale fact edge (zedland, oldtown), 3 -> 1
+    assert [tuple(sorted(c)) for c in changed] == [tuple(sorted((v[key("zedland")], v[key("oldtown")])))]
+    assert full is not entity and rag.graph.es["weight"] == build(tmp_path / "again")[0].graph.es["weight"]
+
+
+def test_full_claim_dedup_is_inert_without_clusters(tmp_path):
+    rag, _, _ = build(tmp_path, copies=1)
+    rag.prepare_dedup(["triples"])
+    rag.set_dedup(None)
+    ids0, sc0, tr0 = rag.trace_query(QUESTION)
+    rag.set_dedup("full-triples")
+    assert rag.ppr_graph().es["weight"] == rag.graph.es["weight"]
+    ids1, sc1, tr1 = rag.trace_query(QUESTION)
+    assert np.array_equal(ids0, ids1) and np.array_equal(sc0, sc1) and np.array_equal(tr0["reset"], tr1["reset"])
