@@ -1,0 +1,573 @@
+{
+ "model": "gpt-4o-mini",
+ "temperature": 0,
+ "prompt": "Relation: \"{relation}\"\nCan a single subject have only one value of this relation at a time? Answer yes or no.",
+ "last_scope": "decisive",
+ "labels": {
+  "acquired": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "acquired by": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "announced signing with": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "are featured in": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "are published by": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "attacked": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "attended": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "averages temperatures": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "awarded": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "began in": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "began on": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "born on": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "changed to": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "chartered in": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "chose": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "compared to national average": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "covers": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "covers the journey of": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "dates back to": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "declared independence in": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "defeated": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "developed": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "died in": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "died on": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "directed by": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "drafted by": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "duration": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "employs": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "established in": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "extended to": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "features": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "flowed through": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "formed from erosion of": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "founded": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "gained": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "has a feast day on": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "has ethnic makeup of": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "held": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "held in": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "is": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "is a": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "is a city in": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "is a companion to": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "is a district in": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "is a part of": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "is a town in": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "is a village in": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "is also known as": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "is formed on": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "is from": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "is half brother of": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "is held by": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "is in": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "is located in": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "is located near": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "is located on": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "is married to": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "is named after": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "is owned by": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "is part of": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "is punished by": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "is the son of": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "joined allies in": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "last until": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "led by": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "lived during": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "merged with": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "met with": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "most closely related to": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "opened in": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "original air date": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "played": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "played by": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "plays": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "population reached": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "premiered on": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "provided": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "release channel": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "released by": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "released on": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "repeated his remark in": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "replaced": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "reported to": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "rises in": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "saw the election of": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "signed on": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "staged a coup against": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "started in": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "studied at": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "transferred to": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "was": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "was a concubine of": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "was a favourite of": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "was a student at": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "was abolished altogether in": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "was born in": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "was born on": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "was built in": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "was created by": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "was dedicated in": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "was established in": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "was owned by": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "was signed on": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "was sired by": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "was the mother of": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "went to": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "were expelled by": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "won": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "won by": {
+   "functional": true,
+   "response": "Yes.",
+   "parsed": true
+  },
+  "worked at": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "works at": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "written by": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  },
+  "wrote": {
+   "functional": false,
+   "response": "No.",
+   "parsed": true
+  }
+ }
+}
