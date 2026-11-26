@@ -270,3 +270,17 @@ def test_csv_drops_a_cut_off_row(tmp_path):
     assert len(rows) == 1 and path.read_bytes().endswith(b"\n")
     run_all.append_row(path, {f: "2" for f in run_all.FIELDS})
     assert len(run_all.read_rows(path)) == 2
+
+
+def test_phrase_cut_tie_detects_exact_tie_at_the_cut():
+    """Upstream's phrase weight = fact score / passages containing the entity. Two entities of one fact that each
+    occur in one passage get identical weights; if they straddle the top-k cut, the tie-break is set order."""
+    from types import SimpleNamespace
+    facts = [["a", "r", "b"], ["c", "r", "d"]]
+    keys = [compute_mdhash_id(str(tuple(f)), "fact-") for f in facts]
+    ents = {compute_mdhash_id(p, "entity-"): {f"chunk-{p}"} for p in "abcd"}
+    rag = SimpleNamespace(fact_node_keys=keys, last_unfiltered_scores=np.array([0.9, 0.5]),
+                          node_name_to_vertex_idx={k: i for i, k in enumerate(ents)}, ent_node_to_chunk_ids=ents)
+    assert run_all.phrase_cut_tie(rag, facts, 3) is True       # a = b = 0.9, c = d = 0.5: cut between c and d
+    assert run_all.phrase_cut_tie(rag, facts, 2) is False      # cut between b (0.9) and c (0.5)
+    assert run_all.phrase_cut_tie(rag, facts, 5) is False      # fewer phrases than k: nothing is cut

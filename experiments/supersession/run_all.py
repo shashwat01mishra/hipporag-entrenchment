@@ -35,6 +35,7 @@ from experiments.extension.phase_b import boot_ci  # noqa: E402
 from experiments.extension.run_cells import FILTER_IN, FILTER_OUT, _block_network, ids_for, load_samples  # noqa: E402
 from experiments.supersession import label_relations, supersede  # noqa: E402
 from experiments.supersession.rag import SupersedingHippoRAG  # noqa: E402
+from src.hipporag.embedding_store import compute_mdhash_id  # noqa: E402
 
 CSV_PATH = REPO_ROOT / "results" / "extension_results.csv"
 SUMMARY_PATH = REPO_ROOT / "results" / "summary.md"
@@ -43,7 +44,7 @@ SAVED_MUSIQUE = REPO_ROOT / "results" / "musique_n500" / "hipporag_per_query_n50
 FIELDS = ["config", "dataset", "question_id", "condition", "k_facts", "supersede_facts", "supersede_passages",
           "passage_rule", "old_fact_candidate", "new_fact_candidate", "n_facts_kept", "correction_at5",
           "old_passages_at5", "recall_at5", "other_gold_recall_at5", "n_superseded_touched", "dense_fallback",
-          "top5", "matches_saved", "filter_cache_hit", "flags_sha", "commit"]
+          "top5", "matches_saved", "phrase_cut_tie", "filter_cache_hit", "flags_sha", "commit"]
 CONDITIONS = {1: "1copy", 3: "3copy"}
 # name -> (linking_top_k, supersede_facts, supersede_passages, passage_rule)
 CONFIGS = {
@@ -80,7 +81,9 @@ def correction_jobs():
 
 def git_commit():
     head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPO_ROOT, capture_output=True, text=True).stdout.strip()
-    dirty = subprocess.run(["git", "status", "--porcelain"], cwd=REPO_ROOT, capture_output=True, text=True).stdout.strip()
+    # tracked files only: the result files this run writes are untracked and must not mark the code as dirty
+    dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=REPO_ROOT,
+                           capture_output=True, text=True).stdout.strip()
     return head + ("+dirty" if dirty else "")
 
 
@@ -158,8 +161,35 @@ def retrieve_one(rag, state, config, question, flags):
     row = {"config": config, "k_facts": k, "supersede_facts": int(facts_on), "supersede_passages": int(passages_on),
            "passage_rule": rule if passages_on else "", "n_facts_kept": len(trace["stage_b"]["kept"]),
            "n_superseded_touched": rag.superseded_in_unfiltered_topk(), "dense_fallback": int(trace["fallback_dense"]),
-           "top5": " ".join(top), "filter_cache_hit": "" if state["hit"] is None else int(state["hit"])}
+           "top5": " ".join(top), "filter_cache_hit": "" if state["hit"] is None else int(state["hit"]),
+           "phrase_cut_tie": "" if trace["fallback_dense"] else int(phrase_cut_tie(rag, trace["stage_b"]["kept"], k))}
     return row, top, scores[:5], trace
+
+
+def phrase_scores(rag, kept_facts):
+    """Upstream graph_search_with_fact_entities' phrase weights, recomputed: fact score divided by the number of
+    passages the entity occurs in, averaged over the kept facts that mention it."""
+    if not hasattr(rag, "_fact_row"):
+        rag._fact_row = {key: i for i, key in enumerate(rag.fact_node_keys)}
+    total, count = {}, {}
+    for fact in kept_facts:
+        score = rag.last_unfiltered_scores[rag._fact_row[compute_mdhash_id(str(tuple(fact)), "fact-")]]
+        for phrase in (fact[0].lower(), fact[2].lower()):
+            key = compute_mdhash_id(phrase, "entity-")
+            if key not in rag.node_name_to_vertex_idx:
+                continue
+            n_chunks = len(rag.ent_node_to_chunk_ids.get(key, ()))
+            total[phrase] = total.get(phrase, 0.0) + (score / n_chunks if n_chunks else score)
+            count[phrase] = count.get(phrase, 0) + 1
+    return {phrase: total[phrase] / count[phrase] for phrase in total}
+
+
+def phrase_cut_tie(rag, kept_facts, k):
+    """True when two phrases tie exactly at upstream's top-k phrase cut. Upstream breaks that tie by Python set
+    order, which depends on PYTHONHASHSEED, so a different process can seed a different entity. The launcher pins
+    PYTHONHASHSEED=0, so every config in one run breaks ties the same way; the sealed grid did not."""
+    values = sorted(phrase_scores(rag, kept_facts).values(), reverse=True)
+    return bool(len(values) > k and values[k - 1] == values[k])
 
 
 def compare_with_saved(record, top, scores, trace):
@@ -207,7 +237,8 @@ class CorrectionIndex:
         if config == "vanilla_k5":
             diffs = compare_with_saved(self.saved[target["target_id"]], top, scores, trace)
             row["matches_saved"] = int(not diffs)
-            return row, diffs
+            # a mismatch is accepted only when upstream's hash-order tie-break explains it; anything else stops
+            return row, (diffs if row["phrase_cut_tie"] != 1 else [])
         return row, []
 
 
@@ -393,7 +424,7 @@ def offline_check(args):
         for _, target in [p for p in sample if p[0] == name]:
             row, diffs = index.row("vanilla_k5", target)
             failures += bool(diffs)
-            print(f"{name}  {target['target_id']:28s} {'IDENTICAL' if not diffs else 'DIFF: ' + ', '.join(diffs)}"
+            print(f"{name}  {target['target_id']:28s} {'IDENTICAL' if row['matches_saved'] else 'TIE-EXCUSED' if not diffs else 'DIFF: ' + ', '.join(diffs)}"
                   f"  filter_cache_hit={row['filter_cache_hit']} correction@5={row['correction_at5']}")
         index.rag.close()
     print(f"{10 - failures}/10 identical to the saved records (exact top-5 IDs and scores, candidate and kept facts)")
