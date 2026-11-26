@@ -405,8 +405,7 @@ def summarize(rows, flags=None, out=SUMMARY_PATH):
                   ("All base-corpus passages have the same age, so the tie rule supersedes nothing there. This checks that "
                    "the filters are inert on an index with no dated updates; it does not measure how often the rule would "
                    "be wrong on real dated data (see the collateral counts below)." if not CONFIGS[config][4] else
-                   "Claim dedup does act on MuSiQue: near-duplicate passages exist (cluster counts below). The saved "
-                   "vanilla run used different query vectors (re-embedded); compare against vanilla in this file if present.")]
+                   musique_dedup_note(config))]
     if CLUSTER_REPORTS:
         lines += ["", "## Claim clusters per index (size > 1)", "", "| index | method | clusters > 1 | passages in them | largest |",
                   "|---|---|---|---|---|"]
@@ -420,6 +419,19 @@ def summarize(rows, flags=None, out=SUMMARY_PATH):
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"summary -> {out}", flush=True)
+
+
+def musique_dedup_note(config):
+    """The no-harm sentence for a dedup config, from the actual cluster count of its method on MuSiQue."""
+    method = CONFIGS[config][4].replace("entity-", "")
+    n = CLUSTER_REPORTS.get(supersede.MUSIQUE_INDEX, {}).get(method, {}).get("clusters_size_gt1")
+    if n is None:
+        return "Cluster count for this method on MuSiQue not loaded in this process."
+    if n == 0:
+        return (f"Method '{method}' finds 0 clusters of size > 1 on MuSiQue, so this config is identical to vanilla "
+                "there by construction: the check is vacuous, not evidence of safety on real near-duplicates.")
+    return (f"Method '{method}' finds {n} clusters of size > 1 on MuSiQue, so the config does act there. The saved "
+            "vanilla run used different query vectors; compare with vanilla_k5 in this file.")
 
 
 def dense_reference():
@@ -439,7 +451,8 @@ def copy_penalty_section(rows, present):
     """Headline for claim dedup: correction@5 at 3 copies minus at 1 copy, paired per question. A penalty can shrink
     because 3 copies improves OR because 1 copy gets worse, so both levels are shown next to it."""
     lines = ["", "## Copy penalty: correction@5 at 3 copies minus 1 copy (points; paired by question)", "",
-             "| config | 1 copy | 3 copies | penalty | correction in a stale cluster (1 copy / 3 copies) |", "|---|---|---|---|---|"]
+             "| config | 1 copy | 3 copies | penalty | penalty minus vanilla_k5's | penalty minus vanilla_k10's | "
+             "correction in a stale cluster (1 copy / 3 copies) |", "|---|---|---|---|---|---|---|"]
     series = {c: {cond: {r["question_id"]: float(r["correction_at5"]) for r in rows
                          if (r["config"], r["dataset"], r["condition"]) == (c, "correction", cond)}
                   for cond in CONDITIONS.values()} for c in present}
@@ -453,8 +466,16 @@ def copy_penalty_section(rows, present):
         if config in CONFIGS and CONFIGS[config][4]:
             joined = " / ".join(f"{sum(r['correction_in_stale_cluster'] == '1' for r in rows if (r['config'], r['condition']) == (config, cond))}"
                                 f"/{len(qs)}" for cond in CONDITIONS.values())
+        def versus(ref):
+            # paired by question: (3 - 1 copy) of this config minus (3 - 1 copy) of the reference
+            r1, r3 = series.get(ref, {}).get("1copy", {}), series.get(ref, {}).get("3copy", {})
+            common = [q for q in qs if q in r1 and q in r3]
+            if config == ref or not common:
+                return "-"
+            return ci_text([(three[q] - one[q]) - (r3[q] - r1[q]) for q in common])
         lines.append(f"| {config} | {ci_text([one[q] for q in qs])} | {ci_text([three[q] for q in qs])} | "
-                     f"{ci_text([three[q] - one[q] for q in qs])} | {joined or '-'} |")
+                     f"{ci_text([three[q] - one[q] for q in qs])} | {versus('vanilla_k5')} | {versus('vanilla_k10')} | "
+                     f"{joined or '-'} |")
     return lines
 
 

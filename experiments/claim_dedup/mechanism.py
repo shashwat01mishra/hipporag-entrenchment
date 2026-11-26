@@ -43,6 +43,8 @@ def entity_accounting(rag, reset, chunk, shared_names):
         e = edge.target if edge.source == v else edge.source
         incident = graph.incident(e)
         strength = float(weights[incident].sum())
+        to_passage = [i for i in incident if (graph.es[i].source if graph.es[i].target == e else graph.es[i].target) in passage_set]
+        passage_strength = float(weights[to_passage].sum())
         share = float(weights[edge.index]) / strength
         contribution = d * pi_e[e] * share
         total += contribution
@@ -50,7 +52,8 @@ def entity_accounting(rag, reset, chunk, shared_names):
         if name in shared_names:
             rows[shared_names[name]] = {
                 "passage_degree": int(sum(1 for u in graph.neighbors(e) if u in passage_set)),
-                "strength": strength, "share": share, "pi_E": float(pi_e[e]), "seed": float(r[e]),
+                "strength": strength, "passage_strength": passage_strength,
+                "passage_share": float(weights[edge.index]) / passage_strength, "share": share, "pi_E": float(pi_e[e]), "seed": float(r[e]),
                 "contribution": float(contribution)}
     return rows, float(total)
 
@@ -97,13 +100,14 @@ def report(records, config):
              "copies. Shared entities only (in both the correction and the stale passage).", ""]
     for q in lost[:3]:
         a, b = both[q]["1copy"], both[q]["3copy"]
-        lines += [f"## {q}", "", "| entity | passage degree 1→3 | strength 1→3 | correction's share 1→3 | seed 1→3 | "
-                  "π_E(e) ×1e-5 1→3 | contribution ×1e-5 1→3 |", "|---|---|---|---|---|---|---|"]
+        lines += [f"## {q}", "", "| entity | passage degree 1→3 | passage-edge strength 1→3 | entity-entity strength 1→3 | "
+                  "correction's share 1→3 | seed 1→3 | π_E(e) ×1e-5 1→3 | contribution ×1e-5 1→3 |", "|---|---|---|---|---|---|---|---|"]
         for ent in sorted(a["per_entity"]):
             x, y = a["per_entity"][ent], b["per_entity"].get(ent)
             if y is None:
                 continue
-            lines.append(f"| {ent} | {x['passage_degree']} → {y['passage_degree']} | {x['strength']:.0f} → {y['strength']:.0f} | "
+            lines.append(f"| {ent} | {x['passage_degree']} → {y['passage_degree']} | {x['passage_strength']:.1f} → "
+                         f"{y['passage_strength']:.1f} | {x['strength'] - x['passage_strength']:.1f} → {y['strength'] - y['passage_strength']:.1f} | "
                          f"{x['share']:.3f} → {y['share']:.3f} | {x['seed']:.3f} → {y['seed']:.3f} | "
                          f"{x['pi_E'] * 1e5:.2f} → {y['pi_E'] * 1e5:.2f} | {x['contribution'] * 1e5:.3f} → {y['contribution'] * 1e5:.3f} |")
         lines += [f"Entity term: {a['entity_term'] * 1e5:.3f} → {b['entity_term'] * 1e5:.3f} "
@@ -136,10 +140,11 @@ def weighted_split(both):
     Weighting each entity by its 1-copy contribution shows which factor the LOST MASS goes through. Seeded entities
     also get their seed ratio (upstream divides an entity's seed by the number of passages containing it)."""
     out = ["## Where the lost mass goes (contribution-weighted, shared entities)", "",
-           "| entities | pairs | Σ contribution ×1e-5, 1 → 3 copies | share factor | π_E factor | seed factor | passage-edge share 1/degree factor |",
-           "|---|---|---|---|---|---|---|"]
+           "| entities | pairs | Σ contribution ×1e-5, 1 → 3 copies | share factor | π_E factor | seed factor | "
+           "share of passage edges factor | passage-edge strength factor | entity-entity strength factor |",
+           "|---|---|---|---|---|---|---|---|---|"]
     for label, seeded in (("seeded at 1 copy", True), ("not seeded", False)):
-        w, ls, lp, lseed, ldeg, c1, c3 = [], [], [], [], [], 0.0, 0.0
+        w, ls, lp, lseed, ldeg, lps, lfs, c1, c3 = [], [], [], [], [], [], [], 0.0, 0.0
         for r in both.values():
             for ent, x in r["1copy"]["per_entity"].items():
                 y = r["3copy"]["per_entity"].get(ent)
@@ -147,15 +152,18 @@ def weighted_split(both):
                     continue
                 w.append(x["contribution"]); c1 += x["contribution"]; c3 += y["contribution"]
                 ls.append(np.log(y["share"] / x["share"])); lp.append(np.log(y["pi_E"] / x["pi_E"]))
-                ldeg.append(np.log(x["passage_degree"] / y["passage_degree"]))
+                ldeg.append(np.log(y["passage_share"] / x["passage_share"]))
+                lps.append(np.log(y["passage_strength"] / x["passage_strength"]))
+                lfs.append(np.log((y["strength"] - y["passage_strength"]) / (x["strength"] - x["passage_strength"]))
+                           if x["strength"] > x["passage_strength"] and y["strength"] > y["passage_strength"] else 0.0)
                 if seeded and y["seed"] > 0:
                     lseed.append(np.log(y["seed"] / x["seed"]))
         f = lambda v, ww=w: f"{np.exp(np.average(v, weights=ww[:len(v)])):.3f}" if v else "-"
         out.append(f"| {label} | {len(w)} | {c1 * 1e5:.2f} → {c3 * 1e5:.2f} | {f(ls)} | {f(lp)} | "
-                   f"{f(lseed) if seeded else '-'} | {f(ldeg)} |")
+                   f"{f(lseed) if seeded else '-'} | {f(ldeg)} | {f(lps)} | {f(lfs)} |")
     out += ["", "Factors are contribution-weighted geometric means of the 3-copy / 1-copy ratio; share × π_E = "
-            "contribution factor exactly. --entity-claim-dedup restores the passage-edge share; it does not touch the "
-            "seed division or the tripled stale fact edge, which also enter strength(e) and π_E.", ""]
+            "contribution factor exactly. Strength(e) = passage-edge strength + entity-entity strength (fact and "
+            "synonym edges; a fact edge's weight is the number of passages asserting the triple).", ""]
     return out
 
 
