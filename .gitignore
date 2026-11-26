@@ -31,3 +31,5 @@ logs/*
 # Demo working index: APFS clone of outputs/hipporag_n500_musique (1.5 GB logical), rebuilt by demo/run_demo.py --make_index
 demo/index/
 .DS_Store
+# Supersession working indexes: APFS clones + LLM caches (experiments/supersession/)
+runs/

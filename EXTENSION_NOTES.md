@@ -1,0 +1,187 @@
+# Update-on-write (supersession) for HippoRAG 2
+
+**Status (2026-11-26): built and tested offline. The paid run has not started. There are no results for the new method yet.**
+
+Idea: HippoRAG 2 appends a correction next to the stale fact, and both compete from then on. This adds a pass after
+writing that marks the older fact as superseded, plus two retrieval-time filters. Top-k facts stays 5. No re-indexing, no
+new OpenIE calls. `src/` is unchanged (0-line diff against `upstream-base`).
+
+## Read this before predicting the outcome
+
+These come from structure and from the **already opened** grid results, not from running the new method.
+
+1. **The fact filter has almost nothing to promote.** In the saved vanilla records (75 questions, k = 1), at both n = 1 and
+   n = 3: stale and corrected facts are both in the top 5 for 8 questions, only the corrected one for 1, neither for 66,
+   and **only the stale one for 0**. Removing a question's own stale fact can promote its correction only in that last
+   case. A gain is still possible if some *other* superseded fact (another target's, or collateral) holds a slot while the
+   correction sits just below the cut. Expect the candidate rate to stay at or very near 9/75. The usual reason a
+   correction is not a candidate is that neither version of the fact is similar enough to the question.
+2. **The passage rule as specified marks no passage.** "All facts superseded" gave 0 passages in all five indexes, even
+   with every relation treated as functional. Each of the 75 stale passages has 5 to 34 triples (median 10) and shares
+   unchanged triples with its correction; those stay live. So `ours_both_k5` should be identical to `ours_facts_k5`.
+3. **The `any` rule is the one that can change passage ranking.** Upper bound (every relation functional): 137 passages at
+   n = 1 and 367 at n = 3 in the large index, of which 115 and 345 are injected stale passages and 22 are collateral. It was
+   added after seeing point 2, so report it as a variant, not as the original design.
+4. **Repetition does not act through the fact stage.** The candidate counts are the same at n = 1 and n = 3 because
+   identical triples are one fact row. The -11.7 point effect arises later, in the graph.
+
+If the lab rule "write the prediction before any run" applies here, write and commit it before launching.
+
+Numbers to quote carefully: -11.7 (HippoRAG 2) vs -0.7 (dense) is **pooled over k = 1, 2, 3, 5**. At k = 1, which this run
+uses, it is -16.0 vs -2.7 (`analysis/grid_v5_final/phase_b.md`). The "9/9 retrieved when a candidate" figure is for n = 1;
+at (n = 3, k = 5) it is 8/9.
+
+## How it works
+
+```
+                    all fact scores
+                          |
+   --supersede-facts ---> | superseded facts set to -inf        (before the cut)
+                          v
+                    top-5 candidates --> LLM filter --> kept facts --> entity seeds
+                                              |                             |
+                                     drop_superseded (old, after the cut)   |
+                                                                            v
+                                              dense passage scores --> seed vector
+                          --supersede-passages: stale passage seeds = 0 --> |
+                                                                            v
+                                                                  Personalized PageRank
+```
+
+### Why the filter sits before the top-k stage
+
+`drop_superseded` (`experiments/extension/attrib_rag.py`) ran after the top-5 cut and after the LLM filter. It could only
+shrink the kept list. A correction ranked 6th had already been thrown away, and deleting the stale fact did not bring it
+back. Its measured effect on correction@5 was +0.2 points [0.0, +0.5].
+
+Masking the scores before the cut keeps the budget at 5 and lets the 6th-best fact take the freed slot. The toy test shows
+this exactly: the correction is at rank 6 behind the stale fact; filter off, it is not a candidate; filter on, it is, and
+the other four candidates are unchanged.
+
+The placement is better in principle. Whether it *matters* on this data is a separate question, and point 1 above says
+it probably does not.
+
+## What each new or changed function does
+
+No upstream function was edited. All code is in `experiments/supersession/`. The other changed file is `.gitignore` (`runs/`).
+
+**`supersede.py` (write-time pass, no LLM calls)**
+- `prepare_clones`: makes APFS copies (`cp -c`) of the 4 correction indexes and the MuSiQue base into `runs/supersession/`,
+  with private copies of the old LLM caches. `outputs/` is only read.
+- `read_index`: loads the fact store, which passage asserted which triple, and each passage's `insert_seq`. It normalizes
+  with HippoRAG's own `text_processing`, so strings match the graph's.
+- `fact_recency`: a fact's age is that of the **newest** passage asserting it.
+- `conflict_groups`: groups by (subject, relation) and keeps groups with more than one object.
+- `decisive_relations`: relations with a conflict group whose facts differ in age. Only these labels can change a flag.
+- `compute_flags`: in functional groups, supersedes every fact older than the newest. A tie supersedes nothing. Builds
+  both passage lists (`all`, `any`). It never sees the targets.
+- `audit`: reporting only. Uses the targets to split flagged facts into injected stale facts and collateral.
+- `run_pass`: writes `supersession_flags.json` beside each cloned index. The index files are not modified. It refuses to
+  run if a relation that matters is unlabelled.
+
+**`label_relations.py` (paid)**
+- `with_backoff`: retries rate limits, timeouts, connection errors and 5xx with doubling waits (2 s up to 90 s, plus
+  jitter), on top of the SDK's own retries. Other errors are raised at once.
+- `parse_answer`: yes or no; anything else counts as not functional, so the doubtful case supersedes nothing.
+- `label_all`: parallel calls, saved every 200 and on exit. A rerun asks only for missing relations.
+- `estimate`: counts tokens offline.
+
+**`rag.py` (`SupersedingHippoRAG`, both flags default off)**
+- `load_flags`: turns fact and passage IDs into array positions, and rejects flags from a different index.
+- `get_fact_scores` (override): calls upstream, then sets superseded facts to -inf on a **copy**.
+- `run_ppr` (override): sets the seed of each stale passage vertex to 0. A passage vertex's only seed is the dense passage
+  score, so this removes exactly that. Edges remain, so a stale passage can still get PageRank mass and be retrieved.
+- `superseded_in_unfiltered_topk`: counts superseded facts in the unfiltered top-k (the `n_superseded_touched` column).
+
+**`run_all.py` (the background job)**
+- `configs_for`, `correction_jobs`: the config list; the 75 final targets mapped to their 4 indexes and saved records.
+- `load_rag`: loads a cloned index and wraps the filter's LLM call. **Needed:** upstream `DSPyFilter.rerank` catches every
+  exception and returns no facts, so a rate-limit error would become a dense fallback saved as a result.
+- `retrieve_one`: sets k and the two flags, retrieves, and stops without writing if the LLM call failed.
+- `compare_with_saved`, `CorrectionIndex.row`: every `vanilla_k5` row must equal the sealed record exactly, or the run stops.
+- `musique_query_vectors`: embeds the 500 questions once and stores the vectors for resumes.
+- `read_rows`, `append_row`: resumable CSV; a half-written last row is dropped.
+- `summarize`: writes `results/summary.md` with bootstrap CIs, resampling questions (not rows).
+- `dry_run`, `offline_check`, `run`: estimate; network-blocked reproduction check; the five phases.
+
+**`launch.zsh`:** loads the key from `.env`, keeps the Mac awake and starts `run_all.py --confirm-paid`.
+
+## Design decisions to be able to defend
+
+- **Newest = `insert_seq`** (`chunk_metadata.json`): base passages 0, then extra stale copies, then corrections. At n = 3
+  in the large index, stale copies are 1-230 and corrections 231-345. The order is unambiguous for injected passages.
+- **Ties supersede nothing.** All base passages are 0. Corpus file position is not a date.
+- **Subject and relation match by exact normalized string.** No alias or paraphrase merging.
+- **Label scope.** `all` labels 30,134 relation strings; `decisive` labels 113. The pass reads no other labels, so the
+  flags are identical (unit test `test_labels_outside_the_decisive_set_cannot_change_flags`). With `decisive`,
+  `functional_relations.json` covers only those 113.
+- **`vanilla_k10`** raises `linking_top_k` to 10, which also lets the filter keep up to 10 facts and 10 seed entities.
+  It is upstream's single k setting, not only a longer candidate list.
+- **MuSiQue check is vacuous by construction.** All 12,011 conflict groups in the base index are ties, so 0 facts are
+  superseded whatever the labels say. It shows the filters are inert without dated updates. It does **not** show the rule
+  is safe on real dated data. For collateral damage, use `collateral_facts_flagged` and other-gold recall@5.
+
+## What has been verified (offline, no paid calls)
+
+| Check | Result |
+|---|---|
+| `vanilla_k5` vs sealed records, 10 questions, network blocked, non-empty flags loaded with switches off | 10/10 identical (top-5 IDs, exact scores, candidate and kept facts); `logs/supersession_offline_check.log` |
+| New tests, including the 3-copies toy test | 19 passed |
+| All of `experiments/` and upstream `tests/` | 59 passed; 93 passed |
+| `src/`, `main.py` vs `upstream-base` | 0 lines |
+| Full 5-phase rehearsal on real indexes, 3 targets per condition + 3 MuSiQue, **fake** LLM, fake labels, random MuSiQue vectors, scratch directory | completed |
+| Same rehearsal cut mid-row and resumed | 33 rows, no duplicates; only `filter_cache_hit` differed |
+
+**Not verified:** any real call to the gateway (labelling, new filter calls, query embeddings), the gateway's rate limit,
+and MuSiQue reproduction with newly drawn query vectors. For that last one, check "top 5 identical to the saved run" in
+`results/summary.md`; embeddings are not bit-identical between API calls, so a few differences would not be caused by the
+filters.
+
+## Five viva questions
+
+### 1. Isn't this just bigger k?
+They change different things. Bigger k adds slots: more candidates reach the LLM filter, and up to k facts and k entities
+seed the graph. It leaves the stale fact in, and it admits more unrelated facts. Supersession keeps 5 slots and removes
+entries known to be out of date. k helps a correction that is too low on **relevance**; supersession helps one that is
+blocked by its **stale version**.
+On this data the saved records show no question where the stale fact held a slot without the correction, so I do not
+expect supersession to raise the candidate rate, and k = 10 may well beat it there. The measured comparison is
+`vanilla_k10` against `ours_facts_k5` in `results/summary.md`. *(Fill in after the run.)*
+
+### 2. How do you decide which relations are functional?
+One gpt-4o-mini call per relation string at temperature 0: "Can a single subject have only one value of this relation at a
+time?" Answers are cached in `functional_relations.json`. Unparsable answers count as "no". The model sees only the
+relation string, not subjects, objects or targets. Weaknesses: OpenIE relations are free text, so "was born on" and "was
+born in" are separate strings, and the same string can be single-valued for one kind of subject and not another ("is
+located in": a building or a mountain range). I have not measured the labels against hand labels. Also, the injected
+correction reuses the stale fact's exact subject and relation strings, so **matching is given for free**. This measures
+what happens once a conflict is detected, not how well real conflicts are detected.
+
+### 3. What if the world legitimately changed, versus an error?
+The system cannot tell. It sees two values and an order. For "what is true now", newest-wins is right for a real change and
+for a fixed error. It is wrong for history questions ("who held the post in 2010?"), because the old value was true then
+and is now hidden. It is also wrong when the newer write is the mistake: last-write-wins makes a poisoned or outdated
+document ingested late the winner. And ingestion order is not the date a statement was true. Flags live in a separate
+file, so nothing is deleted and the change is reversible. A fuller design stores validity intervals per fact, as Zep does.
+
+### 4. Why does exact-copy dedup matter?
+HippoRAG names a passage by a hash of its text, so byte-identical copies become **one** passage and would add no support.
+That is why each copy in the experiment has a different title tag: same body and triples, different passage ID. The
+triples are identical, so they collapse into **one fact row** with several sources. Three results: (a) repetition cannot
+crowd the top-5 fact candidates with duplicates, and the candidate counts match at n = 1 and n = 3; (b) in the graph,
+repetition is real: three passage nodes, relation-edge weights that grow with each passage, and a changed
+passage-per-entity count that rescales entity seeds; (c) flagging the one fact row covers all its copies at once, but it
+**does not lower any edge weight**. I have not isolated which part of (b) causes the loss.
+
+### 5. What is the failure case?
+- **The main one here:** neither version of the fact reaches the top 5 (66 of 75 in the saved runs). There is then nothing
+  for the fact filter to free up.
+- A multi-valued relation labelled functional: true older facts are hidden. A re-ingested document can trigger this, since
+  re-asserting one value makes the others look older.
+- The same relation or subject written two ways: no conflict is detected.
+- `all` rule: one surviving fact keeps a stale passage fully seeded. `any` rule: one stale fact removes the dense seed of
+  a passage whose other facts are fine.
+- Zeroing a seed does not remove edges, so a stale passage can still be retrieved through shared entities.
+- If the LLM filter keeps no fact, HippoRAG falls back to dense retrieval, PageRank never runs, and the **passage filter
+  does nothing**.
+- A late stale or malicious write wins.

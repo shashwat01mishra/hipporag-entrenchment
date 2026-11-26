@@ -424,3 +424,15 @@ Brief: `notes/prediction.md` is not committed yet, so this session stays blind: 
 - All deliverables tracked. `README_SUBMISSION.md` committed (`12f2a42`). Zip built with `git archive` from the final commit plus `HippoRAG2_paper.pdf` and `COMMIT.txt`.
 - Process note: the Block 3 commit message was written with a shell `printf` (CLAUDE.md asks for the file-write tool); it contained no `$` or backticks, so nothing expanded.
 
+
+## 2026-11-26: Session 10: update-on-write (supersession), build and offline tests (no API calls, ₹0)
+
+- New code in `experiments/supersession/` (`supersede.py`, `label_relations.py`, `rag.py`, `run_all.py`, `launch.zsh`, `tests/`). `src/` + `main.py`: 0-line diff vs `upstream-base`. Notes: `EXTENSION_NOTES.md`. Base commit `ea3ab1c`; the new code was uncommitted during these checks.
+- Working indexes: APFS clones under `runs/supersession/` (gitignored) of the 4 k = 1 grid indexes and `outputs/hipporag_n500_musique`; nothing written under `outputs/`.
+- Order check: `insert_seq` is unambiguous (large index, n = 3: old copies 1–230, corrections 231–345; base 0). Decision: ties supersede nothing.
+- Upper bound (every relation functional): large index 144 facts (115 injected stale + 29 collateral); passages, `all` rule 0, `any` rule 137 (n = 1) / 367 (n = 3). MuSiQue base: 0 facts, 12,011 tied groups.
+- Finding: the `all` passage rule cannot mark a stale passage (75/75 share unchanged triples with their correction; 5–34 triples each). Added `any` as a separately named config.
+- From the saved grid records (k = 1, n = 1 and n = 3): stale fact a candidate without the correction in 0/75; both 8, correction only 1, neither 66. The fact filter has little or nothing to promote.
+- Checks: `--offline-check` 10/10 identical to the sealed records (network blocked, non-empty flags loaded, switches off); `pytest experiments` 59/59 (19 new), upstream 93/93; full-pipeline rehearsal with a fake LLM in the scratchpad, including crash and resume. A 14-minute stall in the rehearsal was the Mac sleeping (`pmset -g log`: wake 21:16:00).
+- Estimate (`--dry-run`): labelling 113 calls ₹0.07 (`decisive`) or 30,134 calls ₹18.73 (`all`); filter ~105 calls ₹4.65 expected, 800 calls ₹35.45 worst case; 500 query embeddings < ₹0.05; no reader calls.
+- **Paid run not started**; waiting for confirmation. No result for the new method has been looked at.
