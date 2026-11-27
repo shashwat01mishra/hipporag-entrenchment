@@ -14,6 +14,7 @@ All numbers: 75 correction questions, one correction, stale fact in 1 or 3 exact
 | 4. Mechanism | Exact split of the PPR score | the correction loses half its **entity** term (−5.10 [−7.10, −3.36] ×1e-5); own dense seed −0.40. Per entity: share of the entity's edges ×0.58, entity mass ×0.59 (seed ÷ passage count, ×0.586) |
 | 5. Entity-edge claim dedup | Passage-entity edges × 1/n for a cluster of n passages with identical triple sets | 3 copies 36.0 → **48.0**; penalty **−4.0 [−10.7, +2.7]**; 12.0 [5.3, 20.0] smaller than vanilla's and 8.0 [2.7, 14.7] smaller than k = 10's. Predicted (`81283d6`) |
 | 6. Follow-up: full claim counting | Also fact edges and entity seeds count clusters | 3 copies 62.7; penalty +10.7 [+4.0, +18.7]: overshoot, via the stale copies' undivided dense seeds. Not the headline. Predicted (`c514506`) |
+| 7. Follow-up #2: invariance | Full counting + dense seeds ÷ n: a cluster acts like one passage | 3 copies 53.3; penalty +1.3 [0.0, +4.0]; non-stale top 10 identical to 1 copy in 75/75. Confirms the mechanism is fully accounted for. Predicted (`b718012`) |
 
 Controls in the same run: cosine dedup at τ = 0.95 penalty −25.3, with 1 copy falling 52 → 40, because the correction
 shares a stale cluster in 61/75. Triples seed-only −10.7.
@@ -63,6 +64,52 @@ dense seeds would make the cluster exactly equivalent to one passage; that combi
   extra dense seeds as a remaining difference but treated them as minor, and credited any gain to stale copies
   freeing slots. In 6 of the 8 gained questions no stale passage was in the 1-copy top 5; the gain went through the
   dense seeds.
+
+### Follow-up #2: invariance (2026-11-27)
+`dedup_invariant_k5` = full claim counting plus dense seeds ÷ cluster size (code `f0263c9`, prediction `b718012`
+committed before any code). If the lumping argument is right, a cluster of n identical-triple passages is then the same
+as one passage for the walk, so 3 copies should give the 1-copy result. Two read-outs: (a) top 5 as is; (b) **output
+dedup**, top 5 over clusters (a cluster's score is the sum of its members', and it takes one slot). The scoring rule
+for (b) was fixed in the prediction file. Offline, ₹0. Source: `results/claim_dedup_invariant_summary.md`,
+`results/claim_dedup/invariance_dedup_invariant_k5.md`.
+
+| config | 1 copy | 3 copies | penalty | vs entity-edge (paired) | vs full (paired) |
+|---|---|---|---|---|---|
+| dedup_invariant_k5 (a) | 52.0 | 53.3 | **+1.3 [0.0, +4.0]** | +5.3 [0.0, +12.0] | −9.3 [−16.0, −4.0] |
+| dedup_invariant_outdedup_k5 (b) | 52.0 | 53.3 | **+1.3 [0.0, +4.0]** | +5.3 [0.0, +12.0] | −9.3 [−16.0, −4.0] |
+
+- (a) and (b) give the same correction@5 in all 75 questions. They differ in stale passages in the 3-copy top 5:
+  0.31 in (a), where each copy holds about a third of the cluster's score, against 0.49 in (b); the 1-copy value is 0.51.
+- 1 copy: top 5 identical to vanilla, 75/75. Candidate rate 9/75. MuSiQue 62.0, 500/500 identical: **vacuous** (0 clusters).
+- **Exact-invariance check** (non-stale passages, 3-copy vs 1-copy ranking): top 5 identical **75/75**, top 10
+  identical **75/75**, whole ranking (about 11.6k passages) identical **0/75**. The first difference falls at rank 15 or
+  later (median 115). The largest relative score change in the top 20 has median 2.1e-4 and maximum 9.0e-3.
+- Why it is not exact: each grid copy has its own 4-hex tag in the title line, so its embedding and dense score differ
+  from the original's. With seeds ÷ n the cluster's dense seed is the mean of its members' seeds, not the original's.
+- The only change is 1 question gained and 0 lost (`2hop__12039_11957`). The cluster's summed score is 13.01 against
+  13.61 for the single stale passage, because the tagged copies' dense scores are lower (4.25 against 4.53 ×1e-5 per
+  copy). The correction (13.10) passes the cluster by 0.09. Same cause in both read-outs.
+- Decomposition: the correction's score change at 1 → 3 copies is +0.03 [+0.01, +0.06] ×1e-5 (vanilla −5.28). All
+  three dilution factors are 1.000; π_E is 1.003.
+
+**Scorecard (prediction `b718012`).** Shashwat: 3 copies ≈ 52.0 → **held** (53.3, one question). Penalty CI contains 0 →
+**held**, at its edge ([0.0, +4.0]). 1 copy unchanged 75/75 → **held**. Claude's note: (b) exactly 52.0 → **wrong by one
+question**, which the note's own named exception (copies whose dense scores differ) explains. (a) at or above 52 →
+held. "Non-stale rankings identical in nearly all 75" → held for the top 10, not for the whole ranking.
+
+**Reading.** This is a check of the explanation, not a new method. Once all four places where a passage casts a vote
+(passage edges, fact edges, entity seeds, dense seeds) count clusters instead of passages, the copy penalty disappears
+and the rest of the ranking returns to its 1-copy order. So the mechanism found in the decomposition accounts for the
+whole effect. Entity-edge dedup stays the headline: it changes only one thing, and it was the method predicted before
+it was built.
+
+**Multiple comparisons.** Seven variants were run against vanilla. The headline's paired difference (entity-edge
+penalty minus vanilla's) with a Bonferroni-corrected 99.29 % percentile bootstrap CI is +12.0 [+2.7, +22.7]. It used
+10,000 resamples of the 75 questions (numpy `default_rng(0)`) on `results/claim_dedup_invariant_results.csv`; no
+bootstrap replicate was ≤ 0. Prediction order, from git: supersession and k = 10 (`1ae885e`) and cosine (`81283d6`)
+were predicted after their code but before their runs. Entity-edge (`81283d6`), full (`c514506`) and invariance
+(`b718012`) were predicted before their code. Triples seed-only had no stated prediction. The history is local and
+unpushed, so it records order but is not tamper-proof.
 
 ### Prediction scorecard
 - Shashwat (`81283d6`): cosine penalty ≈ −16 or 1 copy worse → **held** (−25.3, and 1 copy 52 → 40). Entity-edge: 3 copies

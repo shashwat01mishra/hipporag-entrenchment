@@ -1,7 +1,7 @@
 # Slides outline: why HippoRAG 2 resists correction, and one-claim-one-vote
 
-Six slides. Every number is from a committed file. Sources: `results/claim_dedup_full_summary.md` (CSV
-`results/claim_dedup_full_results.csv`, code `a798ebb`), `results/summary.md` (supersession, `415b220`),
+Six slides plus 9 viva answers. Every number is from a committed file. Sources: `results/claim_dedup_invariant_summary.md` (CSV
+`results/claim_dedup_invariant_results.csv`, code `f0263c9`; full variant also in `results/claim_dedup_full_summary.md`), `results/summary.md` (supersession, `415b220`),
 `results/claim_dedup/{decomposition,mechanism_vanilla_k5,dilution_factors}.md`. correction@5 in %, 75 questions,
 95 % bootstrap CIs over questions (10,000 resamples). Retrieval only, gpt-4o-mini filter, text-embedding-3-small.
 
@@ -26,16 +26,26 @@ Say: "Two extra copies of the stale passage cost the graph 16 points and dense u
   Partial.
 - So the loss is not at the fact stage. It is in the graph walk.
 
-## 3. Mechanism: an entity's mass splits per passage
+## 3. Mechanism: an entity's mass splits per passage, and that accounts for all of it
 
 - Exact split of the correction's PPR score (PPR is linear in its seeds), change 1 → 3 copies, ×1e-5:
   own dense seed −0.40, other passages +0.23, **entities −5.10 [−7.10, −3.36]**. The drop is in the entity term.
-- An entity's walk mass is shared among its edges. Each stale copy adds an edge to every shared entity.
-  Example, `de facto regent`: passage degree 2 → 4; the correction's share of its edges **0.250 → 0.125**.
-- Across seeded shared entities: share ×0.58 and entity mass ×0.59. The second factor is the seed itself, which upstream
-  divides by the entity's passage count (×0.586).
+- An entity's walk mass is shared among its edges, and each stale copy adds edges. Example, `de facto regent`:
+  passage edges 2 → 4 and fact-edge weight 2 → 4, so the correction's share of its edges is **0.250 → 0.125**.
+- Three places count passages instead of claims. Dilution factors (3 copies ÷ 1, seeded shared entities):
 
-Say: "Copies don't out-vote the correction directly; they dilute the entities it depends on."
+| factor | vanilla | count claims in all three |
+|---|---|---|
+| correction's share of passage edges | 0.559 | **1.000** |
+| fact-edge strength (grows) | ×1.702 | **×1.000** |
+| entity seed (÷ passage count) | 0.586 | **1.000** |
+| correction's entity term, change | **−5.10** | **−0.17** |
+
+- Check (follow-up #2): when dense seeds also count claims, the non-stale top 10 at 3 copies equals the 1-copy top
+  10 in 75/75 questions, and the copy penalty is +1.3 [0.0, +4.0]. The mechanism is fully accounted for.
+
+Say: "Copies don't out-vote the correction directly; they dilute the entities it depends on. Count claims instead of
+passages everywhere and the effect is gone."
 
 ## 4. Method: one claim, one vote
 
@@ -47,24 +57,27 @@ Say: "Copies don't out-vote the correction directly; they dilute the entities it
 - Why not cosine clusters: the correction is ≥ 0.95 cosine to its stale copy in 61/75 questions, so it gets merged
   with the copies it should beat.
 
-## 5. Results
+## 5. Results: every variant, with its prediction
 
-| config | 1 copy | 3 copies | copy penalty |
-|---|---|---|---|
-| HippoRAG 2, k = 5 | 52.0 | 36.0 | −16.0 [−25.3, −8.0] |
-| HippoRAG 2, k = 10 | 54.7 | 42.7 | −12.0 [−20.0, −5.3] |
-| cosine dedup τ = 0.95 | 40.0 | 14.7 | −25.3 [−36.0, −16.0] |
-| triple dedup, dense seeds only | 52.0 | 41.3 | −10.7 [−17.3, −4.0] |
-| **entity-edge claim dedup** | **52.0** | **48.0** | **−4.0 [−10.7, +2.7]** |
-| follow-up: full claim counting | 52.0 | 62.7 | +10.7 [+4.0, +18.7] |
-| dense | 40.0 | 37.3 | −2.7 [−6.7, 0.0] |
+| variant | 1 → 3 copies | copy penalty | prediction (commit), written before | held? |
+|---|---|---|---|---|
+| HippoRAG 2, k = 5 (baseline) | 52.0 → 36.0 | −16.0 [−25.3, −8.0] | — | — |
+| supersession (fact + passage filter) | 52.0 → 36.0 | −16.0 (rows identical) | "no gain" (`1ae885e`), the run | held |
+| k = 10 facts | 54.7 → 42.7 | −12.0 [−20.0, −5.3] | "may beat it" (`1ae885e`), the run | held (pooled +4.7 [+1.3, +9.3]) |
+| cosine dedup τ = 0.95 | 40.0 → 14.7 | −25.3 [−36.0, −16.0] | "≈ −16 or 1 copy worse" (`81283d6`), the run | held (both) |
+| triple dedup, dense seeds only | 52.0 → 41.3 | −10.7 [−17.3, −4.0] | none stated | — |
+| **entity-edge claim dedup** | **52.0 → 48.0** | **−4.0 [−10.7, +2.7]** | "toward 52, well below −12" (`81283d6`), the code | **held** |
+| follow-up: full claim counting | 52.0 → 62.7 | +10.7 [+4.0, +18.7] | "≥ 48, toward 0, 1 copy 52" (`c514506`), the code | 2 held, "toward 0" overshot |
+| follow-up #2: invariance | 52.0 → 53.3 | +1.3 [0.0, +4.0] | "≈ 52, CI contains 0" (`b718012`), the code | held |
+| dense | 40.0 → 37.3 | −2.7 [−6.7, 0.0] | — | — |
 
-- Entity-edge penalty vs vanilla's: **+12.0 [+5.3, +20.0]**; vs k = 10's: +8.0 [+2.7, +14.7]. 1-copy result unchanged.
+- Headline: entity-edge penalty vs vanilla's **+12.0 [+5.3, +20.0]**, vs k = 10's +8.0 [+2.7, +14.7]. With a
+  Bonferroni correction for 7 variants (99.3 % CI) it is +12.0 [+2.7, +22.7]. The 1-copy result is unchanged.
 - It works mostly by demoting the stale copies: best stale copy's entity term 3.50 → 1.42 (×1e-5, 3 copies).
 - Cosine dedup is worse than nothing: it merges the correction with the stale copies.
-- Follow-up (fact edges and seeds also count clusters): all three dilution factors become 1.000, but it **overshoots**.
-  The stale copies' own dense seeds still flow into the shared entities and lift the correction. Not claimed as a
-  method.
+- Full counting overshoots: the copies' own dense seeds still lift the correction through shared entities. Dividing those
+  too (invariance) brings 3 copies back to the 1-copy result. Both are checks of the mechanism, not the method.
+- A post-hoc "any" passage rule (50.7 → 37.3) was labelled post hoc in the same prediction file.
 
 ## 6. Limits
 
@@ -117,3 +130,11 @@ Say: "Copies don't out-vote the correction directly; they dilute the entities it
    "Same problem: copies shouldn't count as independent votes. Search engines detect near-duplicates by shingling
    (Broder 1997) and give k links from one host weight 1/k (Bharat and Henzinger 1998). The difference here is that
    duplicates dilute a shared entity's walk instead of inflating a target page."
+
+9. **You tried many variants. Isn't this p-hacking?**
+   "Each prediction is committed in git before the run it predicts. For entity-edge, full and invariance it was
+   also committed before any of their code. For supersession, k = 10 and cosine the code existed first, but the run
+   didn't. One variant, triples seed-only, had no stated prediction, and one rule was labelled post hoc in advance.
+   Every variant is reported, including the null and the one that made things worse. The headline is the one I
+   predicted before building it, and it survives a Bonferroni correction for 7 variants: +12.0, CI 2.7 to 22.7. One
+   caveat: the history is local and unpushed, so it shows order but is not tamper-proof."

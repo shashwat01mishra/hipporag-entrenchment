@@ -466,3 +466,13 @@ Brief: `notes/prediction.md` is not committed yet, so this session stays blind: 
 - Dilution factors (seeded shared entities; vanilla / entity / full): passage-edge share 0.559 / 1.000 / 1.000; fact-edge strength ×1.702 / ×1.702 / ×1.000; seed 0.586 / 0.586 / 1.000. Correction's entity term change −5.10 / −4.52 / −0.17. Overshoot above 1 copy comes through the passages term (+0.87): the extra stale copies' undivided dense seeds reach the correction via shared entities.
 - Predictions: user's 3-copy ≥ 48 held; "toward 0" overshot to +10.7; 1-copy 52.0 held. Claude's note (penalty CI containing 0) wrong.
 - Entity-edge dedup stays the main method. Results `2cb5d88`. `SLIDES_OUTLINE.md` written.
+
+## 2026-11-27: Session 11 (cont.): invariance follow-up #2 (offline, ₹0)
+
+- Prediction committed before any code: `b718012` (`PREDICTION_invariance.md`: user's text verbatim; output-dedup scoring rule fixed in advance as the sum of member scores with one slot per cluster; separate Claude note).
+- Code `f0263c9`: `dedup_invariant_k5` (full counting + dense seeds ÷ cluster size), `dedup_invariant_outdedup_k5` (same PPR, ranking over clusters), `experiments/claim_dedup/invariance.py`. Toy with exact copies: non-stale scores equal 1-copy scores (rel 1e-6); output dedup equals 1-copy scores entry by entry (an order check failed on a 1e-17 toy tie, so the test compares scores). Tests: experiments 72/72, upstream 93/93; `src/` 0-line diff.
+- Cache check 0 uncached → run `--offline --scope decisive` → `results/claim_dedup_invariant_results.csv`. 1,400 rows shared with the full-variant CSV identical. **Invariant (a) and (b): 1 copy 52.0 (75/75 identical to vanilla), 3 copies 53.3, penalty +1.3 [0.0, +4.0]**; vs entity-edge +5.3 [0.0, +12.0]; vs full −9.3 [−16.0, −4.0]. Candidate rate 9/75. MuSiQue 500/500 identical (vacuous).
+- Exact invariance: non-stale top 5 and top 10 identical 75/75; whole ranking 0/75 (first difference at rank ≥ 15). The one gained question: the tagged copies' lower dense scores make the cluster sum 13.01 vs 13.61. Correction's score change +0.03 ×1e-5; factors 1.000.
+- Predictions: user's all held (CI lower bound exactly 0.0). Claude's "(b) exactly 52.0" missed by one question.
+- Headline with a Bonferroni correction (7 variants): +12.0 [+2.7, +22.7]. Viva answer on p-hacking corrected: supersession, k = 10 and cosine were predicted after their code (before their runs); triples seed-only had no prediction.
+- `SLIDES_OUTLINE.md`: slide 3 now uses the full-counting factors and the invariance check; slide 5 lists every variant with its prediction; viva Q9 added.
