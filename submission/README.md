@@ -42,8 +42,8 @@ printf 'OPENAI_API_KEY=<key>\n' > .env && chmod 600 .env             # only for 
 | Result | Command |
 |---|---|
 | Reproduction gap CIs (`results/musique_n500/bootstrap_n500.txt`) | `.venv/bin/python experiments/bootstrap_gap.py --hipporag results/musique_n500/hipporag_per_query_n500.json --dense results/musique_n500/dense_per_query_n500.json` (add `--first 100` for n = 100) |
-| Entrenchment grid tables, dense penalty, attribution | `.venv/bin/python experiments/extension/analysis.py --results results/extension/grid_v5_20261109 --targets experiments/extension/data/targets_v5.jsonl --final experiments/extension/data/targets_final.jsonl --out analysis/grid_v5` |
-| Grid seal | `cd results/extension/grid_v5_20261109 && sed 's#results/##' SEAL.sha256 \| shasum -a 256 -c -` |
+| Entrenchment grid tables, dense penalty, attribution | `.venv/bin/python experiments/extension/analysis.py --results results/extension/grid_v5_20261109 --targets experiments/extension/data/targets_v5.jsonl --final experiments/extension/data/targets_final.jsonl --out analysis/grid_v5_final` (byte-identical to our committed copy) |
+| Grid seal (25 records) | `cd results/extension/grid_v5_20261109 && grep jsonl SEAL.sha256 \| sed 's#results/##' \| shasum -a 256 -c -` |
 | Bonferroni CIs (headline) | `.venv/bin/python -m experiments.claim_dedup.bonferroni` |
 | PPR theory check | `.venv/bin/python experiments/theory/verify_margin.py` |
 
@@ -62,6 +62,7 @@ printf 'OPENAI_API_KEY=<key>\n' > .env && chmod 600 .env             # only for 
 | Reproduction indexes `outputs/{hipporag,dense}_n{100,500}_musique` (embeddings, graph pickle, LLM cache) | ~3 GB | `launch_run.zsh` runs in `REPRODUCIBILITY.md` §2: n = 100 ₹17.4 + ₹3.1, n = 500 ₹36.4 (paid) |
 | Grid cell indexes `outputs/extension/grid_v5_20261109` | ~30 GB (APFS clones) | `REPRODUCIBILITY.md` §4: vectors + `run_cells.py` (paid, ≈ ₹33.3 incl. long-context arm; targets ≈ ₹3.6) |
 | `runs/supersession/` working clones and filter/label LLM caches | 7.4 GB (caches 1.5 MB) | Made from the two above by `supersede.py --prepare` (offline) and the supersession run |
+| Grid embeddings `outputs/extension/grid_v5_20261109/vectors.npz` (in `SEAL.sha256`) | 7.9 MB | `experiments/extension/vectors.py` (paid, ≈ ₹0.22) |
 | `runs/supersession/musique_query_vectors.npz` | 3 MB | Built by the supersession run (500 query embeddings, < ₹0.05) |
 | `.env`, `.venv/`, `logs/`, `.git/`, caches, `__pycache__`, upstream's Llama OpenIE file and HotpotQA/2Wiki data | — | Not needed; key lines of logs are in `PROGRESS.md` |
 
