@@ -483,3 +483,19 @@ Brief: `notes/prediction.md` is not committed yet, so this session stays blind: 
 - Bonferroni (7 variants, 99.29 % percentile bootstrap, `default_rng(0)`): invariant penalty improvement vs vanilla_k5 +17.3 [+6.7, +30.7]; vs vanilla_k10 +13.3 [+4.0, +25.3]. Not clearly better than entity-edge alone (+5.3 [0.0, +12.0]). Notes `c069e66`.
 - `SLIDES_OUTLINE.md` slides 4–5 rewritten as an ablation ladder (−16.0 → −4.0 → +10.7 → +1.3) plus viva answers for the new headline (`ac0167e`).
 - Created private repo `shashwat01mishra/hipporag-entrenchment` and pushed `dev` (remote `entrench`; `origin` and `upstream` unchanged). GitHub `pushedAt` 2026-11-27T04:43:29Z, head `ac0167e`. Before the push, history was scanned for key-like strings (none) and `.env` was never committed. A single push records that the history existed by that time, not each commit's order.
+
+## 2026-11-27: Session 11 (cont.): submission zip (offline, ₹0)
+
+- Built `submission/Group6_Shashwat_HippoRAG2_Entrenchment.zip` with `git archive` from `6a311ee` (hash in `COMMIT.txt` inside), plus `submission/README.md` as its `README.md`. The zip is gitignored and was not uploaded. 15.8 MB, 65.3 MB uncompressed, 218 files.
+- Contents: `src/` (0-line diff vs `upstream-base`), `main.py`, `setup.py`, `pyproject.toml`, `LICENSE`, requirements and lock file, `experiments/`, `tests/`, `results/`, `PREDICTION*.md`, `notes/prediction.md`, `EXTENSION_NOTES.md`, `SLIDES_OUTLINE.md`, `PROGRESS.md`, `REPRODUCIBILITY.md`, MuSiQue questions and corpus, upstream's gpt-4o-mini OpenIE file (22.7 MB JSON; kept because a rebuild needs it).
+- Excluded: `outputs/` indexes, `runs/`, LLM caches, `vectors.npz` and other embeddings, `logs/`, `.env`, `.venv`, `.git`, `__pycache__`, other datasets. The README says how to regenerate each.
+- New `experiments/claim_dedup/bonferroni.py` (`0e30468`) recomputes the Bonferroni table from the CSV; output matches `EXTENSION_NOTES.md` exactly.
+- Checks in the extracted zip:
+  - tests: experiments 72/72, upstream 93/93;
+  - outputs that match the committed numbers or files: `bootstrap_gap.py` (+5.90 [+3.73, +8.00]), Bonferroni, and `analysis.py` (byte-identical to `analysis/grid_v5_final`);
+  - checks that pass: seal 25/25 OK, `verify_margin.py` exit 0.
+- Secret scan:
+  - the real `.env` key value appears in 0 files;
+  - no `sk-` strings apart from the dummy `sk-offline-placeholder`;
+  - no AWS, GitHub, Google or Slack tokens, Bearer tokens or private keys.
+  - The user's email appears once, in this file's 2026-11-08 git-identity line. Left in place.
