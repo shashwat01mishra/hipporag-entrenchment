@@ -476,3 +476,10 @@ Brief: `notes/prediction.md` is not committed yet, so this session stays blind: 
 - Predictions: user's all held (CI lower bound exactly 0.0). Claude's "(b) exactly 52.0" missed by one question.
 - Headline with a Bonferroni correction (7 variants): +12.0 [+2.7, +22.7]. Viva answer on p-hacking corrected: supersession, k = 10 and cosine were predicted after their code (before their runs); triples seed-only had no prediction.
 - `SLIDES_OUTLINE.md`: slide 3 now uses the full-counting factors and the invariance check; slide 5 lists every variant with its prediction; viva Q9 added.
+
+## 2026-11-27: Session 11 (cont.): headline change, GitHub push
+
+- Decision (user): headline is now duplication-invariant claim counting (`dedup_invariant_k5`, read-out a); entity-edge dedup is its largest component. Chosen after all results; recorded as post hoc in `EXTENSION_NOTES.md`.
+- Bonferroni (7 variants, 99.29 % percentile bootstrap, `default_rng(0)`): invariant penalty improvement vs vanilla_k5 +17.3 [+6.7, +30.7]; vs vanilla_k10 +13.3 [+4.0, +25.3]. Not clearly better than entity-edge alone (+5.3 [0.0, +12.0]). Notes `c069e66`.
+- `SLIDES_OUTLINE.md` slides 4–5 rewritten as an ablation ladder (−16.0 → −4.0 → +10.7 → +1.3) plus viva answers for the new headline (`ac0167e`).
+- Created private repo `shashwat01mishra/hipporag-entrenchment` and pushed `dev` (remote `entrench`; `origin` and `upstream` unchanged). GitHub `pushedAt` 2026-11-27T04:43:29Z, head `ac0167e`. Before the push, history was scanned for key-like strings (none) and `.env` was never committed. A single push records that the history existed by that time, not each commit's order.
