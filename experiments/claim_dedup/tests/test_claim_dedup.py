@@ -226,3 +226,54 @@ def test_full_claim_dedup_is_inert_without_clusters(tmp_path):
     assert rag.ppr_graph().es["weight"] == rag.graph.es["weight"]
     ids1, sc1, tr1 = rag.trace_query(QUESTION)
     assert np.array_equal(ids0, ids1) and np.array_equal(sc0, sc1) and np.array_equal(tr0["reset"], tr1["reset"])
+
+
+# ---------------------------------------------------------------- invariant (follow-up #2) ------------
+def scores_by_key(rag, ids, scores):
+    return {rag.passage_node_keys[i]: float(s) for i, s in zip(ids, scores)}
+
+
+def test_invariant_cluster_acts_like_one_passage(tmp_path):
+    """Toy copies are embedded by body only, so they are exact: every non-stale passage gets its 1-copy score, the
+    stale cluster's summed score equals the single stale passage's, and output dedup gives the 1-copy ranking."""
+    rag3, stale, new3 = build(tmp_path / "three", copies=3)
+    rag1, stale1, new1 = build(tmp_path / "one", copies=1)
+    for rag in (rag1, rag3):
+        rag.prepare_dedup(["triples"])
+        rag.global_config.linking_top_k = 10
+    rag1.set_dedup(None)
+    s1 = scores_by_key(rag1, *rag1.trace_query(QUESTION)[:2])
+    rag3.set_dedup("invariant-triples")
+    assert rag3.claim_dedup == rag3.entity_claim_dedup == "triples" and rag3.full_claim_dedup and rag3.output_dedup is None
+    ids3, sc3, _ = rag3.trace_query(QUESTION)
+    s3 = scores_by_key(rag3, ids3, sc3)
+    for key_ in s1:
+        if key_ not in stale1:
+            assert s3[key_] == pytest.approx(s1[key_], rel=1e-6), key_
+    assert sum(s3[c] for c in stale) == pytest.approx(s1[stale1[0]], rel=1e-6)
+    assert all(s3[c] == pytest.approx(s1[stale1[0]] / 3, rel=1e-6) for c in stale)
+    # output dedup: same PPR, ranking over clusters equals the 1-copy ranking (stale cluster represented by one copy)
+    rag3.set_dedup("invariant-triples+out")
+    assert rag3.output_dedup == "triples"
+    ids_o, sc_o = rag3.collapse_clusters(ids3, sc3)
+    rank3 = [rag3.passage_node_keys[i] for i in ids_o]
+    rank1 = [k for k, _ in sorted(s1.items(), key=lambda kv: -kv[1])]
+    assert len(rank3) == len(rank1) and sum(k in stale for k in rank3) == 1
+    # compare scores per entry, not order: in this toy the stale passage ties "Border 3" to 1e-17, so the order of
+    # that pair is float noise
+    one = {("stale" if k in stale1 else k): s1[k] for k in rank1}
+    three = {("stale" if k in stale else k): float(s) for k, s in zip(rank3, sc_o)}
+    assert three.keys() == one.keys() and all(three[k] == pytest.approx(one[k], rel=1e-6) for k in one)
+
+
+def test_output_dedup_one_slot_per_cluster_and_off_by_default(tmp_path):
+    rag, stale, new = build(tmp_path)
+    rag.prepare_dedup(["triples"])
+    rag.set_dedup("entity-triples+out")
+    ids, scores, _ = rag.trace_query(QUESTION)
+    out_ids, out_scores = rag.collapse_clusters(ids, scores)
+    keys = [rag.passage_node_keys[i] for i in out_ids]
+    assert sum(k in stale for k in keys) == 1 and len(keys) == len(ids) - 2
+    assert list(out_scores) == sorted(out_scores, reverse=True)
+    rag.set_dedup("entity-triples")
+    assert rag.output_dedup is None and ClaimDedupHippoRAG.output_dedup is None

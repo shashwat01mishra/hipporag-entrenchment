@@ -6,6 +6,10 @@
                       clusters instead of source passages (each source chunk's count x 1/size of its cluster), and
                       (b) an entity's seed is divided by the number of distinct claim clusters containing it instead
                       of the number of passages. Same identical-triple-set clusters. Budgets unchanged.
+invariant             FOLLOW-UP #2: --full-claim-dedup plus --claim-dedup (dense seeds / cluster size), so a cluster of
+                      n identical-triple passages acts like one passage in the walk. Spec "invariant-<method>".
++out (spec suffix)    output dedup: the final ranking is over clusters (score = sum of member scores, one slot each,
+                      represented by its best member). A read-out, not a change to PPR.
 
 Inherits SupersedingHippoRAG so one runner can switch either extension; with every flag off it calls straight
 through to upstream. Retrieval budget is unchanged (top-5 passages, linking_top_k facts).
@@ -24,18 +28,38 @@ class ClaimDedupHippoRAG(SupersedingHippoRAG):
     claim_dedup = None              # None = off; else a key into self._dedup_scale, e.g. "cos0.95" or "triples"
     entity_claim_dedup = None       # None = off; else a cluster method, e.g. "triples"
     full_claim_dedup = False        # True only with entity_claim_dedup: also fact-edge weights and entity seed divisor
+    output_dedup = None             # None = off; else a cluster method: rank clusters, not passages (read-out only)
     _dedup_scale = None
 
     def set_dedup(self, spec):
         """spec: None, a cluster method ("cos0.95", "triples": seed-only), "entity-<method>" (edge mode) or
         "full-<method>" (edge mode plus fact-edge and seed counting by cluster)."""
-        self.claim_dedup, self.entity_claim_dedup, self.full_claim_dedup = None, None, False
-        if spec and spec.startswith("full-"):
+        self.claim_dedup, self.entity_claim_dedup, self.full_claim_dedup, self.output_dedup = None, None, False, None
+        out = bool(spec) and spec.endswith("+out")
+        spec = spec[:-len("+out")] if out else spec
+        if spec and spec.startswith("invariant-"):
+            method = spec[len("invariant-"):]
+            self.entity_claim_dedup, self.full_claim_dedup, self.claim_dedup = method, True, method
+        elif spec and spec.startswith("full-"):
             self.entity_claim_dedup, self.full_claim_dedup = spec[len("full-"):], True
         elif spec and spec.startswith("entity-"):
             self.entity_claim_dedup = spec[len("entity-"):]
         elif spec:
             self.claim_dedup = spec
+        if out:
+            self.output_dedup = self.entity_claim_dedup or self.claim_dedup
+
+    def collapse_clusters(self, ids, scores):
+        """Output dedup: one entry per claim cluster, scored by the sum of its members' scores, represented by its
+        highest-scoring member, sorted by that sum (stable, so ties keep upstream order). Returns (ids, scores)."""
+        labels = self.dedup_labels[self.output_dedup]
+        keys = [labels[self.passage_node_keys[i]] for i in ids]
+        total, first = {}, {}
+        for pos, (lab, sc) in enumerate(zip(keys, scores)):
+            total[lab] = total.get(lab, 0.0) + float(sc)
+            first.setdefault(lab, pos)                     # ids arrive sorted by score: first = best member
+        order = sorted(first, key=lambda lab: (-total[lab], first[lab]))
+        return np.asarray([ids[first[lab]] for lab in order]), np.asarray([total[lab] for lab in order])
 
     def ppr_graph(self):
         """The graph PPR runs on. Edge mode: a copy whose passage-entity edges are scaled by 1/cluster size, built once

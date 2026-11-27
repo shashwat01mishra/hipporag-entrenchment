@@ -13,6 +13,8 @@ Configs (retrieval only; no reader / QA calls)
   dedup_entity_k5        --entity-claim-dedup: passage-entity edge weights x 1/size of the passage's triple cluster.
   dedup_full_k5          --full-claim-dedup (FOLLOW-UP VARIANT): as dedup_entity_k5, plus fact-edge weights and the
                          entity seed divisor count triple clusters instead of passages.
+  dedup_invariant_k5     FOLLOW-UP #2: dedup_full_k5 plus dense seeds / cluster size (cluster ~ one passage).
+  dedup_invariant_outdedup_k5   same PPR; top 5 over claim clusters (sum of member scores, one slot each).
 
 Gate: every vanilla_k5 row must equal the sealed grid record (top-5 chunk IDs and scores, candidate facts, kept
 facts) or the run stops. Resume: a (config, dataset, question, condition) already in the CSV is skipped.
@@ -68,12 +70,16 @@ CONFIGS = {
     "dedup_triples_k5": (5, False, False, "all", "triples"),
     "dedup_entity_k5": (5, False, False, "all", "entity-triples"),     # passage-entity edges x 1/size
     "dedup_full_k5": (5, False, False, "all", "full-triples"),         # + fact edges and seed divisor by cluster
+    "dedup_invariant_k5": (5, False, False, "all", "invariant-triples"),           # full + dense seeds / size
+    "dedup_invariant_outdedup_k5": (5, False, False, "all", "invariant-triples+out"),  # same PPR; top 5 over clusters
 }
 
 
 def dedup_method(spec):
-    """Cluster method of a dedup spec: 'entity-triples' / 'full-triples' -> 'triples'; 'cos0.95' -> itself."""
-    return spec.split("-", 1)[1] if spec.startswith(("entity-", "full-")) else spec
+    """Cluster method of a dedup spec: 'entity-triples' / 'full-triples' / 'invariant-triples+out' -> 'triples';
+    'cos0.95' -> itself."""
+    spec = spec[:-len("+out")] if spec.endswith("+out") else spec
+    return spec.split("-", 1)[1] if spec.startswith(("entity-", "full-", "invariant-")) else spec
 
 
 DEDUP_METHODS = sorted({dedup_method(spec[4]) for spec in CONFIGS.values() if spec[4]})
@@ -185,6 +191,8 @@ def retrieve_one(rag, state, config, question, flags):
     rag.load_flags(flags, rule)
     state.update(error=None, hit=None)
     ids, scores, trace = rag.trace_query(question)
+    if getattr(rag, "output_dedup", None):
+        ids, scores = rag.collapse_clusters(ids, scores)          # read-out only: PPR above is unchanged
     if state["error"] is not None or trace["stage_b"]["error"]:
         raise SystemExit(f"STOP: filter call failed ({state['error'] or trace['stage_b']['error']!r}). "
                          "Nothing written for this question; rerun to resume.")
