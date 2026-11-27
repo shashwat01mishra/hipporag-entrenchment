@@ -1,6 +1,31 @@
 # Extension notes: why HippoRAG 2 resists correction, and what fixes it
 
-## Final story (2026-11-26)
+## Headline (changed 2026-11-27): duplication-invariant claim counting
+
+**Main method: `dedup_invariant_k5`, read-out (a), top 5 as is.** A cluster of n passages with identical OpenIE triple
+sets counts as one claim in all four places a passage casts a vote: passage–entity edges × 1/n, fact edges count
+clusters, entity seeds ÷ cluster count, dense seeds ÷ n. With exact copies the cluster then acts as one passage for the
+walk. Entity-edge dedup (passage–entity edges only) is its largest component; see the ablation in
+`SLIDES_OUTLINE.md` slides 4–5.
+
+| invariant penalty improvement (paired, points) | 95 % CI | Bonferroni, 7 variants (99.29 %) |
+|---|---|---|
+| vs vanilla_k5 (penalty −16.0 → +1.3) | +17.3 [+9.3, +26.7] | **[+6.7, +30.7]** |
+| vs vanilla_k10 (penalty −12.0 → +1.3) | +13.3 [+6.7, +21.3] | **[+4.0, +25.3]** |
+
+Percentile bootstrap, 10,000 resamples of the 75 questions, numpy `default_rng(0)`, from
+`results/claim_dedup_invariant_results.csv`. No replicate ≤ 0 in either comparison.
+
+Two things to say plainly about this change:
+- **The headline was chosen after seeing every result.** The invariance variant was itself predicted before its code
+  (`b718012`), but promoting it to the main method is a post-hoc decision. Entity-edge dedup was the method predicted
+  before it was built (`81283d6`).
+- **It is not clearly better than entity-edge dedup on correction@5.** The paired penalty difference is +5.3 [0.0,
+  +12.0], and the pooled difference +2.7 [0.0, +6.0]. Its case rests on the property, not on a bigger number: the
+  penalty is ≈ 0 and the non-stale top 10 equals the 1-copy top 10 in 75/75 questions. The remaining +1.3 is one
+  question flipped by title-tag noise in the copies' dense scores.
+
+## Story so far (2026-11-26, before the headline change)
 
 All numbers: 75 correction questions, one correction, stale fact in 1 or 3 exact-copy passages; correction@5 in %;
 95 % bootstrap CIs over questions. Sources: `results/claim_dedup_summary.md`, `results/summary.md`,
@@ -14,7 +39,7 @@ All numbers: 75 correction questions, one correction, stale fact in 1 or 3 exact
 | 4. Mechanism | Exact split of the PPR score | the correction loses half its **entity** term (−5.10 [−7.10, −3.36] ×1e-5); own dense seed −0.40. Per entity: share of the entity's edges ×0.58, entity mass ×0.59 (seed ÷ passage count, ×0.586) |
 | 5. Entity-edge claim dedup | Passage-entity edges × 1/n for a cluster of n passages with identical triple sets | 3 copies 36.0 → **48.0**; penalty **−4.0 [−10.7, +2.7]**; 12.0 [5.3, 20.0] smaller than vanilla's and 8.0 [2.7, 14.7] smaller than k = 10's. Predicted (`81283d6`) |
 | 6. Follow-up: full claim counting | Also fact edges and entity seeds count clusters | 3 copies 62.7; penalty +10.7 [+4.0, +18.7]: overshoot, via the stale copies' undivided dense seeds. Not the headline. Predicted (`c514506`) |
-| 7. Follow-up #2: invariance | Full counting + dense seeds ÷ n: a cluster acts like one passage | 3 copies 53.3; penalty +1.3 [0.0, +4.0]; non-stale top 10 identical to 1 copy in 75/75. Confirms the mechanism is fully accounted for. Predicted (`b718012`) |
+| 7. Follow-up #2: invariance (**now the main method**) | Full counting + dense seeds ÷ n: a cluster acts like one passage | 3 copies 53.3; penalty +1.3 [0.0, +4.0]; non-stale top 10 identical to 1 copy in 75/75. Confirms the mechanism is fully accounted for. Predicted (`b718012`) |
 
 Controls in the same run: cosine dedup at τ = 0.95 penalty −25.3, with 1 copy falling 52 → 40, because the correction
 shares a stale cluster in 61/75. Triples seed-only −10.7.
