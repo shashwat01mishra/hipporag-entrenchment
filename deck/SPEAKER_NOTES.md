@@ -41,7 +41,7 @@ Metric name: always **correction@5** (a corrected passage is in the top 5). It i
 
 ## 7. Design (0:45)
 - One swap per gold passage; 75 of 120 kept after two screening passes (F). Grid n ∈ {1, 3} old copies × k ∈ {0, 1, 2, 3, 5} corrections; dense on the same index as the control.
-- Blind: results sealed by sha256 on 9 Nov; prediction committed `460c50a`, 16 Nov 18:59 IST; seal re-checked 26 of 26 before opening (L).
+- Blind: results sealed by sha256 on 9 Nov; prediction committed `10ed43f`, 16 Nov 18:59 IST; seal re-checked 26 of 26 before opening (L).
 
 ## 8. Stale copies hurt the graph, not dense (1:15) — lead result
 - 1 → 3 old copies: HippoRAG 2 −11.7 points [−17.0, −6.7], dense −0.7 [−1.7, 0.0]; interaction −11.0 [−16.7, −6.0]; HippoRAG 2 worse for 18 questions, better for 0 (U §1).
@@ -57,7 +57,7 @@ Metric name: always **correction@5** (a corrected passage is in the top 5). It i
 - 249 retrieved corrections: 71 via a candidate fact, 114 via their own passage seed (also in the dense top 5), 64 lifted by graph spread (U §2).
 - The fix: +0.2 points [0.0, +0.5]; it fires for 7 questions, removing the old seed in 7 of 7; contamination@5 at n = 3, k = 5: 0.61 → 0.41 (P, B).
 
-## 11. Prediction committed 460c50a (0:45)
+## 11. Prediction committed 10ed43f (0:45)
 - 5 misses, 1 hit (`RESULTS_BRIEF.md` §2). Falsifier: wrong if the filter keeps more than 80 %; it kept 8 of 9, 89 % (P). Caveat: 9 questions.
 
 ## 12. Limits and next (0:20)

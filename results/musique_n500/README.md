@@ -2,7 +2,7 @@
 
 Evidence for the n=500 reproduction run (PROGRESS.md, 2026-11-08, Session 4 cont.).
 
-- Code: `abac2cd` (`src/` and `main.py` identical to `upstream-base`), via `experiments/run_subset.py --num_queries 500`.
+- Code: `e859053` (`src/` and `main.py` identical to `upstream-base`), via `experiments/run_subset.py --num_queries 500`.
 - Models: gpt-4o-mini + text-embedding-3-small through the AICredits gateway; dense reuses HippoRAG's passage vectors.
 - Questions: the first 500 of the authors' 1,000-question sample (`reproduce/dataset/musique.json`, file order).
 

@@ -26,6 +26,7 @@ CS F429, Group 6: Shashwat Mishra (2024A1PS1260P). Private repo: https://github.
 | `results/` | All result CSVs, summaries, per-query JSON and the sealed grid records (`extension/grid_v5_20261109`, `SEAL.sha256`) |
 | `PREDICTION*.md`, `notes/prediction.md` | Predictions, each committed before its run |
 | `EXTENSION_NOTES.md`, `SLIDES_OUTLINE.md`, `PROGRESS.md`, `REPRODUCIBILITY.md` | Method notes, slides and viva answers, session log with costs, full paid-step guide |
+| `HASH_MAP.md` | Old → new commit hashes after the 2026-11-27 commit-message rewrite (code and dates unchanged) |
 | `reproduce/dataset/musique*.json`, `outputs/musique/openie_results_ner_gpt-4o-mini.json` | MuSiQue data and upstream's released OpenIE extractions (shipped by upstream) |
 | `requirements.txt`, `env/requirements-lock.txt` | Upstream requirements; exact versions used (includes `-e .`) |
 

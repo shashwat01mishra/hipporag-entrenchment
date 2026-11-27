@@ -1,7 +1,7 @@
 # Retrieval extensions: results
 
 Source: `claim_dedup_results.csv` (same folder). Retrieval only. 95 % percentile bootstrap CIs, 10,000 resamples of questions, seed 0. Pooled = each question's mean over its two conditions.
-Commit(s): 746e153
+Commit(s): 9d66951
 
 ## Correction questions (correction@5 = a corrected passage is in the top 5; %)
 

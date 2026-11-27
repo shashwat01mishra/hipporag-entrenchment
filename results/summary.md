@@ -1,7 +1,7 @@
 # Update-on-write: results
 
 Source: `results/extension_results.csv`. Retrieval only. 95 % percentile bootstrap CIs, 10,000 resamples of questions, seed 0. Pooled = each question's mean over its two conditions.
-Commit(s): 415b220
+Commit(s): 42fea8f
 
 ## Correction questions (correction@5 = a corrected passage is in the top 5; %)
 

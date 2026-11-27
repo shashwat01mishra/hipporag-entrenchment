@@ -1,7 +1,7 @@
 # Prediction: full claim counting (follow-up variant, not the headline method)
 
 Written 2026-11-27, before any code for `--full-claim-dedup` existed. Seen at this point: every result in
-`results/claim_dedup_summary.md` (code 746e153), the entity-term decomposition and mechanism files for vanilla_k5 and
+`results/claim_dedup_summary.md` (code 9d66951), the entity-term decomposition and mechanism files for vanilla_k5 and
 dedup_entity_k5, and upstream's edge-weight and seed code (`add_fact_edges`, `graph_search_with_fact_entities`).
 No result of the full variant.
 

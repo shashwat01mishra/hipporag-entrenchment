@@ -28,7 +28,7 @@ Sources: R = `results/musique_n500/bootstrap_n500.txt` · S = `analysis/grid_v5_
 - Integrity check: 0 of 120 swaps altered anything but o → o′ [F]
 - Grid: n ∈ {1, 3} old copies × k ∈ {0, 1, 2, 3, 5} corrections; 2 arms; dense on the same index [L]
 - Structural gates per cell: 0 OpenIE chunks, 0 embedding calls, traced ranking equals upstream `retrieve()` [L]
-- Blind: results sealed by sha256 on 9 Nov; prediction commit `460c50a`, 16 Nov 18:59 IST; seal matched 26/26 [L]
+- Blind: results sealed by sha256 on 9 Nov; prediction commit `10ed43f`, 16 Nov 18:59 IST; seal matched 26/26 [L]
 
 ## Findings
 - Main result: 1 → 3 old copies changes correction@5 by −11.7 pts [−17.0, −6.7] for HippoRAG 2 and −0.7 pts [−1.7, 0.0] for dense [P]

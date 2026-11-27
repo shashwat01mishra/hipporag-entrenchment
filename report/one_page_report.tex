@@ -23,7 +23,7 @@
 \vspace{2pt}
 Shashwat Mishra (2024A1PS1260P) \textbullet{} CS F429, Group 6 \textbullet{} 18 Nov 2026\par
 Paper: \emph{From RAG to Memory: Non-Parametric Continual Learning for Large Language Models} (HippoRAG 2, ICML 2025, arXiv 2502.14802)\par
-Code: \texttt{github.com/shashwat01mishra/HippoRAG}, branch \texttt{dev}; numbers from commit \texttt{6b4fe8f}; \texttt{src/} and \texttt{main.py} identical to upstream.
+Code: \texttt{github.com/shashwat01mishra/HippoRAG}, branch \texttt{dev}; numbers from commit \texttt{80d1229}; \texttt{src/} and \texttt{main.py} identical to upstream.
 
 \sect{1. Reproduction}
 Setup: MuSiQue, first 500 questions of the authors' 1,000-question sample, full 11,656-passage corpus;
@@ -45,7 +45,7 @@ We reproduce the gap, not the absolute numbers (different embedder).
 \begin{itemize}
 \item Inject a counterfactual: in the gold passage, swap the answer object $o$ for a plausible false $o'$. Grid: $n \in \{1,3\}$ stale copies of the old passage $\times$ $k \in \{0,1,2,3,5\}$ corrections. Dense retrieval on the same index is the control.
 \item Per-stage attribution of every miss: A not among the candidate facts, B removed by the filter, C not seeded, D old passage scores higher, E outside the top 5.
-\item Blind: the grid's result files were sealed by sha256 before analysis, and the prediction was committed (\texttt{460c50a}) before any result was opened.
+\item Blind: the grid's result files were sealed by sha256 before analysis, and the prediction was committed (\texttt{10ed43f}) before any result was opened.
 \item N = 75 swaps (one per gold passage), kept from 120 after two screening passes by Claude with written reasons; I own the screening rule. % RB header, RB section 6
 \end{itemize}
 

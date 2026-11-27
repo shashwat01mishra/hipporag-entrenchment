@@ -95,7 +95,7 @@ Grid (`RUN=grid_v5_20261109`, `T=experiments/extension/data/targets_v5.jsonl`):
   - identical filter prompts across the fix and no-fix arms;
   - 5 traced rankings equal upstream `retrieve()`.
   A failing gate aborts the run.
-- **Seal.** The sha256 of every results file is in `PROGRESS.md` (2026-11-09 04:16:16 IST, commit `c68a13e`). Check with `shasum -a 256 results/extension/grid_v5_20261109/*.jsonl`.
+- **Seal.** The sha256 of every results file is in `PROGRESS.md` (2026-11-09 04:16:16 IST, commit `212d568`). Check with `shasum -a 256 results/extension/grid_v5_20261109/*.jsonl`.
 
 Analysis (offline; only after the prediction is committed):
 

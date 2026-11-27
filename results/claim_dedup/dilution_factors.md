@@ -1,7 +1,7 @@
 # Three dilution factors: vanilla / entity-edge dedup / full claim counting
 
 Assembled by hand from `mechanism_{vanilla_k5,dedup_entity_k5,dedup_full_k5}.md` and
-`decomposition{,_dedup_entity_k5,_dedup_full_k5}.md` (same folder). Offline, code a798ebb.
+`decomposition{,_dedup_entity_k5,_dedup_full_k5}.md` (same folder). Offline, code 3ad4971.
 
 Shared entities that are seeded at 1 copy (68 entity–question pairs). Each factor is the 3-copy / 1-copy ratio,
 contribution-weighted geometric mean (1.000 = no dilution).

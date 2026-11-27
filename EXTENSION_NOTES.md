@@ -18,8 +18,8 @@ Percentile bootstrap, 10,000 resamples of the 75 questions, numpy `default_rng(0
 
 Two things to say plainly about this change:
 - **The headline was chosen after seeing every result.** The invariance variant was itself predicted before its code
-  (`b718012`), but promoting it to the main method is a post-hoc decision. Entity-edge dedup was the method predicted
-  before it was built (`81283d6`).
+  (`83d3502`), but promoting it to the main method is a post-hoc decision. Entity-edge dedup was the method predicted
+  before it was built (`eb2e09c`).
 - **It is not clearly better than entity-edge dedup on correction@5.** The paired penalty difference is +5.3 [0.0,
   +12.0], and the pooled difference +2.7 [0.0, +6.0]. Its case rests on the property, not on a bigger number: the
   penalty is ≈ 0 and the non-stale top 10 equals the 1-copy top 10 in 75/75 questions. The remaining +1.3 is one
@@ -34,12 +34,12 @@ All numbers: 75 correction questions, one correction, stale fact in 1 or 3 exact
 | step | what | result |
 |---|---|---|
 | 1. Diagnosis | Stale copies hurt the graph, not dense | penalty (3 copies − 1) −16.0 [−25.3, −8.0] vs dense −2.7 [−6.7, 0.0] |
-| 2. Supersession (update-on-write) | Mark the older fact superseded; filter before the top-k cut | **null**: every row identical to vanilla. The stale fact never held a slot without the correction (0/75). Predicted (`1ae885e`) |
+| 2. Supersession (update-on-write) | Mark the older fact superseded; filter before the top-k cut | **null**: every row identical to vanilla. The stale fact never held a slot without the correction (0/75). Predicted (`c28db12`) |
 | 3. Bigger k | k = 10 facts | partial: pooled +4.7 [+1.3, +9.3]; penalty −12.0 |
 | 4. Mechanism | Exact split of the PPR score | the correction loses half its **entity** term (−5.10 [−7.10, −3.36] ×1e-5); own dense seed −0.40. Per entity: share of the entity's edges ×0.58, entity mass ×0.59 (seed ÷ passage count, ×0.586) |
-| 5. Entity-edge claim dedup | Passage-entity edges × 1/n for a cluster of n passages with identical triple sets | 3 copies 36.0 → **48.0**; penalty **−4.0 [−10.7, +2.7]**; 12.0 [5.3, 20.0] smaller than vanilla's and 8.0 [2.7, 14.7] smaller than k = 10's. Predicted (`81283d6`) |
-| 6. Follow-up: full claim counting | Also fact edges and entity seeds count clusters | 3 copies 62.7; penalty +10.7 [+4.0, +18.7]: overshoot, via the stale copies' undivided dense seeds. Not the headline. Predicted (`c514506`) |
-| 7. Follow-up #2: invariance (**now the main method**) | Full counting + dense seeds ÷ n: a cluster acts like one passage | 3 copies 53.3; penalty +1.3 [0.0, +4.0]; non-stale top 10 identical to 1 copy in 75/75. Confirms the mechanism is fully accounted for. Predicted (`b718012`) |
+| 5. Entity-edge claim dedup | Passage-entity edges × 1/n for a cluster of n passages with identical triple sets | 3 copies 36.0 → **48.0**; penalty **−4.0 [−10.7, +2.7]**; 12.0 [5.3, 20.0] smaller than vanilla's and 8.0 [2.7, 14.7] smaller than k = 10's. Predicted (`eb2e09c`) |
+| 6. Follow-up: full claim counting | Also fact edges and entity seeds count clusters | 3 copies 62.7; penalty +10.7 [+4.0, +18.7]: overshoot, via the stale copies' undivided dense seeds. Not the headline. Predicted (`79e86e4`) |
+| 7. Follow-up #2: invariance (**now the main method**) | Full counting + dense seeds ÷ n: a cluster acts like one passage | 3 copies 53.3; penalty +1.3 [0.0, +4.0]; non-stale top 10 identical to 1 copy in 75/75. Confirms the mechanism is fully accounted for. Predicted (`83d3502`) |
 
 Controls in the same run: cosine dedup at τ = 0.95 penalty −25.3, with 1 copy falling 52 → 40, because the correction
 shares a stale cluster in 61/75. Triples seed-only −10.7.
@@ -55,7 +55,7 @@ Counting claims instead of passages in both places was tried next as a follow-up
 stays the main method.
 
 ### Follow-up variant: full claim counting (2026-11-27)
-`--full-claim-dedup` (config `dedup_full_k5`, code `a798ebb`, prediction `c514506` committed before any code). On top
+`--full-claim-dedup` (config `dedup_full_k5`, code `3ad4971`, prediction `79e86e4` committed before any code). On top
 of entity-edge dedup, with the same identical-triple-set clusters: a fact edge's weight counts clusters, not source
 passages (each source chunk's count × 1/cluster size); an entity's seed is divided by its number of distinct clusters,
 not passages. Dense seeds and budgets unchanged. Offline, ₹0. Source: `results/claim_dedup_full_summary.md`,
@@ -82,7 +82,7 @@ entities with the stale passage. So: full counting does what it was built to do 
 The honest headline stays entity-edge dedup (penalty −4.0, CI containing 0). Full counting plus seed-only dedup of the
 dense seeds would make the cluster exactly equivalent to one passage; that combination is not run.
 
-**Scorecard (prediction `c514506`).**
+**Scorecard (prediction `79e86e4`).**
 - Shashwat: 3 copies ≥ 48.0 → **held** (62.7). Penalty moves from −4.0 toward 0 → **overshot**: it moved past 0 to
   +10.7, CI excluding 0. 1 copy stays 52.0 → **held** (75/75 identical; it does not act at 1 copy).
 - Claude's note: 3 copies within a few points of 52, penalty CI containing 0 → **wrong**. I named the stale copies'
@@ -91,7 +91,7 @@ dense seeds would make the cluster exactly equivalent to one passage; that combi
   dense seeds.
 
 ### Follow-up #2: invariance (2026-11-27)
-`dedup_invariant_k5` = full claim counting plus dense seeds ÷ cluster size (code `f0263c9`, prediction `b718012`
+`dedup_invariant_k5` = full claim counting plus dense seeds ÷ cluster size (code `1690d0c`, prediction `83d3502`
 committed before any code). If the lumping argument is right, a cluster of n identical-triple passages is then the same
 as one passage for the walk, so 3 copies should give the 1-copy result. Two read-outs: (a) top 5 as is; (b) **output
 dedup**, top 5 over clusters (a cluster's score is the sum of its members', and it takes one slot). The scoring rule
@@ -117,7 +117,7 @@ for (b) was fixed in the prediction file. Offline, ₹0. Source: `results/claim_
 - Decomposition: the correction's score change at 1 → 3 copies is +0.03 [+0.01, +0.06] ×1e-5 (vanilla −5.28). All
   three dilution factors are 1.000; π_E is 1.003.
 
-**Scorecard (prediction `b718012`).** Shashwat: 3 copies ≈ 52.0 → **held** (53.3, one question). Penalty CI contains 0 →
+**Scorecard (prediction `83d3502`).** Shashwat: 3 copies ≈ 52.0 → **held** (53.3, one question). Penalty CI contains 0 →
 **held**, at its edge ([0.0, +4.0]). 1 copy unchanged 75/75 → **held**. Claude's note: (b) exactly 52.0 → **wrong by one
 question**, which the note's own named exception (copies whose dense scores differ) explains. (a) at or above 52 →
 held. "Non-stale rankings identical in nearly all 75" → held for the top 10, not for the whole ranking.
@@ -131,13 +131,13 @@ it was built.
 **Multiple comparisons.** Seven variants were run against vanilla. The headline's paired difference (entity-edge
 penalty minus vanilla's) with a Bonferroni-corrected 99.29 % percentile bootstrap CI is +12.0 [+2.7, +22.7]. It used
 10,000 resamples of the 75 questions (numpy `default_rng(0)`) on `results/claim_dedup_invariant_results.csv`; no
-bootstrap replicate was ≤ 0. Prediction order, from git: supersession and k = 10 (`1ae885e`) and cosine (`81283d6`)
-were predicted after their code but before their runs. Entity-edge (`81283d6`), full (`c514506`) and invariance
-(`b718012`) were predicted before their code. Triples seed-only had no stated prediction. The history is local and
+bootstrap replicate was ≤ 0. Prediction order, from git: supersession and k = 10 (`c28db12`) and cosine (`eb2e09c`)
+were predicted after their code but before their runs. Entity-edge (`eb2e09c`), full (`79e86e4`) and invariance
+(`83d3502`) were predicted before their code. Triples seed-only had no stated prediction. The history is local and
 unpushed, so it records order but is not tamper-proof.
 
 ### Prediction scorecard
-- Shashwat (`81283d6`): cosine penalty ≈ −16 or 1 copy worse → **held** (−25.3, and 1 copy 52 → 40). Entity-edge: 3 copies
+- Shashwat (`eb2e09c`): cosine penalty ≈ −16 or 1 copy worse → **held** (−25.3, and 1 copy 52 → 40). Entity-edge: 3 copies
   recovers toward 52, penalty well below −12 → **held** (48.0; −4.0).
 - Claude's separate note (same commit): partial recovery, penalty −16 to −8 → **wrong**; it was −4.0. The note reasoned
   from the correction's own mass and missed that removing the stale copies' mass does most of the work.
@@ -179,7 +179,7 @@ inflation of a target. Verify both citations before they go in the paper.
 
 # Part 2: Update-on-write (supersession) details
 
-**Status (2026-11-26): run complete (commit `415b220`, prediction `1ae885e` committed before launch). The prediction held:
+**Status (2026-11-26): run complete (commit `42fea8f`, prediction `c28db12` committed before launch). The prediction held:
 supersession changed nothing at k = 5; k = 10 did better.** Results: `results/summary.md`, `results/extension_results.csv`.
 
 ## Results
@@ -351,7 +351,7 @@ blocked by its **stale version**.
 On this data the saved records show no question where the stale fact held a slot without the correction, so I do not
 expect supersession to raise the candidate rate, and k = 10 may well beat it there. Measured: k = 10 raised pooled correction@5 by +4.7 points [+1.3, +9.3] (candidate rate 9 → 12 of 75) at a cost of
 −2.4 [−6.2, +0.7] in other-gold recall; supersession at k = 5 changed no row. So on this data it *is* worse than bigger
-k, and I predicted that before the run (`1ae885e`).
+k, and I predicted that before the run (`c28db12`).
 
 ### 2. How do you decide which relations are functional?
 One gpt-4o-mini call per relation string at temperature 0: "Can a single subject have only one value of this relation at a

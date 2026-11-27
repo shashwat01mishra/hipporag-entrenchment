@@ -81,7 +81,7 @@ Variant that checks the 25 committed `.jsonl` copies in `results/` (works on any
 ```
 
 - **Expect:** 25 lines ending in `: OK`.
-- Then: `git log -1 --format='%h %ci %s' 460c50a` shows the prediction commit, 16 Nov 18:59 IST, made before any result was opened.
+- Then: `git log -1 --format='%h %ci %s' 10ed43f` shows the prediction commit, 16 Nov 18:59 IST, made before any result was opened.
 - **Fallback:** show `PROGRESS.md`, Session 8 cont., "Step 5: seal check" (records 26 of 26 matching).
 
 ## 5. The analysis reproduces (≈ 3 s)

@@ -1,7 +1,7 @@
 # Slides outline: why HippoRAG 2 resists correction, and duplication-invariant claim counting
 
 Six slides plus 9 viva answers. Every number is from a committed file. Sources: `results/claim_dedup_invariant_summary.md` (CSV
-`results/claim_dedup_invariant_results.csv`, code `f0263c9`; full variant also in `results/claim_dedup_full_summary.md`), `results/summary.md` (supersession, `415b220`),
+`results/claim_dedup_invariant_results.csv`, code `1690d0c`; full variant also in `results/claim_dedup_full_summary.md`), `results/summary.md` (supersession, `42fea8f`),
 `results/claim_dedup/{decomposition,mechanism_vanilla_k5,dilution_factors}.md`. correction@5 in %, 75 questions,
 95 % bootstrap CIs over questions (10,000 resamples). Retrieval only, gpt-4o-mini filter, text-embedding-3-small.
 
@@ -68,9 +68,9 @@ passages everywhere and the effect is gone."
 | step | 1 → 3 copies | copy penalty | step change (paired) | prediction (commit), written before | held? |
 |---|---|---|---|---|---|
 | HippoRAG 2, k = 5 | 52.0 → 36.0 | −16.0 [−25.3, −8.0] | — | — | — |
-| + passage–entity edges × 1/n (entity-edge dedup) | 52.0 → 48.0 | −4.0 [−10.7, +2.7] | **+12.0 [+5.3, +20.0]** | "toward 52, well below −12" (`81283d6`), code | held |
-| + fact edges and entity seeds count clusters | 52.0 → 62.7 | +10.7 [+4.0, +18.7] | +14.7 [+6.7, +22.7] | "≥ 48, toward 0" (`c514506`), code | overshot |
-| + dense seeds ÷ n (**full method**) | 52.0 → **53.3** | **+1.3 [0.0, +4.0]** | −9.3 [−16.0, −4.0] | "≈ 52, CI contains 0" (`b718012`), code | held |
+| + passage–entity edges × 1/n (entity-edge dedup) | 52.0 → 48.0 | −4.0 [−10.7, +2.7] | **+12.0 [+5.3, +20.0]** | "toward 52, well below −12" (`eb2e09c`), code | held |
+| + fact edges and entity seeds count clusters | 52.0 → 62.7 | +10.7 [+4.0, +18.7] | +14.7 [+6.7, +22.7] | "≥ 48, toward 0" (`79e86e4`), code | overshot |
+| + dense seeds ÷ n (**full method**) | 52.0 → **53.3** | **+1.3 [0.0, +4.0]** | −9.3 [−16.0, −4.0] | "≈ 52, CI contains 0" (`83d3502`), code | held |
 | dense retrieval | 40.0 → 37.3 | −2.7 [−6.7, 0.0] | — | — | — |
 
 - Overshoot in one line: with only the graph de-duplicated, the stale copies' 3 undivided dense seeds flow through
@@ -81,8 +81,8 @@ passages everywhere and the effect is gone."
   [+6.7, +21.3], Bonferroni [+4.0, +25.3]. The 1-copy result is unchanged (75/75 top 5 identical to vanilla).
 - Entity edges are the largest single step (+12.0 of +17.3). The ladder is one order; fact edges and seeds without
   entity edges were not run.
-- Controls, each with its prediction: supersession −16.0, rows identical ("no gain", `1ae885e`, held); k = 10 −12.0
-  ("may beat it", `1ae885e`, held); cosine dedup −25.3 with 1 copy 52 → 40 ("≈ −16 or 1 copy worse", `81283d6`,
+- Controls, each with its prediction: supersession −16.0, rows identical ("no gain", `c28db12`, held); k = 10 −12.0
+  ("may beat it", `c28db12`, held); cosine dedup −25.3 with 1 copy 52 → 40 ("≈ −16 or 1 copy worse", `eb2e09c`,
   held); triples seed-only −10.7 (no stated prediction). A post-hoc "any" passage rule was labelled post hoc in advance.
 
 ## 6. Limits

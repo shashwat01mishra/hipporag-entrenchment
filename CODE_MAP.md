@@ -2,7 +2,7 @@
 
 Scope: every file under `experiments/`, plus `demo/` and `paper/figs/make_figures.py`. `src/` and `main.py` are byte-identical to tag `upstream-base` (`git diff --stat upstream-base -- src main.py` is empty). The upstream code itself is mapped in `notes/code-map.md`.
 
-"Deck" refers to the slide plan for Presentation 2 (slides 1–9 plus backups). The deck is `deck/deck.tex`; each number's source file is in `deck/SPEAKER_NOTES.md`. Line numbers are for commit `14deafc` plus this session's uncommitted `demo/` files; they drift with edits.
+"Deck" refers to the slide plan for Presentation 2 (slides 1–9 plus backups). The deck is `deck/deck.tex`; each number's source file is in `deck/SPEAKER_NOTES.md`. Line numbers are for commit `c0ba005` plus this session's uncommitted `demo/` files; they drift with edits.
 
 Upstream functions are written `HippoRAG.method` and live in `src/hipporag/HippoRAG.py` unless noted.
 
@@ -159,7 +159,7 @@ Upstream functions are written `HippoRAG.method` and live in `src/hipporag/Hippo
   - LaTeX tables: `latex_tables` :219. Figures: `plot_lines` :329, `plot_stacks` :368. Trace printer: `print_trace` :401. Entry point: `main` :434.
 - **Out.** `metrics.csv`, `attribution.csv`, `bootstrap.csv`, `summary.md`, 4 PNGs (:467–513), and `paper/tables/tab_{main,bootstrap,attribution,tolerance}.tex`.
 - **Calls upstream.** None (it reads records).
-- **Deck.** Slides 7, 8 and 9: correction@5, contamination@5, outranks, attribution counts, fix vs no-fix CIs. First run on real results on 2026-11-16, after prediction commit `460c50a`: `analysis/grid_v5_final/`.
+- **Deck.** Slides 7, 8 and 9: correction@5, contamination@5, outranks, attribution counts, fix vs no-fix CIs. First run on real results on 2026-11-16, after prediction commit `10ed43f`: `analysis/grid_v5_final/`.
 
 ### `phase_b.py` (369 lines)
 - **Purpose.** Offline supplement to `analysis.py` for the prediction items. `compute` :61 builds:
@@ -237,5 +237,5 @@ Upstream functions are written `HippoRAG.method` and live in `src/hipporag/Hippo
 
 ## `results/` (evidence copies, not code)
 - `results/musique_n500/`: per-query files and bootstrap outputs for the reproduction (README with sha256).
-- `results/extension/grid_v5_20261109/`: sealed grid records (opened on 2026-11-16 after prediction commit `460c50a`; seal matched).
+- `results/extension/grid_v5_20261109/`: sealed grid records (opened on 2026-11-16 after prediction commit `10ed43f`; seal matched).
 - `analysis/grid_v5_final/`, `analysis/grid_v5_final_minus_specialist/`: outputs of `analysis.py` and `phase_b.py` on the 75 final swaps, and on the 67 without the specialist-knowledge rows.

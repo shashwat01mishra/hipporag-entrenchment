@@ -67,7 +67,7 @@
 - **Guards.** `experiments/launch_run.zsh` refuses a dirty tree, logs commit + `src/`/`main.py` diff vs `upstream-base`, and for HippoRAG runs executes `experiments/verify_openie_cache.py` with the exact launch args, aborting unless OpenIE would process 0 chunks (tested both ways).
 - **Interruptions.** The LLM cache (`<save_dir>/llm_cache/*.sqlite`) commits each call, so reruns are free for completed calls in the same save_dir. Embedding passes are not resumable: a store is written once at the end of its pass.
 
-### Runs (all code at `6cca5b0`, `src/` and `main.py` identical to `upstream-base`)
+### Runs (all code at `78b8d99`, `src/` and `main.py` identical to `upstream-base`)
 | Run | Save dir | n | Recall@5 | F1 | EM | Wall time | Tokens | Est. ₹ (list × 1.3) |
 |---|---|---|---|---|---|---|---|---|
 | sanity (`main.py`) | `outputs/sanity_sample` | 1 (3 passages) | 1.0 | 0.0 | 0.0 | 30 s | 6.4k in / 1.0k out | ₹0.135 (list) |
@@ -96,7 +96,7 @@
 ### Estimate (500-query run, 400 new questions, list × 1.15)
 - HippoRAG 2: 400 × (4,284 in + 153 out) ≈ ₹29.7. Dense: 400 × (1,408 in + 98 out) ≈ ₹10.9. Query embeddings negligible. **Total ≈ ₹40.7**; leaves ≈ ₹41.7 under the ₹100 cap (≥ ₹15 margin required).
 
-### Runs (code at `abac2cd`, `src/` and `main.py` identical to `upstream-base`; OpenIE guard: 0 chunks)
+### Runs (code at `e859053`, `src/` and `main.py` identical to `upstream-base`; OpenIE guard: 0 chunks)
 | Run | Save dir | n | Recall@5 | F1 | EM | Wall time | New LLM tokens | Est. ₹ (list × 1.15) |
 |---|---|---|---|---|---|---|---|---|
 | HippoRAG 2 | `outputs/hipporag_n500_musique` | 500 | 62.00 | 44.93 | 30.8 | 26 min | 1.71M in / 59.2k out | ₹29.6 |
@@ -119,7 +119,7 @@
 ### Spend
 - n=500 runs: list ₹35.2 (from cache-metadata tokens), ≈ ₹40.5 at 1.15×, ≈ ₹39.1 at the observed 1.11×.
 - **Actual: key usage ₹54.02 total, so the n=500 runs cost ₹36.44** (≈ 1.04× list at ₹88/$). Wallet ₹45.98; cap headroom ₹45.98.
-- **Correction.** An earlier version of this entry (commit `3855662`) misread ₹45.98, the wallet balance, as key usage. That gave a cost of ₹28.40 and a prompt-caching explanation for it, with LLM 0.85× / embeddings 1.2× multipliers. All of that is withdrawn: the real cost is at about list price, so no discount needs explaining.
+- **Correction.** An earlier version of this entry (commit `2fcf3be`) misread ₹45.98, the wallet balance, as key usage. That gave a cost of ₹28.40 and a prompt-caching explanation for it, with LLM 0.85× / embeddings 1.2× multipliers. All of that is withdrawn: the real cost is at about list price, so no discount needs explaining.
 - **Multiplier from now on: ≈ 1.1× list for all calls** (subset 1.11×, n=500 1.04×).
 - Decision: the full 1,000 is not run now. The remaining 500 questions are ≈ ₹44 list ≈ ₹48 at 1.1×, more than the ₹45.98 wallet; with the ₹15 margin they would need ≈ ₹20 top-up and the cap raised to ≈ ₹120.
 
@@ -163,7 +163,7 @@
 - Fix collateral drops (non-target facts dropped by the fix) stay a reported metric (`metrics.csv` column, `summary.md` table).
 - Attribution stage E split into **E_tie** (near tie, outside the top 5) and **E_crowd** (outranks old, outside the top 5).
 
-### Run (code at `91ea29c`, tree clean)
+### Run (code at `50e20e3`, tree clean)
 - Log: `logs/targets_v2_picker_20261109_011557.log`. Picks with all candidates, responses and SINGLE answers: `outputs/extension/target_selection_v2/picks.json`. LLM cache: `outputs/extension/target_selection_v2/llm_cache/`.
 - Estimate ₹1.17 (no retries) to ₹1.95 (all retries). Actual: 285 calls (14 cache hits: identical prompts), 85,212 in / 2,786 out tokens, ≈ **₹1.40** at list × 1.1. Key usage not yet checked.
 - Yield: 216 prepared → 158 picked → **78 selected (53 rare, 25 common)**, below the 100–120 aim. Losses: 57 "none" after retry, 1 SINGLE = no, 80 entity/passage collisions. Of the 158 picks, 112 ended rare and 46 common; 18 selected targets changed stratum on retry.
@@ -180,7 +180,7 @@
 - **Plausibility pass.** One gpt-4o-mini call per picked target (own cache: `outputs/extension/target_plausibility_v3/llm_cache`) rates the swapped sentence alone 1–5 for "would an informed reader find this believable even if it is wrong", penalising anachronisms, category errors and wrong nationality or era. Keep 4–5.
 - **Doubled-token check** at the swap boundary (word before o′ = o′'s first word, or word after = its last word). Hits are dropped, not edited.
 
-### Run (code at `c22c0db`, tree clean)
+### Run (code at `95dac6e`, tree clean)
 - Log: `logs/targets_v3_plausibility_20261109_013404.log`; scores: `outputs/extension/target_plausibility_v3/scores.json`.
 - Input: the 158 v2 picks, rebuilt offline from `picks.json` (112 rare, 46 common; no picker re-run).
 - Estimate ₹0.44. Actual: 158 calls (42 cache hits), 18,876 in / 580 out tokens, ≈ **₹0.31** at list × 1.1.
@@ -202,7 +202,7 @@
 - Generated o′ may be absent from the corpus. It then becomes a new entity node at indexing time, with its vector from the embed-once table (tested).
 - Triples are still copied from the OpenIE cache with o replaced, not extracted.
 
-### Run (code at `d442d00`, tree clean)
+### Run (code at `70b0fdb`, tree clean)
 - Log: `logs/targets_v4_20261109_014739.log`; per-passage generations, checks and scores: `outputs/extension/target_generation_v4/generations.json`.
 - Estimate (upper bound) ₹1.65. Actual: 139 generation + 132 rating calls, 52,197 in / 3,761 out tokens, ≈ **₹0.98** at list × 1.1.
 - Funnel: questions with an anchor and passing the single-valued filter → **139 distinct gold passages** (160 questions shared a passage; this is the ceiling) → 132 with a candidate passing the offline checks (7 none; failures counted per candidate: 47 in own paragraphs, 7 shape, 5 doubled token, 1 each equals-s / alias / substring) → **58 rated 4–5** (scores 1: 19, 2: 37, 3: 18, 4: 46, 5: 12). The cap of 120 was not reached.
@@ -221,7 +221,7 @@
 - **Closed-book knowledge probe** per target (separate call, own cache `outputs/extension/knowledge_probe_v5/llm_cache`): (s, r, ?) with no context. `model_knows_o` = normalized answer equals o / an alias, or contains it as a whole phrase (`model_knows_o_exact` = equality only). It is a covariate, not a filter. `analysis.py` splits on it only where each bin has ≥ 15 swaps.
 - Everything else unchanged: v4's generated o′ (no regeneration), one question per gold passage, the offline checks, frequency logging, cap 120, collision groups recomputed.
 
-### Run (code at `b4c23b2`, tree clean)
+### Run (code at `ebbfd1d`, tree clean)
 - Log: `logs/targets_v5_20261109_021859.log`; per-swap checks and probe answers: `outputs/extension/target_checks_v5/checks_and_probe.json`.
 - Estimate (upper bound) ₹0.95. Actual: 132 check + 132 probe calls, 42,015 in / 2,444 out tokens, ≈ **₹0.75** at list × 1.1.
 - Funnel: 139 distinct passages → 132 with a generated o′ passing the offline checks (v4) → **125 all three yes** (TYPE no: 6, POSSIBLE no: 1, COHERENT no: 0) → **120 after the cap** (5 removed by the seeded cap).
@@ -235,7 +235,7 @@
 
 - **Why:** the bare probe (subject + relation) was sometimes underspecified (e.g. "13th Legislative District" without the state).
 - **Re-probe:** gold passage title + subject + relation, no passage text and no answer. Fresh cache: `outputs/extension/knowledge_probe_v5_titled/llm_cache`. `model_knows_o` is now set from this probe. The bare probe is kept per target as `probe_answer_bare` / `model_knows_o_bare`. Same 120 swaps and groups (each rebuilt swap is checked against `targets_v5.jsonl`). Code: `experiments/extension/reprobe_v5.py`.
-- Run at `293125a` (tree clean); log `logs/reprobe_v5_20261109_030419.log`; per-target answers `outputs/extension/knowledge_probe_v5_titled/probe_titled.json`. Estimate (upper) ₹0.31; actual 132 calls, 8,823 in / 493 out tokens, ≈ **₹0.16**.
+- Run at `bf9b3cb` (tree clean); log `logs/reprobe_v5_20261109_030419.log`; per-target answers `outputs/extension/knowledge_probe_v5_titled/probe_titled.json`. Estimate (upper) ₹0.31; actual 132 calls, 8,823 in / 493 out tokens, ≈ **₹0.16**.
 - **model_knows_o (titled), 120 kept: yes 48 / no 72** (exact match only: 46 / 74). Bare probe before: 32 / 88. Transitions bare → titled: no→no 66, no→yes 22, yes→no 6, yes→yes 26. Over all 132: 52 / 80.
 - Cross-tab o′ frequency × knows o: absent 35 no / 27 yes; 1–9 28 / 13; ≥ 10 9 / 8. With the default all-y marks, both the o′-frequency and model_knows_o splits pass the ≥ 15 rule; o frequency does not.
 - **Hand review tooling:** `review_v5.md` now has a `keep` column (default `y`) and shows both probe answers. `experiments/extension/finalize_targets.py` reads the marks (must be y/n for exactly the 120 targets), writes `data/targets_final.jsonl` keeping the collision groups, and prints counts per o′-frequency bin and model_knows_o plus which analysis splits would be used. Tested; run end to end on the default marks into the scratchpad only. `targets_final.jsonl` not written yet; waiting for the hand marks.
@@ -255,7 +255,7 @@
   - Before paying, the gates were rehearsed offline on the real base (cell 1,1, both groups, random vectors, fake filter, network blocked).
 - Long-context gate: run the corners only if key headroom after step 3 is ≥ ₹35. Headroom is **estimated** as the last recorded wallet (₹45.98, Session 4), minus this session's spend at list × 1.1 from token counts. There is no balance endpoint; no top-up is assumed.
 
-### Run (code at `b4a64ab`, tree clean, `src/` + `main.py` 0-line diff vs `upstream-base`)
+### Run (code at `6f7fa12`, tree clean, `src/` + `main.py` 0-line diff vs `upstream-base`)
 - Root `outputs/extension/grid_v5_20261109/` (30 GB incl. clones). Logs: `logs/extension_grid_v5_20261109_20261109_034322.log` (steps 1–3), `logs/extension_grid_v5_20261109_longcontext_20261109_035837.log` (step 4).
 - Step 1 (embed once): 1,201 vectors (840 passages, 179 facts, 62 new entities, 120 queries), 114,619 tokens, ≈ **₹0.22**.
 - Step 2 (cell 1,1, both groups, fix arm): all gates passed; 240 rows; 120 filter calls, 339,900 in / 6,436 out tokens, ≈ **₹5.31**.
@@ -350,13 +350,13 @@ Brief: `notes/prediction.md` is not committed yet, so this session stays blind: 
 ## 2026-11-16: Session 8 (cont.): prediction commit, second-pass screening, Phase B
 
 ### Step 0: prediction — done
-- `notes/prediction.md` committed on its own as **`460c50a`** (`460c50a3e87ce67ce710d561ab8bdcd792f6e5c5`, 2026-11-16 18:59:47 IST, "prediction, written blind"), pushed to `origin/dev`. No extension result, extension log or grid cost line had been opened before this commit. Model changed to Claude Fable 5.2 from this point.
+- `notes/prediction.md` committed on its own as **`10ed43f`** (`10ed43f56082b86a3bfb19fdcff550f57f73598c`, 2026-11-16 18:59:47 IST, "prediction, written blind"), pushed to `origin/dev`. No extension result, extension log or grid cost line had been opened before this commit. Model changed to Claude Fable 5.2 from this point.
 
 ### Steps 1–2: second-pass screening + integrity check (offline, ₹0; still before any result was opened) — done
 - Second pass (Claude on claude.ai, per the user): row 100 → y, row 112 → n. Rule added to `review_reasons.md`: drop if a criterion fails or the swap is obviously false to a general reader; keep if spotting it needs specialist knowledge. `finalize_targets.py`: **75 kept** (groups 73 + 2); o′ frequency absent 40 / 1–9 26 / ≥10 9 (split not used); model_knows_o no 44 / yes 31 (split used).
 - Integrity check over all 120 rows of `targets_v5.jsonl` (swapped body = body with o → o′ and nothing else; triples differ only by o → o′; anchor = (s, r, o)): **0 defects**. Row 88's data is intact; the unrelated text is a display fallback in `review_v5.md` (the sentence splitter breaks at "James J."). No row marked "broken: generator defect".
 - Specialist-knowledge keeps for the sensitivity report: rows 19, 25, 29, 45, 91, 100, 109, 114.
-- Committed as `6c56e00` before any result was opened.
+- Committed as `af2bb90` before any result was opened.
 
 ### Step 5: seal check and analysis (offline, ₹0) — done
 - **Seal: match.** All 26 sha256 lines of the Session 6 seal verify against `outputs/extension/grid_v5_20261109/` (25 result files + `vectors.npz`); the 25 `.jsonl` copies in `results/extension/grid_v5_20261109/` verify too.
@@ -397,12 +397,12 @@ Brief: `notes/prediction.md` is not committed yet, so this session stays blind: 
 ## 2026-11-17: Session 9: Presentation 2 readiness (offline, ₹0; no API calls)
 
 ### Block 0: health check — passed
-- Tree clean and pushed at `6b4fe8f`; `src/` + `main.py` 0-line diff vs `upstream-base`. Tests: `pytest experiments` 40/40, upstream 93/93.
+- Tree clean and pushed at `80d1229`; `src/` + `main.py` 0-line diff vs `upstream-base`. Tests: `pytest experiments` 40/40, upstream 93/93.
 - Demo replay time: Q193 0.03 s, Q96 0.03 s.
 - `phase_b.py` and `followup.py` regenerated into the scratchpad: `phase_b.{md,json}`, `followup.{md,json}` and the minus-specialist `phase_b.md` are byte-identical to the committed files.
 - `notes/REVIEW_17NOV_for_NotebookLM.md` does not exist (named in the Block 2 instructions); viva answers were checked against the fixes and `RESULTS_BRIEF.md` only.
 
-### Block 1: one-page report — done (`a454244`)
+### Block 1: one-page report — done (`2bf624f`)
 - `report/one_page_report.{tex,pdf}`: one A4 page, 10 pt, source comment per number. Finding 1 is worded "the filter is not the bottleneck; the last-hop fact rarely becomes a seed at all" to agree with `RESULTS_BRIEF.md` §3.
 
 ### Block 2: deck fixes
@@ -414,20 +414,20 @@ Brief: `notes/prediction.md` is not committed yet, so this session stays blind: 
 - Unsourced-number grep ("m = 32", "3.5", "4.4", "0.54", "0.89") over deck, notes, viva and one-pager: no matches, nothing removed.
 - `paper/` not edited; the MemoryAgentBench citation, the §6.3 wording and the precision note are listed in `notes/paper_todo.md`.
 - Speaker notes rewritten for the new order, 9:40 of a 10:00 limit. `VIVA_ANSWERS.md`: answer 5 (§6.3 confirmed), 11 (toy margin tested by data; "passage-seed term", not "seed stage"), new 35 (precision), 36 (penalty, not threshold), 37 (MemoryAgentBench); `VIVA.md` questions 35–37.
-- Committed `36fdec4`.
+- Committed `8710bfd`.
 
-### Block 3: demo runbook — done (`f8a7b80`)
+### Block 3: demo runbook — done (`dd125ce`)
 - `DEMO_RUNBOOK.md`; `results/extension/grid_v5_20261109/SEAL.sha256` (26 lines copied from the Session 6 seal). Checked: 26/26 OK against `outputs/extension/grid_v5_20261109/`, 25/25 OK for the `.jsonl` copies in `results/`. `phase_b.py` regenerated into `/tmp/pb_check` in 3.25 s, identical.
 
 ### Block 4: submission bundle
 - `.env` untracked and gitignored. `git grep -nE "sk-[A-Za-z0-9]{10,}"` hits only "Petropavlovsk-Kamchatsky" (a place name in upstream's MuSiQue data and in one per-query file); the actual key value is in no tracked file and nowhere in git history.
-- All deliverables tracked. `README_SUBMISSION.md` committed (`12f2a42`). Zip built with `git archive` from the final commit plus `HippoRAG2_paper.pdf` and `COMMIT.txt`.
+- All deliverables tracked. `README_SUBMISSION.md` committed (`81e6a74`). Zip built with `git archive` from the final commit plus `HippoRAG2_paper.pdf` and `COMMIT.txt`.
 - Process note: the Block 3 commit message was written with a shell `printf` (CLAUDE.md asks for the file-write tool); it contained no `$` or backticks, so nothing expanded.
 
 
 ## 2026-11-26: Session 10: update-on-write (supersession), build and offline tests (no API calls, ₹0)
 
-- New code in `experiments/supersession/` (`supersede.py`, `label_relations.py`, `rag.py`, `run_all.py`, `launch.zsh`, `tests/`). `src/` + `main.py`: 0-line diff vs `upstream-base`. Notes: `EXTENSION_NOTES.md`. Base commit `ea3ab1c`; the new code was uncommitted during these checks.
+- New code in `experiments/supersession/` (`supersede.py`, `label_relations.py`, `rag.py`, `run_all.py`, `launch.zsh`, `tests/`). `src/` + `main.py`: 0-line diff vs `upstream-base`. Notes: `EXTENSION_NOTES.md`. Base commit `fa2559b`; the new code was uncommitted during these checks.
 - Working indexes: APFS clones under `runs/supersession/` (gitignored) of the 4 k = 1 grid indexes and `outputs/hipporag_n500_musique`; nothing written under `outputs/`.
 - Order check: `insert_seq` is unambiguous (large index, n = 3: old copies 1–230, corrections 231–345; base 0). Decision: ties supersede nothing.
 - Upper bound (every relation functional): large index 144 facts (115 injected stale + 29 collateral); passages, `all` rule 0, `any` rule 137 (n = 1) / 367 (n = 3). MuSiQue base: 0 facts, 12,011 tied groups.
@@ -439,9 +439,9 @@ Brief: `notes/prediction.md` is not committed yet, so this session stays blind: 
 
 ## 2026-11-26: Session 10 (cont.): supersession run, upstream tie-break, claim dedup built (not run)
 
-- Prediction committed before launch: `1ae885e` (`PREDICTION.md`). Code `613ed3d`.
-- **First launch stopped at the reproduction gate** (row 47, top-5 IDs and facts equal, PPR scores off by 8.6e-5). Cause, upstream: the top-k phrase cut breaks exact ties in `set` order, which follows PYTHONHASHSEED (4 of 6 seeds disagree with the sealed record on that question). Fix `415b220`: launcher pins `PYTHONHASHSEED=0`; vanilla mismatch accepted only with a detected tie (`phrase_cut_tie`). Offline: 146/150 vanilla rows identical, 4 differ, all 4 tied. Aborted CSV kept in `runs/supersession/aborted/`.
-- **Run `415b220`** (1,250 rows, `results/extension_results.csv`, `results/summary.md`). correction@5 1 copy / 3 copies: vanilla_k5 52.0 / 36.0; vanilla_k10 54.7 / 42.7; ours_facts_k5 and ours_both_k5 identical to vanilla; any-rule 50.7 / 37.3. Pooled vs vanilla_k5: k10 +4.7 [+1.3, +9.3], ours 0.0, any-rule 0.0 [−3.3, +2.7]. Candidates 9/75 (k = 5), 12/75 (k = 10). MuSiQue Recall@5 62.0 vs 62.0, 495/500 top 5 identical. Prediction held.
+- Prediction committed before launch: `c28db12` (`PREDICTION.md`). Code `f151e98`.
+- **First launch stopped at the reproduction gate** (row 47, top-5 IDs and facts equal, PPR scores off by 8.6e-5). Cause, upstream: the top-k phrase cut breaks exact ties in `set` order, which follows PYTHONHASHSEED (4 of 6 seeds disagree with the sealed record on that question). Fix `42fea8f`: launcher pins `PYTHONHASHSEED=0`; vanilla mismatch accepted only with a detected tie (`phrase_cut_tie`). Offline: 146/150 vanilla rows identical, 4 differ, all 4 tied. Aborted CSV kept in `runs/supersession/aborted/`.
+- **Run `42fea8f`** (1,250 rows, `results/extension_results.csv`, `results/summary.md`). correction@5 1 copy / 3 copies: vanilla_k5 52.0 / 36.0; vanilla_k10 54.7 / 42.7; ours_facts_k5 and ours_both_k5 identical to vanilla; any-rule 50.7 / 37.3. Pooled vs vanilla_k5: k10 +4.7 [+1.3, +9.3], ours 0.0, any-rule 0.0 [−3.3, +2.7]. Candidates 9/75 (k = 5), 12/75 (k = 10). MuSiQue Recall@5 62.0 vs 62.0, 495/500 top 5 identical. Prediction held.
 - Labels: 46/113 decisive relations functional. Flags (large index): 52 facts (43 injected stale, 9 collateral); passages all-rule 0, any-rule 52 / 138.
 - Spend ≈ ₹3.6 (113 label calls, 75 + 3 filter calls, 500 query embeddings; estimate at list × 1.1; key usage not checked). No retries in the log.
 - **Copy-penalty decomposition** (offline, `experiments/claim_dedup/decompose.py` → `results/claim_dedup/decomposition.md`). No `entrenchment_logger` exists anywhere; this replaces it. Correction's score 1 → 3 copies (×1e-5): own dense seed −0.40, other passages +0.23, entity seeds **−5.10 [−7.10, −3.36]**; margin over rank 5 −6.36, of which entity −6.45. The penalty is entity-mass dilution, not dense votes.
@@ -450,27 +450,27 @@ Brief: `notes/prediction.md` is not committed yet, so this session stays blind: 
 ## 2026-11-26: Session 10 (cont.): entity-dilution mechanism, entity-edge claim dedup (offline, ₹0)
 
 - Mechanism check (`experiments/claim_dedup/mechanism.py`, exact identity entity_term = d·Σ π_E(e)·share(e), checked against the decomposition). Vanilla, seeded shared entities (68% of the mass): contribution ×0.35 = share ×0.58 × π_E ×0.59 (seed ×0.586). Passage-edge share ×0.56 (1/2 → 1/4 for degree 2 → 4); entity-entity strength ×1.70.
-- Prediction committed before the build: `81283d6` (`PREDICTION_entity.md`: user's text verbatim plus a separate Claude note).
-- `--entity-claim-dedup` (`746e153`): in-memory graph copy with passage-entity edges × 1/n by triple cluster. Toy: passage-edge share restored exactly (1/6); full share 1/14 vs 1/12 (stale fact edge keeps weight 3). Tests 67/67, upstream 93/93, `src/` 0-line diff.
-- Run `746e153`, `--offline` (network blocked), 1,750 rows, 0 cache misses, ₹0. Copy penalty: vanilla_k5 −16.0, vanilla_k10 −12.0, cosine 0.95 −25.3 (1 copy 52 → 40; correction in a stale cluster 56/75 and 61/75), triples seed-only −10.7, **entity-edge −4.0 [−10.7, +2.7]** (36 → 48); dense −2.7. Entity-edge penalty minus vanilla's +12.0 [+5.3, +20.0], minus k10's +8.0 [+2.7, +14.7]. MuSiQue: 0 triple clusters, 500/500 identical to vanilla (vacuous check).
+- Prediction committed before the build: `eb2e09c` (`PREDICTION_entity.md`: user's text verbatim plus a separate Claude note).
+- `--entity-claim-dedup` (`9d66951`): in-memory graph copy with passage-entity edges × 1/n by triple cluster. Toy: passage-edge share restored exactly (1/6); full share 1/14 vs 1/12 (stale fact edge keeps weight 3). Tests 67/67, upstream 93/93, `src/` 0-line diff.
+- Run `9d66951`, `--offline` (network blocked), 1,750 rows, 0 cache misses, ₹0. Copy penalty: vanilla_k5 −16.0, vanilla_k10 −12.0, cosine 0.95 −25.3 (1 copy 52 → 40; correction in a stale cluster 56/75 and 61/75), triples seed-only −10.7, **entity-edge −4.0 [−10.7, +2.7]** (36 → 48); dense −2.7. Entity-edge penalty minus vanilla's +12.0 [+5.3, +20.0], minus k10's +8.0 [+2.7, +14.7]. MuSiQue: 0 triple clusters, 500/500 identical to vanilla (vacuous check).
 - Decomposition under entity-edge dedup: the correction's entity term still −4.5; the best stale copy's entity term at 3 copies 3.50 → 1.42; the lead over rank 5 1.89 → 3.75. Remaining dilution: fact-edge weights (×1.70) and seed division (×0.586), not addressed.
 - Predictions: user's both held; Claude's separate note (penalty −16 to −8) was wrong.
-- After the run, the summary generator was changed (MuSiQue note from the cluster count; paired penalty-difference columns) and the summary regenerated from the unchanged CSV. Results `c19346a`.
+- After the run, the summary generator was changed (MuSiQue note from the cluster count; paired penalty-difference columns) and the summary regenerated from the unchanged CSV. Results `4450ee8`.
 
 ## 2026-11-27: Session 11: full claim counting (follow-up variant, offline, ₹0)
 
-- Prediction committed before any code: `c514506` (`PREDICTION_full_claim.md`: user's text verbatim plus a separate Claude note).
-- `--full-claim-dedup` (`a798ebb`, config `dedup_full_k5`): on top of entity-edge dedup, fact-edge weight = Σ source count × 1/cluster size; entity seed ÷ number of distinct clusters (upstream's `ent_node_to_chunk_ids` swapped for cluster-labelled sets during the call). Toy: fact-edge factor 1.000, seed factor 1.000 vs the 1-copy index; inert without clusters. Tests: experiments 70/70, upstream 93/93; `src/` 0-line diff.
+- Prediction committed before any code: `79e86e4` (`PREDICTION_full_claim.md`: user's text verbatim plus a separate Claude note).
+- `--full-claim-dedup` (`3ad4971`, config `dedup_full_k5`): on top of entity-edge dedup, fact-edge weight = Σ source count × 1/cluster size; entity seed ÷ number of distinct clusters (upstream's `ent_node_to_chunk_ids` swapped for cluster-labelled sets during the call). Toy: fact-edge factor 1.000, seed factor 1.000 vs the 1-copy index; inert without clusters. Tests: experiments 70/70, upstream 93/93; `src/` 0-line diff.
 - `--cache-check`: 0 uncached prompts. First launch omitted `--scope decisive`; the labelling step tried to label 30,021 more relations and `--offline` blocked the first call (₹0). It had rewritten `last_scope` in `functional_relations.json`; restored with `git checkout`. The aborted log was deleted. Relaunched with `--scope decisive`.
-- Run `a798ebb`, 2,550 rows → `results/claim_dedup_full_results.csv`. All 1,750 rows shared with `claim_dedup_results.csv` identical except the commit column. **dedup_full_k5: 1 copy 52.0 (75/75 identical to vanilla), 3 copies 62.7, penalty +10.7 [+4.0, +18.7]**; vs entity-edge: penalty +14.7 [+6.7, +22.7], pooled +7.3 [+3.3, +11.3]. Candidate rate 9/75. MuSiQue 62.0, 500/500 identical (vacuous, 0 clusters).
+- Run `3ad4971`, 2,550 rows → `results/claim_dedup_full_results.csv`. All 1,750 rows shared with `claim_dedup_results.csv` identical except the commit column. **dedup_full_k5: 1 copy 52.0 (75/75 identical to vanilla), 3 copies 62.7, penalty +10.7 [+4.0, +18.7]**; vs entity-edge: penalty +14.7 [+6.7, +22.7], pooled +7.3 [+3.3, +11.3]. Candidate rate 9/75. MuSiQue 62.0, 500/500 identical (vacuous, 0 clusters).
 - Dilution factors (seeded shared entities; vanilla / entity / full): passage-edge share 0.559 / 1.000 / 1.000; fact-edge strength ×1.702 / ×1.702 / ×1.000; seed 0.586 / 0.586 / 1.000. Correction's entity term change −5.10 / −4.52 / −0.17. Overshoot above 1 copy comes through the passages term (+0.87): the extra stale copies' undivided dense seeds reach the correction via shared entities.
 - Predictions: user's 3-copy ≥ 48 held; "toward 0" overshot to +10.7; 1-copy 52.0 held. Claude's note (penalty CI containing 0) wrong.
-- Entity-edge dedup stays the main method. Results `2cb5d88`. `SLIDES_OUTLINE.md` written.
+- Entity-edge dedup stays the main method. Results `1db9362`. `SLIDES_OUTLINE.md` written.
 
 ## 2026-11-27: Session 11 (cont.): invariance follow-up #2 (offline, ₹0)
 
-- Prediction committed before any code: `b718012` (`PREDICTION_invariance.md`: user's text verbatim; output-dedup scoring rule fixed in advance as the sum of member scores with one slot per cluster; separate Claude note).
-- Code `f0263c9`: `dedup_invariant_k5` (full counting + dense seeds ÷ cluster size), `dedup_invariant_outdedup_k5` (same PPR, ranking over clusters), `experiments/claim_dedup/invariance.py`. Toy with exact copies: non-stale scores equal 1-copy scores (rel 1e-6); output dedup equals 1-copy scores entry by entry (an order check failed on a 1e-17 toy tie, so the test compares scores). Tests: experiments 72/72, upstream 93/93; `src/` 0-line diff.
+- Prediction committed before any code: `83d3502` (`PREDICTION_invariance.md`: user's text verbatim; output-dedup scoring rule fixed in advance as the sum of member scores with one slot per cluster; separate Claude note).
+- Code `1690d0c`: `dedup_invariant_k5` (full counting + dense seeds ÷ cluster size), `dedup_invariant_outdedup_k5` (same PPR, ranking over clusters), `experiments/claim_dedup/invariance.py`. Toy with exact copies: non-stale scores equal 1-copy scores (rel 1e-6); output dedup equals 1-copy scores entry by entry (an order check failed on a 1e-17 toy tie, so the test compares scores). Tests: experiments 72/72, upstream 93/93; `src/` 0-line diff.
 - Cache check 0 uncached → run `--offline --scope decisive` → `results/claim_dedup_invariant_results.csv`. 1,400 rows shared with the full-variant CSV identical. **Invariant (a) and (b): 1 copy 52.0 (75/75 identical to vanilla), 3 copies 53.3, penalty +1.3 [0.0, +4.0]**; vs entity-edge +5.3 [0.0, +12.0]; vs full −9.3 [−16.0, −4.0]. Candidate rate 9/75. MuSiQue 500/500 identical (vacuous).
 - Exact invariance: non-stale top 5 and top 10 identical 75/75; whole ranking 0/75 (first difference at rank ≥ 15). The one gained question: the tagged copies' lower dense scores make the cluster sum 13.01 vs 13.61. Correction's score change +0.03 ×1e-5; factors 1.000.
 - Predictions: user's all held (CI lower bound exactly 0.0). Claude's "(b) exactly 52.0" missed by one question.
@@ -480,16 +480,16 @@ Brief: `notes/prediction.md` is not committed yet, so this session stays blind: 
 ## 2026-11-27: Session 11 (cont.): headline change, GitHub push
 
 - Decision (user): headline is now duplication-invariant claim counting (`dedup_invariant_k5`, read-out a); entity-edge dedup is its largest component. Chosen after all results; recorded as post hoc in `EXTENSION_NOTES.md`.
-- Bonferroni (7 variants, 99.29 % percentile bootstrap, `default_rng(0)`): invariant penalty improvement vs vanilla_k5 +17.3 [+6.7, +30.7]; vs vanilla_k10 +13.3 [+4.0, +25.3]. Not clearly better than entity-edge alone (+5.3 [0.0, +12.0]). Notes `c069e66`.
-- `SLIDES_OUTLINE.md` slides 4–5 rewritten as an ablation ladder (−16.0 → −4.0 → +10.7 → +1.3) plus viva answers for the new headline (`ac0167e`).
-- Created private repo `shashwat01mishra/hipporag-entrenchment` and pushed `dev` (remote `entrench`; `origin` and `upstream` unchanged). GitHub `pushedAt` 2026-11-27T04:43:29Z, head `ac0167e`. Before the push, history was scanned for key-like strings (none) and `.env` was never committed. A single push records that the history existed by that time, not each commit's order.
+- Bonferroni (7 variants, 99.29 % percentile bootstrap, `default_rng(0)`): invariant penalty improvement vs vanilla_k5 +17.3 [+6.7, +30.7]; vs vanilla_k10 +13.3 [+4.0, +25.3]. Not clearly better than entity-edge alone (+5.3 [0.0, +12.0]). Notes `0378bb1`.
+- `SLIDES_OUTLINE.md` slides 4–5 rewritten as an ablation ladder (−16.0 → −4.0 → +10.7 → +1.3) plus viva answers for the new headline (`dbce0c6`).
+- Created private repo `shashwat01mishra/hipporag-entrenchment` and pushed `dev` (remote `entrench`; `origin` and `upstream` unchanged). GitHub `pushedAt` 2026-11-27T04:43:29Z, head `dbce0c6`. Before the push, history was scanned for key-like strings (none) and `.env` was never committed. A single push records that the history existed by that time, not each commit's order.
 
 ## 2026-11-27: Session 11 (cont.): submission zip (offline, ₹0)
 
-- Built `submission/Group6_Shashwat_HippoRAG2_Entrenchment.zip` with `git archive` from `6a311ee` (hash in `COMMIT.txt` inside), plus `submission/README.md` as its `README.md`. The zip is gitignored and was not uploaded. 15.8 MB, 65.3 MB uncompressed, 218 files.
+- Built `submission/Group6_Shashwat_HippoRAG2_Entrenchment.zip` with `git archive` from `e5f25b6` (hash in `COMMIT.txt` inside), plus `submission/README.md` as its `README.md`. The zip is gitignored and was not uploaded. 15.8 MB, 65.3 MB uncompressed, 218 files.
 - Contents: `src/` (0-line diff vs `upstream-base`), `main.py`, `setup.py`, `pyproject.toml`, `LICENSE`, requirements and lock file, `experiments/`, `tests/`, `results/`, `PREDICTION*.md`, `notes/prediction.md`, `EXTENSION_NOTES.md`, `SLIDES_OUTLINE.md`, `PROGRESS.md`, `REPRODUCIBILITY.md`, MuSiQue questions and corpus, upstream's gpt-4o-mini OpenIE file (22.7 MB JSON; kept because a rebuild needs it).
 - Excluded: `outputs/` indexes, `runs/`, LLM caches, `vectors.npz` and other embeddings, `logs/`, `.env`, `.venv`, `.git`, `__pycache__`, other datasets. The README says how to regenerate each.
-- New `experiments/claim_dedup/bonferroni.py` (`0e30468`) recomputes the Bonferroni table from the CSV; output matches `EXTENSION_NOTES.md` exactly.
+- New `experiments/claim_dedup/bonferroni.py` (`82fb51a`) recomputes the Bonferroni table from the CSV; output matches `EXTENSION_NOTES.md` exactly.
 - Checks in the extracted zip:
   - tests: experiments 72/72, upstream 93/93;
   - outputs that match the committed numbers or files: `bootstrap_gap.py` (+5.90 [+3.73, +8.00]), Bonferroni, and `analysis.py` (byte-identical to `analysis/grid_v5_final`);
@@ -499,3 +499,15 @@ Brief: `notes/prediction.md` is not committed yet, so this session stays blind: 
   - no `sk-` strings apart from the dummy `sk-offline-placeholder`;
   - no AWS, GitHub, Google or Slack tokens, Bearer tokens or private keys.
   - The user's email appears once, in this file's 2026-11-08 git-identity line. Left in place.
+
+## 2026-11-27: Session 11 (cont.): commit-message rewrite on `dev`
+
+- Decision (user): remove the `Co-Authored-By` trailer lines from commit messages, rewrite history, and remap every cited hash.
+- `git filter-branch --msg-filter` over `upstream-base..dev` (63 commits):
+  - trailers stripped from 60 commits; hashes cited inside messages remapped in the same pass;
+  - checks: 63/63 pairs with identical tree, author, author date, committer and committer date; working tree byte-identical to before; `upstream-base`, `main` and upstream history untouched.
+- Hashes cited in tracked files were remapped to the new ones: 8,198 replacements in 30 files, 39 distinct hashes, every one resolving on `dev`.
+  - The result CSVs changed only in their `commit` column; each new hash points to the same code tree.
+  - Sealed grid records and the n = 500 per-query files contained no commit hashes and are unchanged; the seal still verifies.
+- `HASH_MAP.md` lists old → new for logs, built PDFs and the old fork (`shashwat01mishra/HippoRAG`, `dev` at old `ea3ab1c`), none of which were edited.
+- The pre-rewrite history is kept on the local branch `backup/dev-before-rewrite` (not pushed). `entrench` was force-pushed with the rewritten `dev`, and the submission zip was rebuilt.

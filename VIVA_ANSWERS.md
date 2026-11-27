@@ -58,7 +58,7 @@ Try `VIVA.md` first. References are `file:line`; `H` = `src/hipporag/HippoRAG.py
 
 **24.** Only by insertion order, stored in chunk metadata and used by the fix alone (`attrib_rag.py:104–107`). PPR and the reader cannot see it. So the long-context reader choosing the old value (41 of 75 at (1,1); P) is not an error on its part; it has no cue. That is a limitation of the protocol, stated in `RESULTS_BRIEF.md` §6.
 
-**25.** The marks were set before any result was opened (commits `927d6fe` and `6c56e00` precede the first analysis; the seal check came after). The criteria concern the swap text only. The run used all 120, so nothing was rerun. And the conclusions hold on a different subset: without the 8 borderline rows, −0.7 pts [−9.9, +8.6] and the same stale-copy penalty (M).
+**25.** The marks were set before any result was opened (commits `1f35ef1` and `af2bb90` precede the first analysis; the seal check came after). The criteria concern the swap text only. The run used all 120, so nothing was rerun. And the conclusions hold on a different subset: without the 8 borderline rows, −0.7 pts [−9.9, +8.6] and the same stale-copy penalty (M).
 
 ## E. The code
 

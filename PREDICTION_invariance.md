@@ -1,7 +1,7 @@
 # Prediction: invariance variant (follow-up #2, not the headline method)
 
 Written 2026-11-27, before any code for `dedup_invariant_k5` existed. Seen at this point: every result in
-`results/claim_dedup_full_summary.md` (code a798ebb) and `results/claim_dedup/dilution_factors.md`. No result of the
+`results/claim_dedup_full_summary.md` (code 3ad4971) and `results/claim_dedup/dilution_factors.md`. No result of the
 invariant variant.
 
 ## Prediction (Shashwat)
