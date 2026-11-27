@@ -33,3 +33,6 @@ demo/index/
 .DS_Store
 # Supersession working indexes: APFS clones + LLM caches (experiments/supersession/)
 runs/
+
+# Submission zip is built locally, never committed
+submission/*.zip
