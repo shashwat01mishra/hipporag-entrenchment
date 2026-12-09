@@ -25,7 +25,7 @@ PASSAGE_COS = {STALE_BODY: 0.60, NEW_BODY: 0.55}       # stale copies are each a
 class BodyEmbedding(ScriptedEmbedding):
     """Passages are embedded by body only, so the three stale copies (same body, different title line) get identical
     vectors; the correction's body differs. This is the case the method is designed for. On the real grid the
-    correction is usually >= 0.95 cosine to the stale copies (see EXTENSION_NOTES.md), which this toy does not model."""
+    correction is usually >= 0.95 cosine to the stale copies (see docs/EXTENSION_NOTES.md), which this toy does not model."""
 
     def batch_encode(self, texts, **kwargs):
         texts = [texts] if isinstance(texts, str) else texts

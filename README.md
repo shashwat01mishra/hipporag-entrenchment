@@ -11,7 +11,7 @@ byte-identical to upstream (tag `upstream-base`); all of my code is in `experime
 
 ## Results in brief
 
-Every number below links to the file it was read from in [`ONE_PAGER_FACTS.md`](ONE_PAGER_FACTS.md) and
+Every number below links to the file it was read from in [`docs/ONE_PAGER_FACTS.md`](docs/ONE_PAGER_FACTS.md) and
 [`RESULTS_BRIEF.md`](RESULTS_BRIEF.md). Intervals are 95 % paired-bootstrap CIs (10,000 resamples).
 
 **1. Reproduction.** With gpt-4o-mini and text-embedding-3-small on the first 500 MuSiQue questions, HippoRAG 2

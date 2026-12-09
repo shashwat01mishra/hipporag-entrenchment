@@ -1,6 +1,6 @@
 # Viva: the 30 hardest questions
 
-Answer each one aloud before opening `VIVA_ANSWERS.md`. The "predict before you run" questions (28–30) need a terminal: write your prediction down first, then run the command.
+Answer each one aloud before opening `docs/course/VIVA_ANSWERS.md`. The "predict before you run" questions (28–30) need a terminal: write your prediction down first, then run the command.
 
 ## A. The paper (HippoRAG 2)
 

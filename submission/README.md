@@ -15,7 +15,7 @@ CS F429, Group 6: Shashwat Mishra (2024A1PS1260P). Private repo: https://github.
    - Penalty +1.3 [0.0, +4.0]. Non-stale top 10 at 3 copies = 1-copy top 10 in 75/75 questions.
    - vs vanilla +17.3, Bonferroni (7 variants) CI [+6.7, +30.7]. Entity-edge dedup alone gives +12.0 of that.
    - Limits: exact copies only; MuSiQue no-harm check is vacuous (0 clusters); headline chosen post hoc.
-   - See `EXTENSION_NOTES.md` and `SLIDES_OUTLINE.md`.
+   - See `docs/EXTENSION_NOTES.md` and `docs/course/SLIDES_OUTLINE.md`.
 
 ## Layout
 | Path | Contents |
@@ -25,8 +25,8 @@ CS F429, Group 6: Shashwat Mishra (2024A1PS1260P). Private repo: https://github.
 | `tests/` | Upstream unit tests |
 | `results/` | All result CSVs, summaries, per-query JSON and the sealed grid records (`extension/grid_v5_20261109`, `SEAL.sha256`) |
 | `PREDICTION*.md`, `notes/prediction.md` | Predictions, each committed before its run |
-| `EXTENSION_NOTES.md`, `SLIDES_OUTLINE.md`, `PROGRESS.md`, `REPRODUCIBILITY.md` | Method notes, slides and viva answers, session log with costs, full paid-step guide |
-| `HASH_MAP.md` | Old → new commit hashes after the 2026-11-27 commit-message rewrite (code and dates unchanged) |
+| `docs/EXTENSION_NOTES.md`, `docs/course/SLIDES_OUTLINE.md`, `PROGRESS.md`, `REPRODUCIBILITY.md` | Method notes, slides and viva answers, session log with costs, full paid-step guide |
+| `docs/HASH_MAP.md` | Old → new commit hashes after the 2026-11-27 commit-message rewrite (code and dates unchanged) |
 | `reproduce/dataset/musique*.json`, `outputs/musique/openie_results_ner_gpt-4o-mini.json` | MuSiQue data and upstream's released OpenIE extractions (shipped by upstream) |
 | `requirements.txt`, `env/requirements-lock.txt` | Upstream requirements; exact versions used (includes `-e .`) |
 

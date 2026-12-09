@@ -1,6 +1,6 @@
 # Speaker notes: Presentation 2 (18 Nov 2026; 10 min talk + 5 min questions)
 
-Build: `.venv/bin/python deck/make_figs.py && cd deck && tectonic -X compile deck.tex`. Demo commands: `DEMO_RUNBOOK.md`.
+Build: `.venv/bin/python deck/make_figs.py && cd deck && tectonic -X compile deck.tex`. Demo commands: `docs/DEMO_RUNBOOK.md`.
 
 **Timing (limit 10:00).** 1 title 0:20 · 2 code 1:00 · 3 motivation 0:30 · 4 demo 1:30 · 5 reproduction 0:45 · 6 theory 1:00 · 7 design 0:45 · 8 stale copies 1:15 · 9 last-hop 0:45 · 10 fix 0:45 · 11 prediction 0:45 · 12 limits 0:20. Total 9:40, leaving 20 s spare.
 
@@ -28,7 +28,7 @@ Metric name: always **correction@5** (a corrected passage is in the top 5). It i
 ## 4. LIVE DEMO (1:30)
 - `.venv/bin/python demo/run_demo.py --q 193 --pause` (offline replay, about 0.03 s to start; Enter between stages). Walk: 5 candidate triples → filter keeps 2 → seed weights → PageRank top 10 → both top-5 lists with gold marked → reader "Third season." vs gold "season three", F1 0.50 (Q).
 - Index: 11,656 passages, 101,544 entities, 322,183 edges (G).
-- Only if Wi-Fi and time allow: the live tweak in `DEMO_RUNBOOK.md` (Recall@5 1.00 → 0.50; L). Otherwise skip it.
+- Only if Wi-Fi and time allow: the live tweak in `docs/DEMO_RUNBOOK.md` (Recall@5 1.00 → 0.50; L). Otherwise skip it.
 
 ## 5. The reproduction holds (0:45)
 - Recall@5 62.00 vs 56.10: +5.90 [+3.73, +8.00]. F1 44.93 vs 40.27: +4.66 [+1.52, +7.69] (R).

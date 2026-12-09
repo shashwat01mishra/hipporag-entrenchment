@@ -12,7 +12,7 @@
 |---|---|
 | `report/one_page_report.pdf` | The one-page report (printed copy) |
 | `deck/deck.pdf` | Presentation slides; speaker notes with a source for every number in `deck/SPEAKER_NOTES.md` |
-| `DEMO_RUNBOOK.md` | The commands shown live, in order, with expected output and fallbacks |
+| `docs/DEMO_RUNBOOK.md` | The commands shown live, in order, with expected output and fallbacks |
 | `RESULTS_BRIEF.md` | All results in plain language, each number with its source file |
 | `REPRODUCIBILITY.md` | Clean clone → every number, with the cost of each paid step |
 | `CODE_MAP.md` | Every file I added: purpose, functions with line numbers, inputs/outputs, upstream calls |
@@ -33,7 +33,7 @@
 | `notes/` | `prediction.md` (committed blind), `paper_todo.md`, `code-map.md` (upstream code) |
 | `deck/`, `report/` | Slides and one-page report, with sources and build scripts |
 | `paper/` | IEEE paper draft (results-independent parts) and figures |
-| `VIVA.md`, `VIVA_ANSWERS.md`, `ONE_PAGER_FACTS.md` | Viva preparation and the fact list for the report |
+| `docs/course/VIVA.md`, `docs/course/VIVA_ANSWERS.md`, `docs/ONE_PAGER_FACTS.md` | Viva preparation and the fact list for the report |
 | `reproduce/dataset/` | MuSiQue questions and corpus as shipped by upstream |
 | `outputs/musique/` | Upstream's released OpenIE extractions (tracked by upstream) |
 | `env/requirements-lock.txt` | Exact package versions |
@@ -44,7 +44,7 @@ Follow `REPRODUCIBILITY.md`. In short:
 
 - **No API key needed.** Reproduction CIs (`experiments/bootstrap_gap.py`), precision@5 (`experiments/precision_at5.py`), every extension number (`experiments/extension/analysis.py`, `phase_b.py`, `followup.py` on `results/extension/grid_v5_20261109/`), deck figures (`deck/make_figs.py`), the theory check (`experiments/theory/verify_margin.py`), and the demo replay. The per-query and grid records are included, so all of this runs offline.
 - **Needs an API key (paid).** Re-running retrieval and reading (the n = 100 / 500 runs, the grid, the target generation). Commands and costs are in `REPRODUCIBILITY.md`; LLM caches are not included, so a fresh run pays again.
-- Seal check: see `DEMO_RUNBOOK.md` step 4 (the `results/` variant works on this archive).
+- Seal check: see `docs/DEMO_RUNBOOK.md` step 4 (the `results/` variant works on this archive).
 
 ## Excluded, and why
 

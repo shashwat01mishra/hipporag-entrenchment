@@ -1,6 +1,6 @@
 # Viva answers
 
-Try `VIVA.md` first. References are `file:line`; `H` = `src/hipporag/HippoRAG.py`. Result sources: R = `results/musique_n500/bootstrap_n500.txt`, PR = `results/musique_n500/precision_at5.txt`, N = `notes/paper_todo.md`, S = `analysis/grid_v5_final/summary.md`, U = `analysis/grid_v5_final/followup.md`, B = `analysis/grid_v5_final/bootstrap.csv`, P = `analysis/grid_v5_final/phase_b.md`, M = `analysis/grid_v5_final_minus_specialist/phase_b.md`, T = `paper/sections/reproduction.tex`, Q = `demo/traces/q193.md`, L = `PROGRESS.md`.
+Try `docs/course/VIVA.md` first. References are `file:line`; `H` = `src/hipporag/HippoRAG.py`. Result sources: R = `results/musique_n500/bootstrap_n500.txt`, PR = `results/musique_n500/precision_at5.txt`, N = `notes/paper_todo.md`, S = `analysis/grid_v5_final/summary.md`, U = `analysis/grid_v5_final/followup.md`, B = `analysis/grid_v5_final/bootstrap.csv`, P = `analysis/grid_v5_final/phase_b.md`, M = `analysis/grid_v5_final_minus_specialist/phase_b.md`, T = `paper/sections/reproduction.tex`, Q = `demo/traces/q193.md`, L = `PROGRESS.md`.
 
 ## A. The paper
 

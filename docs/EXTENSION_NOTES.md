@@ -6,7 +6,7 @@
 sets counts as one claim in all four places a passage casts a vote: passage–entity edges × 1/n, fact edges count
 clusters, entity seeds ÷ cluster count, dense seeds ÷ n. With exact copies the cluster then acts as one passage for the
 walk. Entity-edge dedup (passage–entity edges only) is its largest component; see the ablation in
-`SLIDES_OUTLINE.md` slides 4–5.
+`docs/course/SLIDES_OUTLINE.md` slides 4–5.
 
 | invariant penalty improvement (paired, points) | 95 % CI | Bonferroni, 7 variants (99.29 %) |
 |---|---|---|
