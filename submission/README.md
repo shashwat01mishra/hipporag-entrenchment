@@ -1,6 +1,6 @@
 # HippoRAG 2: reproduction, entrenchment diagnosis, duplication-invariant claim counting
 
-CS F429, Group 6: Shashwat Mishra (2024A1PS1260P). Private repo: https://github.com/shashwat01mishra/hipporag-entrenchment
+CS F429, Group 6: Shashwat Mishra. Private repo: https://github.com/shashwat01mishra/hipporag-entrenchment
 (branch `dev`; access on request). The commit this zip was built from is in `COMMIT.txt`.
 
 ## Summary

@@ -1,4 +1,4 @@
-# Submission: CS F429 Group 6 (Shashwat Mishra, 2024A1PS1260P)
+# Submission: CS F429 Group 6 (Shashwat Mishra)
 
 **What this is.** A reproduction of HippoRAG 2 ("From RAG to Memory: Non-Parametric Continual Learning for Large Language Models", ICML 2025, arXiv 2502.14802) on MuSiQue, plus an extension that tests whether its memory accepts a corrected fact. The reproduction recovers the paper's gap over dense retrieval. The extension injects counterfactual corrections and stale copies, attributes every miss to a retrieval stage, and tests a contradiction-aware seeding fix, under a blind, sha256-sealed protocol.
 
