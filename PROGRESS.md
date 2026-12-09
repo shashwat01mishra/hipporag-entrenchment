@@ -511,3 +511,10 @@ Brief: `notes/prediction.md` is not committed yet, so this session stays blind: 
   - Sealed grid records and the n = 500 per-query files contained no commit hashes and are unchanged; the seal still verifies.
 - `HASH_MAP.md` lists old → new for logs, built PDFs and the old fork (`shashwat01mishra/HippoRAG`, `dev` at old `ea3ab1c`), none of which were edited.
 - The pre-rewrite history is kept on the local branch `backup/dev-before-rewrite` (not pushed). `entrench` was force-pushed with the rewritten `dev`, and the submission zip was rebuilt.
+
+## 2026-12-09: Session 12: public README
+
+- Goal: make the repo readable as a public portfolio piece (user is making it public).
+- `README.md` → `README_UPSTREAM.md` with `git mv` (content unchanged). New `README.md` summarises the reproduction gap, the stale-copy result, the crowding mechanism, the seeding fix, the prediction scorecard and the limits. Every number is copied from `ONE_PAGER_FACTS.md` / `RESULTS_BRIEF.md`; no new runs, no API cost.
+- Before going public, the full `dev` history (230 commits) was searched for API keys, tokens and secret files: only variable names matched (`api_key = embedding_api_key` and similar). No `.env` or credential file was ever committed.
+- `src/`, `main.py`, results and the seal are untouched.
